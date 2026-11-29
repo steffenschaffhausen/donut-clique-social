@@ -6,8 +6,9 @@ Needs numpy, scipy and ffmpeg. Beat and effects are synthesised here: no samples
 
 A reel with a "music" block in posts.json uses a licensed track instead of the synthesised beat: only the
 effects are synthesised, the track is cut from music.start, ducked under the effects and faded out. The track
-itself is never committed (public repository, and the licence does not allow passing on the file): put it into
-music/ (git-ignored) or point MUSIC_DIR at it. Title, source and licence stay in posts.json.
+itself is never committed here (public repository, and the licence does not allow passing on the file). It lives in
+the private repository claude-sjs, assets/music/ (checked out next to this one), or wherever MUSIC_DIR points.
+Title, source and licence stay in posts.json.
 """
 import json
 import os
@@ -375,7 +376,9 @@ def render_fx(post):
 
 def mix_licensed(music, fx_wav, total, out_wav):
     """Track cut from music['start'], ducked under the effects (sidechain), faded, loudness for Reels."""
-    path = os.path.join(os.environ.get('MUSIC_DIR', os.path.join(ROOT, 'music')), music['file'])
+    dirs = [os.environ.get('MUSIC_DIR'), os.path.join(ROOT, '..', 'claude-sjs', 'assets', 'music'), os.path.join(ROOT, 'music')]
+    path = next((os.path.join(d, music['file']) for d in dirs if d and os.path.exists(os.path.join(d, music['file']))),
+                os.path.join(dirs[1], music['file']))
     if not os.path.exists(path):
         sys.exit(f'missing track {path}: download it from {music["source"]}')
     fade = music.get('fadeOut', 2.0)

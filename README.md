@@ -16,7 +16,8 @@ Render: `node templates/render-pop.js [id ...]`, then `python3 templates/sound.p
 
 **Licensed music** (idea in progress: one style per character, e.g. jazz hip-hop for the whole clique): royalty-free
 tracks from Pixabay. `posts.json` keeps title, artist, source, licence and the start in the track. The MP3 itself is
-never committed: put it into `music/` (git-ignored) or set `MUSIC_DIR`. Currently: `18-finale` with
+never committed here: it lives in the private repository `claude-sjs` under `assets/music/` (checked out next to this
+one), or set `MUSIC_DIR`. Currently: `18-finale` with
 «Jazz Hop 2 – Early Day Vibe Beat» by TopSecretMusicNetwork (CC0 / Pixabay Content License).
 
 Planning and approval live in Notion (Redaktionsplan). Publishing runs through Buffer, scheduled
