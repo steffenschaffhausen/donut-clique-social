@@ -12,7 +12,8 @@ Script
           elements, see below)
   hook    text on top of the first scene;  loop: true = no end card (the last line cuts back to the first)
   sfx     [{at, fx, gain, dur}] comic sounds (impact, whoosh, bloop, splash, splat, kaching, klonk, ding, cricket, wind)
-  music_mute  [from, to] silence the music, e.g. for an awkward pause
+  music_mute  [from, to] or a list of them: silence the music, e.g. for an awkward pause
+  outro   {dur, bg, els}: an own last picture without a voice instead of the end card
 Times in els and sfx are tokens: "c5+200" = 200 ms after cue 5 starts, "e5-100" = 100 ms before its voice ends,
 "s+300" = 300 ms into the shot (els only), "end" = the end of the video. An element with "show": [from, to] is only
 visible in between. "{DONUT}" in a rect's inner HTML is the one Donut Clique logo (the game's donut).
@@ -105,7 +106,8 @@ for first, ns in groups:
         timeline.append({"cue": n, "who": cues[n]["who"], "scene": cues[n]["scene"], "pre": pre,
                          "start": round(t + pre, 3), "end": round(t + pre + longest, 3), "group": ns[0]})
     t += pre + longest + post
-total_s = t + (0 if LOOP else END_CARD)
+OUTRO = script.get("outro")
+total_s = t + (OUTRO["dur"] if OUTRO else 0 if LOOP else END_CARD)
 voice = np.zeros(int(round(total_s * SR)) + SR // 10, dtype=np.float32)
 for at, y in clips:
     i = int(round(at * SR))
@@ -257,7 +259,7 @@ for k, run in enumerate(runs):
     pos = dict(layout(sc["cast"]), **{w: tuple(p) for w, p in sc.get("pos", {}).items()})
     for who in sc["cast"]:
         x, y, w = pos[who]
-        win = [(rel(c["start"]), rel(c["end"])) for c in run["cues"] if c["who"] == who]
+        win = [(rel(c["start"]), rel(c["end"]) + cues[c["cue"]].get("hop_extra", 0)) for c in run["cues"] if c["who"] == who]
         els.append({"k": "fig", "who": who, "x": x, "y": y, "w": w, "z": 10 if win else 5,
                     "a": [[frames_hop(win, dur, sc.get("enter", True)), 0, dur, "linear"]]})
         solo = [(rel(c["start"]), rel(c["end"])) for c in run["cues"]
@@ -300,7 +302,11 @@ for k, run in enumerate(runs):
         els.append(subtitle(cue.get("sub", cue["text"]), [(rel(c["start"]), rel(c["end"]) + 120)], dur))
     shots.append({"dur": dur, "bg": sc["bg"], **({"speed": sc["speed"]} if sc.get("speed") else {}), "els": els})
     t0 = t1
-if not LOOP:
+if OUTRO:  # an own last picture without a voice, e.g. "Morgen: Jonas"
+    od = ms(OUTRO["dur"])
+    shots.append({"dur": od, "bg": OUTRO.get("bg", "coral"), "rays": True,
+                  "els": [resolve(e, t, od, {}) for e in OUTRO.get("els", [])]})
+elif not LOOP:
     shots.append({"dur": ms(END_CARD), "bg": "coral", "rays": True, "els": [
         {"k": "brand", "x": 90, "y": 330, "w": 900, "fs": 170, "a": [["slam", 0, 500]]},
         {"k": "rect", "x": 90, "y": 1080, "w": 900, "h": 150, "z": 30, "style": "display:flex;align-items:center;justify-content:center",
@@ -335,6 +341,42 @@ def cricket(dur=1.2):
     return out
 
 
+def recorder(dur=2.2):
+    """A school recorder played badly: off-key notes, a wobble, a squeak at the end."""
+    notes = [(880, .32), (988, .32), (1060, .45), (790, .3), (905, .5)]
+    out, t = [], 0.0
+    for f, d in notes:
+        n = int(d * S.SR)
+        tt = S.t_(n)
+        fr = f * (1 + 0.012 * np.sin(2 * np.pi * 5.5 * tt)) * (1 + 0.02 * np.sin(2 * np.pi * 0.7 * (tt + t)))
+        ph = 2 * np.pi * np.cumsum(fr) / S.SR
+        x = np.sin(ph) + 0.25 * np.sin(2 * ph) + 0.08 * S.noise(n)
+        env = np.minimum(1, tt / 0.03) * np.minimum(1, (d - tt) / 0.04)
+        out.append(x * env * 0.35)
+        t += d
+    n = int(0.16 * S.SR)
+    out.append(np.sin(2 * np.pi * np.cumsum(np.linspace(2100, 2600, n)) / S.SR) * np.sin(np.pi * S.t_(n) / 0.16) * 0.25)
+    return np.concatenate(out)[:int(dur * S.SR)]
+
+
+def sad():
+    """Bwomp: two falling notes, for a lost follower."""
+    out = []
+    for f0, f1, d in ((392, 370, .16), (330, 262, .34)):
+        n = int(d * S.SR)
+        f = np.linspace(f0, f1, n)
+        x = S.filt(np.sign(np.sin(2 * np.pi * np.cumsum(f) / S.SR)), 'lowpass', 1200)
+        out.append(x * np.minimum(1, S.t_(n) / 0.01) * np.exp(-S.t_(n) / (d * 0.8)) * 0.4)
+    return np.concatenate(out)
+
+
+def scratch():
+    """A record scratch: noise swept fast up and down."""
+    n = int(0.35 * S.SR)
+    x = S.sweep_filter(S.noise(n), 'lowpass', 400, 5000, 16)
+    return x * np.abs(np.sin(2 * np.pi * 3 * S.t_(n))) * 0.8
+
+
 def wind(dur=1.5):
     n = int(dur * S.SR)
     x = S.sweep_filter(S.noise(n), 'lowpass', 500, 1400, 10)
@@ -348,6 +390,7 @@ FX = {
     "ding": lambda g, d: sum(np.pad(S.pluck(m, g, 0.9), (int(i * 0.06 * S.SR), int(1.2 * S.SR)))[:int(1.2 * S.SR)]
                              for i, m in enumerate((84, 88, 91, 96))),
     "cricket": lambda g, d: cricket(d or 1.2) * g, "wind": lambda g, d: wind(d or 1.5) * g,
+    "recorder": lambda g, d: recorder(d or 2.2) * g, "sad": lambda g, d: sad() * g, "scratch": lambda g, d: scratch() * g,
 }
 fxt = np.zeros_like(voice)
 for s in script.get("sfx", []):
@@ -364,9 +407,10 @@ sf.write(work / "voice.wav", voice + fxt * 0.8, SR)
 # ---------- 4. sound: voices and comic sounds on top, music ducked under them, -14 LUFS ----------
 secs = total / 1000
 mute = ""
-if script.get("music_mute"):
-    a_, b_ = (at(x) / 1000 for x in script["music_mute"])
-    mute = f",volume=enable='between(t,{a_:.2f},{b_:.2f})':volume=0"
+mm = script.get("music_mute") or []
+for a_, b_ in ([mm] if mm and not isinstance(mm[0], list) else mm):
+    a_, b_ = at(a_) / 1000, at(b_) / 1000
+    mute += f",volume=enable='between(t,{a_:.2f},{b_:.2f})':volume=0"
 if music:
     fade_out = f"afade=t=out:st={max(0, secs - 1.5):.2f}:d=1.5," if not LOOP else ""
     flt = (f"[1:a]aresample={SR},volume={args.music_db}dB,afade=t=in:d={0.4 if not LOOP else 0.02},{fade_out}atrim=0:{secs:.2f}{mute}[m];"

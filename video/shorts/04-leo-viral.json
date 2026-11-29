@@ -1,0 +1,932 @@
+{
+ "id": "04-leo-viral",
+ "title": "Leo: Wie man viral geht",
+ "approved": "Drehbuch: Steffen, 29 November 2026 (Vorstellung Teil 1/5, Gags mit Zeit)",
+ "format": "sketch",
+ "music": {
+  "file": "hiphop/alex-morgan-boom-bap-old-school-groove-573879.mp3",
+  "title": "Boom Bap Old School Groove",
+  "artist": "alex-morgan",
+  "source": "https://pixabay.com/music/",
+  "license": "Pixabay Content License"
+ },
+ "cues": [
+  {
+   "scene": "intro",
+   "who": "leo",
+   "text": "Ich bin Leo. Und ich zeig euch, wie man viral geht.",
+   "pre": 0.35,
+   "post": 0.5
+  },
+  {
+   "scene": "tipp1",
+   "who": "leo",
+   "text": "Tipp eins: Ein starker Hook in der ersten Sekunde!",
+   "sub": "Tipp 1: Ein starker Hook in der ersten Sekunde!",
+   "pre": 0.6,
+   "post": 0.35
+  },
+  {
+   "scene": "tipp1",
+   "who": "leo",
+   "text": "Ähm … wo war ich?",
+   "pre": 0.7,
+   "post": 1.9
+  },
+  {
+   "scene": "tipp2",
+   "who": "leo",
+   "text": "Tipp zwei: Immer ein Trend-Sound!",
+   "sub": "Tipp 2: Immer ein Trend-Sound!",
+   "pre": 0.6,
+   "post": 3.0,
+   "hop_extra": 2300
+  },
+  {
+   "scene": "tipp3",
+   "who": "leo",
+   "text": "Tipp drei. Ganz wichtig: Authentisch sein.",
+   "sub": "Tipp 3. Ganz wichtig: Authentisch sein.",
+   "pre": 0.6,
+   "post": 0.2
+  },
+  {
+   "scene": "reveal",
+   "who": "leo",
+   "text": "Folgt mir für Teil zwei!",
+   "sub": "Folgt mir für Teil 2!",
+   "pre": 2.0,
+   "post": 0.6
+  },
+  {
+   "scene": "reveal",
+   "who": "leo",
+   "text": "… Danke, Mama.",
+   "pre": 1.7,
+   "post": 1.4
+  }
+ ],
+ "scenes": {
+  "intro": {
+   "bg": "coral",
+   "cast": [
+    "leo"
+   ],
+   "enter": false,
+   "pos": {
+    "leo": [
+     90,
+     520,
+     900
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 1/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 560,
+     "y": 245,
+     "w": 500,
+     "h": 130,
+     "z": 46,
+     "inner": "<div style=\"background:#fff6e6;border:6px solid #1d1d1b;border-radius:16px;box-shadow:6px 6px 0 #1d1d1b;padding:12px 28px 6px;font:400 76px var(--display)\">👥 2'000</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 190,
+     "y": 470,
+     "w": 700,
+     "h": 700,
+     "z": 2,
+     "style": "border:35px solid #fff6e6;border-radius:50%;box-shadow:0 0 60px #fff6e6,inset 0 0 40px #fff6e6"
+    }
+   ]
+  },
+  "tipp1": {
+   "bg": "mint",
+   "cast": [
+    "leo"
+   ],
+   "enter": false,
+   "pos": {
+    "leo": [
+     60,
+     600,
+     760
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 1/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 560,
+     "y": 245,
+     "w": 500,
+     "h": 130,
+     "z": 46,
+     "inner": "<div style=\"background:#fff6e6;border:6px solid #1d1d1b;border-radius:16px;box-shadow:6px 6px 0 #1d1d1b;padding:12px 28px 6px;font:400 76px var(--display)\">👥 2'000</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "s",
+      "e2+700"
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 560,
+     "y": 245,
+     "w": 500,
+     "h": 130,
+     "z": 46,
+     "inner": "<div style=\"background:#fff6e6;border:6px solid #1d1d1b;border-radius:16px;box-shadow:6px 6px 0 #1d1d1b;padding:12px 28px 6px;font:400 76px var(--display)\">👥 1'999</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "e2+700",
+      "s+60000"
+     ]
+    },
+    {
+     "k": "small",
+     "text": "-1",
+     "x": 900,
+     "y": 360,
+     "w": 200,
+     "fs": 120,
+     "tc": "#e0322c",
+     "z": 47,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translateY(0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translateY(-150px)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e2+700",
+       1000,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 60,
+     "y": 370,
+     "w": 960,
+     "h": 200,
+     "z": 25,
+     "inner": "<div style=\"background:#fff6e6;color:#1d1d1b;border:8px solid #1d1d1b;border-radius:22px;box-shadow:10px 10px 0 #1d1d1b;padding:20px 30px 12px;text-align:center;font:400 70px/1.05 var(--display);transform:rotate(-3deg)\">Tipp 1: Hook in der<br>ersten Sekunde!</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       "pop",
+       "s+0",
+       350
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 740,
+     "y": 520,
+     "w": 230,
+     "h": 230,
+     "z": 30,
+     "style": "border:26px solid rgba(29,29,27,.25);border-top-color:#1d1d1b;border-radius:50%",
+     "show": [
+      "e2+100",
+      "s+60000"
+     ],
+     "a": [
+      [
+       [
+        {
+         "transform": "rotate(0deg)"
+        },
+        {
+         "transform": "rotate(360deg)"
+        }
+       ],
+       "e2+100",
+       650,
+       "linear",
+       6
+      ]
+     ]
+    }
+   ]
+  },
+  "tipp2": {
+   "bg": "mustard",
+   "cast": [
+    "leo"
+   ],
+   "enter": false,
+   "pos": {
+    "leo": [
+     140,
+     600,
+     760
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 1/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 560,
+     "y": 245,
+     "w": 500,
+     "h": 130,
+     "z": 46,
+     "inner": "<div style=\"background:#fff6e6;border:6px solid #1d1d1b;border-radius:16px;box-shadow:6px 6px 0 #1d1d1b;padding:12px 28px 6px;font:400 76px var(--display)\">👥 1'999</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "s",
+      "e3+2700"
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 560,
+     "y": 245,
+     "w": 500,
+     "h": 130,
+     "z": 46,
+     "inner": "<div style=\"background:#fff6e6;border:6px solid #1d1d1b;border-radius:16px;box-shadow:6px 6px 0 #1d1d1b;padding:12px 28px 6px;font:400 76px var(--display)\">👥 1'998</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "e3+2700",
+      "s+60000"
+     ]
+    },
+    {
+     "k": "small",
+     "text": "-1",
+     "x": 900,
+     "y": 360,
+     "w": 200,
+     "fs": 120,
+     "tc": "#e0322c",
+     "z": 47,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translateY(0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translateY(-150px)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e3+2700",
+       1000,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 60,
+     "y": 370,
+     "w": 960,
+     "h": 200,
+     "z": 25,
+     "inner": "<div style=\"background:#fff6e6;color:#1d1d1b;border:8px solid #1d1d1b;border-radius:22px;box-shadow:10px 10px 0 #1d1d1b;padding:20px 30px 12px;text-align:center;font:400 80px/1.05 var(--display);transform:rotate(2deg)\">Tipp 2: Trend-Sound!</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       "pop",
+       "s+0",
+       350
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🎵",
+     "x": 80,
+     "y": 560,
+     "w": 160,
+     "fs": 110,
+     "z": 30,
+     "show": [
+      "e3+200",
+      "e3+2600"
+     ],
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(-10deg)"
+        },
+        {
+         "transform": "translateY(-60px) rotate(12deg)"
+        },
+        {
+         "transform": "translateY(0) rotate(-10deg)"
+        }
+       ],
+       "e3+200",
+       700,
+       "ease-in-out",
+       4
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🎶",
+     "x": 820,
+     "y": 520,
+     "w": 160,
+     "fs": 110,
+     "z": 30,
+     "show": [
+      "e3+200",
+      "e3+2600"
+     ],
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(-10deg)"
+        },
+        {
+         "transform": "translateY(-60px) rotate(12deg)"
+        },
+        {
+         "transform": "translateY(0) rotate(-10deg)"
+        }
+       ],
+       "e3+200",
+       700,
+       "ease-in-out",
+       4
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🎵",
+     "x": 860,
+     "y": 820,
+     "w": 160,
+     "fs": 110,
+     "z": 30,
+     "show": [
+      "e3+200",
+      "e3+2600"
+     ],
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(-10deg)"
+        },
+        {
+         "transform": "translateY(-60px) rotate(12deg)"
+        },
+        {
+         "transform": "translateY(0) rotate(-10deg)"
+        }
+       ],
+       "e3+200",
+       700,
+       "ease-in-out",
+       4
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🎶",
+     "x": 60,
+     "y": 880,
+     "w": 160,
+     "fs": 110,
+     "z": 30,
+     "show": [
+      "e3+200",
+      "e3+2600"
+     ],
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(-10deg)"
+        },
+        {
+         "transform": "translateY(-60px) rotate(12deg)"
+        },
+        {
+         "transform": "translateY(0) rotate(-10deg)"
+        }
+       ],
+       "e3+200",
+       700,
+       "ease-in-out",
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  "tipp3": {
+   "bg": "petrol",
+   "cast": [
+    "leo"
+   ],
+   "enter": false,
+   "pos": {
+    "leo": [
+     140,
+     600,
+     760
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 1/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 560,
+     "y": 245,
+     "w": 500,
+     "h": 130,
+     "z": 46,
+     "inner": "<div style=\"background:#fff6e6;border:6px solid #1d1d1b;border-radius:16px;box-shadow:6px 6px 0 #1d1d1b;padding:12px 28px 6px;font:400 76px var(--display)\">👥 1'998</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 60,
+     "y": 370,
+     "w": 960,
+     "h": 200,
+     "z": 25,
+     "inner": "<div style=\"background:#fff6e6;color:#1d1d1b;border:8px solid #1d1d1b;border-radius:22px;box-shadow:10px 10px 0 #1d1d1b;padding:20px 30px 12px;text-align:center;font:400 70px/1.05 var(--display);transform:rotate(-2deg)\">Tipp 3: Authentisch sein ✨</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       "pop",
+       "s+0",
+       350
+      ]
+     ]
+    }
+   ]
+  },
+  "reveal": {
+   "bg": "sky",
+   "cast": [
+    "mila",
+    "leo",
+    "jonas",
+    "aysha"
+   ],
+   "enter": false,
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 1/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 560,
+     "y": 245,
+     "w": 500,
+     "h": 130,
+     "z": 46,
+     "inner": "<div style=\"background:#fff6e6;border:6px solid #1d1d1b;border-radius:16px;box-shadow:6px 6px 0 #1d1d1b;padding:12px 28px 6px;font:400 76px var(--display)\">👥 1'998</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "s",
+      "s+900"
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 560,
+     "y": 245,
+     "w": 500,
+     "h": 130,
+     "z": 46,
+     "inner": "<div style=\"background:#fff6e6;border:6px solid #1d1d1b;border-radius:16px;box-shadow:6px 6px 0 #1d1d1b;padding:12px 28px 6px;font:400 76px var(--display)\">👥 1'997</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "s+900",
+      "e5+300"
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 560,
+     "y": 245,
+     "w": 500,
+     "h": 130,
+     "z": 46,
+     "inner": "<div style=\"background:#fff6e6;border:6px solid #1d1d1b;border-radius:16px;box-shadow:6px 6px 0 #1d1d1b;padding:12px 28px 6px;font:400 76px var(--display)\">👥 1'996</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "e5+300",
+      "c6-1000"
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 560,
+     "y": 245,
+     "w": 500,
+     "h": 130,
+     "z": 46,
+     "inner": "<div style=\"background:#fff6e6;border:6px solid #1d1d1b;border-radius:16px;box-shadow:6px 6px 0 #1d1d1b;padding:12px 28px 6px;font:400 76px var(--display)\">👥 1'997</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "c6-1000",
+      "s+60000"
+     ]
+    },
+    {
+     "k": "small",
+     "text": "-1",
+     "x": 900,
+     "y": 360,
+     "w": 200,
+     "fs": 120,
+     "tc": "#e0322c",
+     "z": 47,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translateY(0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translateY(-150px)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "s+900",
+       1000,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "-1",
+     "x": 900,
+     "y": 360,
+     "w": 200,
+     "fs": 120,
+     "tc": "#e0322c",
+     "z": 47,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translateY(0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translateY(-150px)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e5+300",
+       1000,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "+1",
+     "x": 900,
+     "y": 360,
+     "w": 200,
+     "fs": 120,
+     "tc": "#1f8a4c",
+     "z": 47,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translateY(0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translateY(-150px)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "c6-1000",
+       1000,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": -20,
+     "y": 400,
+     "w": 440,
+     "h": 250,
+     "z": 25,
+     "inner": "<div style=\"background:#fff6e6;color:#1d1d1b;border:8px solid #1d1d1b;border-radius:22px;box-shadow:10px 10px 0 #1d1d1b;padding:20px 30px 12px;text-align:center;font:400 58px/1.05 var(--display);transform:rotate(-4deg)\">Tipp 3:<br>Authentisch sein</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       "pop",
+       "s+60",
+       300
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 500,
+     "y": 380,
+     "w": 320,
+     "h": 320,
+     "z": 4,
+     "style": "border:16px solid #fff6e6;border-radius:50%;box-shadow:0 0 60px #fff6e6,inset 0 0 40px #fff6e6"
+    },
+    {
+     "k": "rect",
+     "x": 720,
+     "y": 470,
+     "w": 340,
+     "h": 130,
+     "z": 25,
+     "inner": "<div style=\"background:#e8b22c;color:#1d1d1b;border:8px solid #1d1d1b;border-radius:22px;box-shadow:10px 10px 0 #1d1d1b;padding:20px 30px 12px;text-align:center;font:400 52px/1.05 var(--display);transform:rotate(6deg)\">APPLAUS 👏</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       "pop",
+       "s+160",
+       300
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 60,
+     "y": 380,
+     "w": 960,
+     "h": 170,
+     "z": 48,
+     "inner": "<div style=\"display:flex;align-items:center;gap:22px;background:#fff;border:6px solid #1d1d1b;border-radius:30px;box-shadow:10px 10px 0 #1d1d1b;padding:18px 30px;width:900px\"><div style=\"width:96px;height:96px;flex:none\">{DONUT}</div><div style=\"font:900 46px/1.15 Nunito,Arial,sans-serif;text-align:left\">Mama folgt dir jetzt. 💛</div></div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(-560px)"
+        },
+        {
+         "transform": "translateY(0)"
+        }
+       ],
+       "c6-1350",
+       380,
+       "cubic-bezier(.2,1.2,.5,1)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "outro": {
+  "dur": 2.8,
+  "bg": "mustard",
+  "els": [
+   {
+    "k": "rect",
+    "x": 390,
+    "y": 330,
+    "w": 300,
+    "h": 300,
+    "z": 5,
+    "inner": "<div style=\"width:100%;height:100%;filter:drop-shadow(10px 10px 0 #1d1d1b)\">{DONUT}</div>",
+    "style": "display:flex;align-items:center;justify-content:center",
+    "a": [
+     [
+      "pop",
+      "s+0",
+      400
+     ]
+    ]
+   },
+   {
+    "k": "big",
+    "text": "Morgen:",
+    "x": 60,
+    "y": 720,
+    "w": 960,
+    "fs": 130,
+    "align": "center",
+    "a": [
+     [
+      "slam",
+      "s+250",
+      350
+     ]
+    ]
+   },
+   {
+    "k": "big",
+    "text": "Jonas 🔧",
+    "x": 60,
+    "y": 880,
+    "w": 960,
+    "fs": 190,
+    "align": "center",
+    "tc": "#ff7a5c",
+    "a": [
+     [
+      "slam",
+      "s+650",
+      380
+     ]
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 40,
+    "y": 1200,
+    "w": 1000,
+    "h": 90,
+    "z": 10,
+    "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 2/5</div>",
+    "style": "display:flex;align-items:center;justify-content:center",
+    "a": [
+     [
+      "up",
+      "s+900",
+      400
+     ]
+    ]
+   }
+  ]
+ },
+ "sfx": [
+  {
+   "at": "e2+700",
+   "fx": "sad",
+   "gain": 0.7
+  },
+  {
+   "at": "e3+250",
+   "fx": "recorder",
+   "gain": 0.9,
+   "dur": 2.3
+  },
+  {
+   "at": "e3+2700",
+   "fx": "sad",
+   "gain": 0.7
+  },
+  {
+   "at": "c5-2000",
+   "fx": "scratch",
+   "gain": 0.8
+  },
+  {
+   "at": "c5-1950",
+   "fx": "whoosh",
+   "gain": 0.4,
+   "dur": 0.35
+  },
+  {
+   "at": "c5-1100",
+   "fx": "sad",
+   "gain": 0.6
+  },
+  {
+   "at": "e5+300",
+   "fx": "sad",
+   "gain": 0.7
+  },
+  {
+   "at": "c6-1350",
+   "fx": "ding",
+   "gain": 0.5
+  },
+  {
+   "at": "c6-1000",
+   "fx": "bloop",
+   "gain": 0.35
+  },
+  {
+   "at": "end-2750",
+   "fx": "whoosh",
+   "gain": 0.4,
+   "dur": 0.3
+  },
+  {
+   "at": "end-2150",
+   "fx": "impact",
+   "gain": 0.5
+  }
+ ],
+ "music_mute": [
+  [
+   "e2+50",
+   "e2+1800"
+  ],
+  [
+   "e3+150",
+   "e3+2700"
+  ],
+  [
+   "c5-2000",
+   "c5-1000"
+  ]
+ ],
+ "cover": "c5-700"
+}
