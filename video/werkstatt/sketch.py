@@ -21,7 +21,8 @@ import soundfile as sf
 from common import OUT, ROOT
 
 SR = 48000
-LEAD, TAIL = 0.22, 0.30        # seconds before and after a line
+LEAD, TAIL = 0.10, 0.16        # seconds before and after a line (TikTok pace)
+MAX_GAP = 0.18                 # longest pause kept inside a line
 END_CARD = 2.4                 # seconds of the end card
 NAMES = {"mila": "Mila", "leo": "Leo", "aysha": "Aysha", "jonas": "Jonas", "vreni": "Tante Vreni"}
 TINT = {"mila": "#ff7a5c", "leo": "#7fd6b5", "aysha": "#e8b22c", "jonas": "#1f6f78", "vreni": "#f4a6c0"}
@@ -32,6 +33,7 @@ ap.add_argument("script")
 ap.add_argument("--music", help="background track, relative to claude-sjs/assets/music/")
 ap.add_argument("--music-db", type=float, default=-18.0)
 ap.add_argument("--reuse-picture", action="store_true")
+ap.add_argument("--tempo", type=float, default=1.15, help="speak faster without changing the pitch")
 args = ap.parse_args()
 script = json.loads((ROOT / args.script).read_text(encoding="utf-8"))
 work = OUT / script["id"]
@@ -61,6 +63,16 @@ for first, ns in groups:
     for n in ns:
         y, _ = librosa.load(work / "best" / f"{n:02d}-{cues[n]['who']}.wav", sr=SR, mono=True)
         y, _ = librosa.effects.trim(y, top_db=40)
+        parts = librosa.effects.split(y, top_db=38)
+        if len(parts) > 1:  # shorten long pauses inside the line
+            keep, gap = [], int(MAX_GAP * SR)
+            for i, (a, b) in enumerate(parts):
+                if i:
+                    keep.append(y[parts[i - 1][1]:parts[i - 1][1] + min(gap, a - parts[i - 1][1])])
+                keep.append(y[a:b])
+            y = np.concatenate(keep)
+        if args.tempo != 1:
+            y = librosa.effects.time_stretch(y, rate=args.tempo)
         clips.append((t + LEAD, y * (0.6 if len(ns) > 1 else 1.0)))
         longest = max(longest, len(y) / SR)
     for n in ns:
