@@ -231,8 +231,7 @@ shots.append({"dur": ms(END_CARD), "bg": "coral", "rays": True, "els": [
     {"k": "brand", "x": 90, "y": 330, "w": 900, "fs": 170, "a": [["slam", 0, 500]]},
     {"k": "rect", "x": 90, "y": 1080, "w": 900, "h": 150, "z": 30, "style": "display:flex;align-items:center;justify-content:center",
      "inner": '<div style="background:#1d1d1b;color:#fff6e6;border-radius:999px;padding:22px 44px 14px;'
-              'font:400 76px var(--display);box-shadow:8px 8px 0 #fff6e6">donutclique.ch</div>', "a": [["pop", 400, 450]]},
-    {"k": "box", "text": "Gratis spielen", "x": 330, "y": 1290, "fs": 56, "a": [["up", 700, 400]]}]})
+              'font:400 76px var(--display);box-shadow:8px 8px 0 #fff6e6">donutclique.ch</div>', "a": [["pop", 400, 450]]}]})
 total = sum(s["dur"] for s in shots)
 (work / "shots.json").write_text(json.dumps({"shots": shots, "cover": shots[0]["dur"] + 900}, ensure_ascii=False))
 (work / "timeline.json").write_text(json.dumps(timeline, indent=1))
