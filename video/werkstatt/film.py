@@ -52,6 +52,8 @@ for b in film["beats"]:
         y = y * (10 ** (VOICE_DB / 20) / (np.sqrt(np.mean(loud ** 2)) + 1e-9))
         b.update(who=c["who"], line=c["text"], lead=b.get("lead", LEAD), voice=round(len(y) / SR * 1000))
         b["dur"] = b["lead"] + b["voice"] + b.get("pad", PAD)
+        if b.get("freeze") == "end":  # the picture stops when the line is over
+            b["freeze"] = b["lead"] + b["voice"] + 150
         voices.append((t + b["lead"], y))
     b["start"] = t
     t += b["dur"]
@@ -102,12 +104,51 @@ def hit():
     return (boom + rng.normal(0, 1, m) * env(m, 0.001, 0.12) * 0.5) * 0.8
 
 
-SFX = {"heartbeat": None, "klonk": klonk, "click": click, "hit": hit}
-GAIN = {"heartbeat": 0.35, "klonk": 0.5, "click": 0.35, "hit": 0.6}
+def buzz():  # a phone vibrating on a table: two short rattles
+    m = int(0.75 * SR); x = np.arange(m) / SR
+    gate = ((x % 0.38) < 0.22).astype(np.float32)
+    return np.sign(np.sin(2 * np.pi * 150 * x)) * 0.5 * gate * np.minimum(1, (x % 0.38) / 0.01)
+
+
+def typing():  # soft keys for half a second
+    m = int(0.6 * SR); out = np.zeros(m, np.float32)
+    for k in range(7):
+        i = int((k * 0.08 + rng.uniform(0, 0.02)) * SR); n = int(0.03 * SR)
+        out[i:i + n] += rng.normal(0, 1, n) * env(n, 0.0005, 0.004) * 0.5
+    return out
+
+
+def whoosh():  # air: noise that swells and falls, darker at the end
+    m = int(0.8 * SR); x = np.arange(m) / SR
+    y = np.convolve(rng.normal(0, 1, m), np.ones(12) / 12, mode="same")
+    return y * np.sin(np.pi * x / 0.8) ** 2 * 1.2
+
+
+def rain(sec):  # a soft rain bed
+    m = int(sec * SR)
+    y = np.convolve(rng.normal(0, 1, m), np.ones(6) / 6, mode="same") * 0.35
+    drops = np.zeros(m, np.float32)
+    for i in rng.integers(0, m, int(sec * 40)):
+        n = int(0.01 * SR); drops[i:i + n] += rng.normal(0, 1, min(n, m - i)) * 0.25
+    fade = np.minimum(1, np.minimum(np.arange(m), m - np.arange(m)) / (0.4 * SR))
+    return (y + drops) * fade
+
+
+SFX = {"heartbeat": None, "rain": None, "klonk": klonk, "click": click, "hit": hit, "buzz": buzz, "typing": typing, "whoosh": whoosh}
+GAIN = {"heartbeat": 0.35, "rain": 0.5, "klonk": 0.5, "click": 0.35, "hit": 0.6, "buzz": 0.35, "typing": 0.6, "whoosh": 0.5}
 for b in beats:
-    for name in b.get("sfx", []):
-        i = int(b["start"] / 1000 * SR)
-        if name == "heartbeat":  # under this beat and the next one
+    names = list(b.get("sfx", []))
+    if "chat" in b:  # keys while each message is typed
+        step = (b.get("voice") or b["dur"]) / (len(b["chat"]) + 1)
+        names += [f"typing@{int(b.get('lead', 0) + k * step)}" for k in range(len(b["chat"]))]
+    for item in names:
+        name, _, at = item.partition("@")  # "hit@1200": 1200 ms into the beat; "hit@end": when the line is over
+        at = (b.get("lead", 0) + b.get("voice", 0) + 150) if at == "end" else int(at or 0)
+        i = int((b["start"] + at) / 1000 * SR)
+        if name == "rain":
+            y = rain(b["dur"] / 1000) * GAIN[name]
+            bed[i:i + len(y)] += y[: max(0, n - i)]
+        elif name == "heartbeat":  # under this beat and the next one
             y = heartbeat(b["dur"] / 1000 + (beats[beats.index(b) + 1]["dur"] / 1000 if b is not beats[-1] else 0)) * GAIN[name]
             bed[i:i + len(y)] += y[: max(0, n - i)]
         else:
@@ -122,16 +163,20 @@ for b in beats:
             current["end"] = b["start"]
             parts.append(current)
         current = None if b["music"] == "stop" else {"key": b["music"], "start": b["start"]}
+    if current and "hit" in b:  # this beat (plus "hit" ms) is where the track's hit point should land
+        current["hit"] = b["start"] + (0 if b["hit"] is True else b["hit"])
 if current:
     current["end"] = total
     parts.append(current)
-FROM = {"suspense": 1.0, "title": 9.0, "vlog": 8.0}  # seconds into the track: the vlog beat drops at 8 s
-LEVEL = {"suspense": -8, "title": -4, "vlog": -17}
 music = np.zeros(n, np.float32)
 for p in parts:
     meta = film["music"][p["key"]]
-    y, _ = librosa.load(music_file(meta["file"]), sr=SR, mono=True, offset=FROM[p["key"]], duration=(p["end"] - p["start"]) / 1000 + 1.5)
-    y = y * (10 ** (LEVEL[p["key"]] / 20))
+    start = meta.get("from", 0.0)  # seconds into the track
+    if "hit" in p and "hit" in meta:
+        start = meta["hit"] - (p["hit"] - p["start"]) / 1000
+    pad = max(0.0, -start)  # the track would have to start before the part: begin later instead
+    y, _ = librosa.load(music_file(meta["file"]), sr=SR, mono=True, offset=max(0.0, start), duration=(p["end"] - p["start"]) / 1000 + 1.5 - pad)
+    y = np.concatenate([np.zeros(int(pad * SR), np.float32), y]) * (10 ** (meta.get("level", -12) / 20))
     m = len(y); fade = int(0.8 * SR)
     y[:int(0.3 * SR)] *= np.linspace(0, 1, int(0.3 * SR))
     y[-fade:] *= np.linspace(1, 0, fade)
