@@ -15,7 +15,7 @@ function portraits() {
   return JSON.parse(m[1]);
 }
 
-// pop.html names the fonts as fonts/<file>; this maps them to the game's assets/fonts
+// the @font-face rules for the game's assets/fonts; the renderers add them to pop.html
 function fontsCss() {
   const f = (name) => 'file://' + path.join(dir, 'assets', 'fonts', name + '.woff2');
   return '@font-face{font-family:"Luckiest Guy";src:url(' + f('luckiest-guy-latin-400-normal') + ') format("woff2")}' +
