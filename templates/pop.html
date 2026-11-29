@@ -108,7 +108,8 @@ function bg(color, o) { o = o || {}; const c = C[color]; return (o.rays === fals
 function sceneBand(key, o) { // scene background, sliced into a band
   return '<div class="abs scene" style="' + st({ left: 0, top: o.top || 0, width: 1080, height: o.h, 'z-index': 1 }) + '">' + window.S[key].replace(/<div class="scene"[^>]*>|<\/div>$/g, '').replace(/preserveAspectRatio="[^"]*"/, 'preserveAspectRatio="xMidY' + (o.align || 'Max') + ' slice"') + '</div>';
 }
-const LOGO = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#e8a961" stroke="#fff6e6" stroke-width="7"/><path d="M14 46 Q20 18 50 14 Q82 16 87 46 Q78 40 70 48 Q60 40 50 48 Q40 40 30 48 Q22 40 14 46Z" fill="#ff7a5c" stroke="#fff6e6" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="50" r="13" fill="#1d1d1b" stroke="#fff6e6" stroke-width="6"/></svg>';
+/* The one Donut Clique logo: the game's filled donut (sjs-donut-factory, modules/donut-clique/app.html, donut( size, true )), the same as the app icon and donutclique.ch. Never draw another donut as the logo. */
+const LOGO = '<svg viewBox="0 0 46 46" xmlns="http://www.w3.org/2000/svg"><circle cx="23" cy="23" r="19" fill="#e8a961" stroke="#1d1d1b" stroke-width="4"/><circle cx="23" cy="23" r="13.5" fill="#6b3e26" stroke="#1d1d1b" stroke-width="3.5"/><path d="M13 23 L18 17 L23 27 L28 18 L33 25" fill="none" stroke="#7fd6b5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="23" r="5" fill="#bfe3df" stroke="#1d1d1b" stroke-width="3.5"/></svg>';
 function chrome(n, total) {
   return '<div class="host">' + head('leo', 104) + '<b>Leo erzählt</b></div>' + (total > 1 ? '<div class="count">' + n + '/' + total + '</div>' : '') +
     '<div class="brand">' + LOGO + 'Die Donut Clique</div>' + (total > 1 && n === 1 ? '<div class="swipe">Wischen →</div>' : '');
