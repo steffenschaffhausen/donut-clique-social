@@ -10,7 +10,7 @@ Script
   scenes  bg, cast, optional: pos {who: [x, y, w]}, enter (figures slide in, default true), halo, scene (a background
           band from templates/scenes.json), frame "phone", prop, tags, burst/burstAt/tag, cloud, top, els (renderer
           elements, see below)
-  cam     {focus: who, like: [x, y, w], delay, dur}: elements with "cam" (and the scene's figures) start zoomed in on
+  cam     {kf, delay, dur}: a free move of the camera layer (e.g. a shake), or {focus: who, like: [x, y, w], delay, dur}: elements with "cam" (and the scene's figures) start zoomed in on
           one figure, framed as it was in the shot before, then the camera pulls back to the full view
   hook    text on top of the first scene;  loop: true = no end card (the last line cuts back to the first)
   sfx     [{at, fx, gain, dur}] comic sounds (impact, whoosh, bloop, splash, splat, kaching, klonk, ding, cricket, wind)
@@ -306,6 +306,10 @@ for k, run in enumerate(runs):
     shot = {"dur": dur, "bg": sc["bg"], **({"speed": sc["speed"]} if sc.get("speed") else {}), "els": els}
     if sc.get("cam"):  # a camera move: start close on one figure, framed like "like" [x, y, w], then move to the full view
         cm = sc["cam"]
+    if sc.get("cam") and cm.get("kf"):  # a free camera move, e.g. a shake
+        shot["cam"] = {"kf": cm["kf"], "delay": at(cm.get("delay", "s+0"), t0), "dur": cm.get("dur", 900),
+                       "easing": cm.get("easing", "linear")}
+    elif sc.get("cam"):
         fx, fy, fw = pos[cm["focus"]]
         lx, ly, lw = cm["like"]
         k_ = lw / fw
@@ -399,6 +403,17 @@ def glitch(dur=0.7):
     return S.filt(buzz * gate + crackle, 'lowpass', 6000) * 0.6
 
 
+def roar(dur=2.5):
+    """A rocket engine: deep rumble and hiss, swelling in and fading out."""
+    n = int(dur * S.SR)
+    t = S.t_(n)
+    rumble = S.filt(S.noise(n), 'lowpass', 180) * 2.2
+    hiss = S.filt(S.noise(n), 'bandpass', [600, 4000]) * 0.5
+    crackle = S.noise(n) * (S.noise(n) > 2.4) * 0.5
+    env = np.minimum(1, t / 0.25) * np.minimum(1, (dur - t) / 0.9)
+    return np.tanh((rumble + hiss + crackle) * env * 1.4) * 0.8
+
+
 def wind(dur=1.5):
     n = int(dur * S.SR)
     x = S.sweep_filter(S.noise(n), 'lowpass', 500, 1400, 10)
@@ -414,7 +429,7 @@ FX = {
     "cricket": lambda g, d: cricket(d or 1.2) * g, "wind": lambda g, d: wind(d or 1.5) * g,
     "recorder": lambda g, d: recorder(d or 2.2) * g, "sad": lambda g, d: sad() * g, "scratch": lambda g, d: scratch() * g,
     "glitch": lambda g, d: glitch(d or 0.7) * g,
-    "riser": lambda g, d: S.riser(d or 1.2, g), "tick": lambda g, d: S.tick(g),
+    "riser": lambda g, d: S.riser(d or 1.2, g), "roar": lambda g, d: roar(d or 2.5) * g, "tick": lambda g, d: S.tick(g),
     "scribble": lambda g, d: sum(np.pad(S.tick(g), (int(i * 0.045 * S.SR), int((d or 1.0) * S.SR)))[:int((d or 1.0) * S.SR)]
                                  for i in range(int((d or 1.0) / 0.045))),
 }
