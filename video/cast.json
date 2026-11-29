@@ -1,0 +1,71 @@
+{
+  "_about": "The voices of Die Donut Clique. design: how the voice sounds (for Qwen3-TTS VoiceDesign). sample: the sentence of the reference clip in voices/<key>.wav. lines: what the character says in videos. f0: pitch range in Hz a take must stay in. status: open until Steffen approves the voice.",
+  "erzaehler": {
+    "name": "Erzähler",
+    "design": "A warm, rich male narrator voice in his forties, like the narrator of an animated family film. Clear standard German, playful and friendly, a slight smile in the voice, calm medium pace, resonant and professional.",
+    "sample": "In Brückwil beginnt ein Sommer, der alles verändert. Ein alter Food-Truck, fünf Freunde und eine Fritteuse, die schon bessere Tage gesehen hat.",
+    "lines": [
+      "In Brückwil beginnt ein Sommer, der alles verändert. Ein alter Food-Truck, fünf Freunde und eine Fritteuse, die schon bessere Tage gesehen hat.",
+      "Doch dann klebt ein Zettel am Lenkrad. Und plötzlich gehört ihnen ein Truck. Mit Schulden."
+    ],
+    "status": "approved 2026-11-29"
+  },
+  "mila": {
+    "name": "Mila",
+    "design": "A warm, bright female narrator voice in her thirties, like the narrator of an animated family film. Clear standard German, playful and friendly, a smile in the voice, lively medium pace, professional.",
+    "sample": "In Brückwil beginnt ein Sommer, der alles verändert. Ein alter Food-Truck, fünf Freunde und eine Fritteuse, die schon bessere Tage gesehen hat.",
+    "lines": [
+      "Sorry, sorry! Ich bin Mila. Ich hab für alles eine Liste. Sogar eine Liste meiner Listen.",
+      "Punkt eins auf meiner Liste: Teig kaufen. Du bist der Boss. Wie viel?"
+    ],
+    "status": "approved 2026-11-29 (the voice of the narrator «Erzählerin»)"
+  },
+  "leo": {
+    "name": "Leo",
+    "design": "Cartoon voice of a cheerful, hyped teenage boy, about fourteen. Energetic and bouncy with big smiles in the voice, but clear and easy to understand German pronunciation, medium pace.",
+    "sample": "Bro. Ein Food-Truck?! Bei der Hitze wollen alle was Kaltes. Ich sag nur: Eis-Donuts!",
+    "lines": [
+      "Bro. Ein Food-Truck?! Bei der Hitze wollen alle was Kaltes. Ich sag nur: Eis-Donuts!",
+      "Und wenn gar keine Glasur da ist: Nature-Donuts. Easy!"
+    ],
+    "status": "approved 2026-11-29"
+  },
+  "aysha": {
+    "name": "Aysha",
+    "design": "Cartoon voice of a smart, confident teenage girl, about fourteen. Mid-pitched, crisp and precise articulation, calm medium pace, dry sense of humour, matter-of-fact.",
+    "sample": "Ein Glace kostet hier vier Franken fünfzig. Im Laden einen Franken zwanzig. Ich bin Aysha. Ich rechne halt gern.",
+    "lines": [
+      "Ein Glace kostet hier vier Franken fünfzig. Im Laden einen Franken zwanzig. Ich bin Aysha. Ich rechne halt gern.",
+      "Mit zwei Prozent Zins pro Tag. Zins auf Zins. Die Schulden wachsen jeden Abend."
+    ],
+    "status": "voice approved 2026-11-29, «Glace» to be heard"
+  },
+  "jonas": {
+    "name": "Jonas",
+    "design": "Cartoon voice of a friendly, warm-hearted teenage boy, about fifteen. The nicest and most likeable guy in the group: gentle, relaxed and kind, a warm smile in the voice, soft and bright, youthful, mid pitch for a teenage boy. Calm medium pace, clear German pronunciation.",
+    "sample": "Die Fritteuse ist alt. Die krieg ich hin. Aber sag nicht, ich hätte nichts gesagt.",
+    "lines": [
+      "Die Fritteuse ist alt. Die krieg ich hin. Aber sag nicht, ich hätte nichts gesagt.",
+      "Engpass zuerst. Immer. Der Rest ist Deko."
+    ],
+    "status": "approved 2026-11-29 (candidate C)",
+    "f0": [
+      170,
+      280
+    ]
+  },
+  "vreni": {
+    "name": "Tante Vreni",
+    "design": "Cartoon voice of a sweet, very old great-aunt, about eighty. Thin, slightly shaky and quavering old-lady voice, a little breathy and doddery, slower pace with small hesitations, but warm, affectionate and cheerful. Clear German pronunciation.",
+    "sample": "Da bist du ja! Willkommen in Brückwil. Die Badi ist gleich um die Ecke. Geh ruhig, ich muss noch Koffer packen.",
+    "lines": [
+      "Da bist du ja! Willkommen in Brückwil. Die Badi ist gleich um die Ecke. Geh ruhig, ich muss noch Koffer packen.",
+      "Wenn er bis Ende Sommer seine Schulden selbst bezahlt, gehört er euch. Viel Glück!"
+    ],
+    "status": "new voice 2026-11-29: older, a little doddery, to be heard",
+    "f0": [
+      150,
+      320
+    ]
+  }
+}
