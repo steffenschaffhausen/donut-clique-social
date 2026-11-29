@@ -22,6 +22,7 @@ from common import OUT, ROOT
 
 SR = 48000
 LEAD, PAD = 300, 450
+VOICE_DB = -20  # every line at the same level, whoever speaks
 
 ap = argparse.ArgumentParser()
 ap.add_argument("script")
@@ -47,6 +48,8 @@ for b in film["beats"]:
         c = cues[b["cue"]]
         y, _ = librosa.load(work / "best" / f"{b['cue']:02d}-{c['who']}.wav", sr=SR, mono=True)
         y, _ = librosa.effects.trim(y, top_db=40)
+        loud = y[np.abs(y) > 0.02]  # the spoken part, without the quiet edges
+        y = y * (10 ** (VOICE_DB / 20) / (np.sqrt(np.mean(loud ** 2)) + 1e-9))
         b.update(who=c["who"], line=c["text"], lead=b.get("lead", LEAD), voice=round(len(y) / SR * 1000))
         b["dur"] = b["lead"] + b["voice"] + b.get("pad", PAD)
         voices.append((t + b["lead"], y))
@@ -62,7 +65,7 @@ if not (args.reuse_picture and (work / "picture.mp4").exists()):
 
 # ---------- sound effects, made from numbers ----------
 n = int(total / 1000 * SR) + SR
-voice, sfx = np.zeros(n, np.float32), np.zeros(n, np.float32)
+voice, sfx, bed = np.zeros(n, np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32)
 for at, y in voices:
     i = int(at / 1000 * SR)
     voice[i:i + len(y)] += y[: max(0, n - i)]
@@ -100,11 +103,16 @@ def hit():
 
 
 SFX = {"heartbeat": None, "klonk": klonk, "click": click, "hit": hit}
+GAIN = {"heartbeat": 0.35, "klonk": 0.5, "click": 0.35, "hit": 0.6}
 for b in beats:
     for name in b.get("sfx", []):
         i = int(b["start"] / 1000 * SR)
-        y = heartbeat(b["dur"] / 1000 + (beats[beats.index(b) + 1]["dur"] / 1000 if b is not beats[-1] else 0)) if name == "heartbeat" else SFX[name]()
-        sfx[i:i + len(y)] += y[: max(0, n - i)]
+        if name == "heartbeat":  # under this beat and the next one
+            y = heartbeat(b["dur"] / 1000 + (beats[beats.index(b) + 1]["dur"] / 1000 if b is not beats[-1] else 0)) * GAIN[name]
+            bed[i:i + len(y)] += y[: max(0, n - i)]
+        else:
+            y = SFX[name]() * GAIN[name]
+            sfx[i:i + len(y)] += y[: max(0, n - i)]
 
 # ---------- music: a part starts at a beat and runs until the next "music" change ----------
 parts, current = [], None
@@ -117,8 +125,8 @@ for b in beats:
 if current:
     current["end"] = total
     parts.append(current)
-FROM = {"suspense": 0.0, "title": 9.0, "vlog": 0.0}
-LEVEL = {"suspense": -15, "title": -7, "vlog": -17}
+FROM = {"suspense": 1.0, "title": 9.0, "vlog": 8.0}  # seconds into the track: the vlog beat drops at 8 s
+LEVEL = {"suspense": -8, "title": -4, "vlog": -17}
 music = np.zeros(n, np.float32)
 for p in parts:
     meta = film["music"][p["key"]]
@@ -132,7 +140,7 @@ for p in parts:
 # lower the music under the voices (simple ducking with a smoothed envelope)
 envv = np.convolve(np.abs(voice), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")
 duck = 1 - 0.6 * np.clip(envv / (envv.max() * 0.15 + 1e-9), 0, 1)
-mix = voice + music * duck + sfx
+mix = voice + (music + bed) * duck + sfx
 sf.write(work / "sound.wav", np.stack([mix, mix], axis=1) * 0.8, SR)
 
 # ---------- subtitles ----------
@@ -148,8 +156,13 @@ for b in beats:
         k += 1
 (work / "film.srt").write_text("\n".join(srt), encoding="utf-8")
 
+probe = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(work / "sound.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True).stderr
+m = json.loads(probe[probe.rindex("{"):probe.rindex("}") + 1])
+norm = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+        f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(work / "picture.mp4"), "-i", str(work / "sound.wav"),
-                "-filter_complex", "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]", "-map", "0:v", "-map", "[a]",
+                "-filter_complex", f"[1:a]{norm},aresample=48000,alimiter=limit=0.84:level=false[a]", "-map", "0:v", "-map", "[a]",
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", "-map_metadata", "-1",
                 str(work / "film.mp4")], check=True)
 print(f"film.mp4: {total / 1000:.1f} s, {len(beats)} beats, {len(srt)} subtitles")

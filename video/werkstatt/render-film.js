@@ -64,11 +64,15 @@ function between(a, b, t) { // centre moves, width changes evenly on a log scale
   const w = Math.exp(Math.log(a[2]) + (Math.log(b[2]) - Math.log(a[2])) * t), h = w * 9 / 16;
   return [ca[0] + (cb[0] - ca[0]) * t - w / 2, ca[1] + (cb[1] - ca[1]) * t - h / 2, w, h];
 }
+// By day the camera first arrives at the place (so a sticker names what is in the picture), then drifts closer while the
+// line is spoken; by night, on a tour and on 'slow' beats it moves over the whole beat.
+const arrival = (b) => (b.scene === 'day' && !b.tour && !b.slow && b.cam[0] !== b.cam[1] ? Math.min(b.dur, clamp((b.lead || 0) + 700, 1600, 2600)) : b.dur);
 function camera(b, local) {
-  const list = b.tour ? [b.cam[0]].concat(b.tour) : b.cam;
-  const t = clamp(local / b.dur, 0, 1), seg = (list.length - 1) * t, i = Math.min(list.length - 2, Math.floor(seg));
+  const list = b.tour ? [b.cam[0]].concat(b.tour) : b.cam, arrive = arrival(b);
+  const t = clamp(local / arrive, 0, 1), seg = (list.length - 1) * t, i = Math.min(list.length - 2, Math.floor(seg));
   const k = b.slow ? seg - i : ease(seg - i);
   let vb = between(shots[list[i]], shots[list[i + 1]], k);
+  if (arrive < b.dur && local > arrive) { const z = 1 + 0.06 * (local - arrive) / (b.dur - arrive), w = vb[2] / z, h = vb[3] / z; vb = [vb[0] + (vb[2] - w) / 2, vb[1] + (vb[3] - h) / 2, w, h]; }
   if (b.shake) { const s = b.shake * vb[2] / 1920 * 6, tt = (b.start + local) / 1000; vb = [vb[0] + s * (Math.sin(tt * 13.1) + 0.6 * Math.sin(tt * 27.3)), vb[1] + s * (Math.cos(tt * 11.7) + 0.5 * Math.sin(tt * 31.9)), vb[2], vb[3]]; }
   return vb;
 }
@@ -79,7 +83,7 @@ function frameState(ms) {
   if (b.image) s.image = images[b.image];
   const talking = b.cue !== undefined && local >= b.lead && local <= b.lead + b.voice + 250;
   if (b.bubble && b.who) s.bubble = { who: b.who, svg: P[b.who] || '', bg: FR[b.who], name: NAMES[b.who] || '', pop: clamp((local - b.lead + 250) / 250, 0, 1), talk: talking ? Math.abs(Math.sin(local / 90)) : 0 };
-  if (b.sticker) s.sticker = { text: b.sticker, pop: clamp((local - 300) / 280, 0, 1) };
+  if (b.sticker) { const at = arrival(b) < b.dur ? arrival(b) - 250 : (b.scene === 'day' && !b.slow ? Math.max(300, 0.55 * b.dur) : 300); s.sticker = { text: b.sticker, pop: clamp((local - at) / 280, 0, 1) }; if (s.sticker.pop <= 0) delete s.sticker; }
   if (b.tour) { const names = { muehle: 'Mühle', bauernhof: 'Bauernhof', markt: 'Markt', zuckerwerk: 'Zuckerwerk AG', dorfplatz: 'Dorfplatz' }; const seg = Math.min(b.tour.length - 1, Math.floor(clamp(local / b.dur, 0, 0.999) * b.tour.length)); s.sticker = { text: names[b.tour[seg]], pop: clamp(((local / b.dur) * b.tour.length - seg) * 4, 0, 1) }; }
   if (b.title) { const k = clamp(local / 380, 0, 1); s.title = { text: b.title, scale: 3 - 2 * ease(k) + (k >= 1 ? 0.02 * Math.sin(local / 120) : 0) }; s.flash = local < 120 ? 0.9 * (1 - local / 120) : 0; }
   if (b.text) s.text = b.text.slice(0, Math.round(b.text.length * clamp((local - b.lead) / Math.max(400, b.voice), 0, 1)));
@@ -94,7 +98,7 @@ function frameState(ms) {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 });
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
-  const tmp = path.join(path.dirname(outFile), 'film.html');
+  const tmp = path.resolve(path.dirname(outFile), 'film.html');
   fs.writeFileSync(tmp, html);
   await page.goto('file://' + tmp);
   await page.evaluate(() => Promise.all(['400 40px "Luckiest Guy"', '900 40px Nunito'].map((f) => document.fonts.load(f))));
@@ -127,6 +131,7 @@ function frameState(ms) {
       await page.screenshot({ path: path.join(path.dirname(outFile), 'still-' + ms + '.png') });
     }
     await browser.close();
+    fs.unlinkSync(tmp);
     if (errors.length) { console.error('page errors:', errors); process.exit(1); }
     return console.log('stills', process.env.STILLS);
   }

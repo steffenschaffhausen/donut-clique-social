@@ -48,7 +48,7 @@
     { "cue": 12, "scene": "day", "cam": ["kiosk", "dorfplatz"], "tour": ["muehle", "bauernhof", "markt", "zuckerwerk", "dorfplatz"], "lead": 600 },
     { "cue": 13, "scene": "day", "cam": ["dorfplatz", "dorfplatz"], "bubble": true },
     { "cue": 14, "scene": "day", "cam": ["dorfplatz", "garage"], "music": "stop", "lead": 900 },
-    { "cue": 15, "scene": "day", "cam": ["garage", "garagentor"], "sticker": "Tante Vrenis Garage", "slow": true },
-    { "cue": 16, "scene": "image", "image": "posts/08-theorie-board/slide-1.png", "bubble": true, "pad": 1600 }
+    { "cue": 15, "scene": "day", "cam": ["garage", "garagentor"], "sticker": "Tante Vrenis Garage", "slow": true, "music": "suspense", "sfx": ["heartbeat"] },
+    { "cue": 16, "scene": "image", "image": "posts/08-theorie-board/slide-1.png", "bubble": true, "pad": 1600, "music": "vlog" }
   ]
 }
