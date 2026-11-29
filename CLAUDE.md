@@ -17,3 +17,5 @@
   donutclique.ch (dough ring #e8a961, chocolate glaze #6b3e26, mint sprinkles #7fd6b5, light hole #bfe3df, ink
   outlines #1d1d1b; source: `donut( size, true )` in `sjs-donut-factory/modules/donut-clique/app.html`, copied as
   `LOGO` in `templates/pop.html`). Never draw another donut as the logo (Steffen, 29 Nov 2026).
+- **No copies of the world here:** the cast (voices, pronunciation) and Brückwil (map, camera shots) live only in the
+  private repository `sjs-donut-factory`, folder `world/`. The tools in `video/` read them from there.

@@ -1,7 +1,8 @@
 """Design a voice from its description with Qwen3-TTS VoiceDesign: several takes of the sample sentence.
 
     .venv-qwen/bin/python werkstatt/design.py jonas -n 4
-Takes go to out/takes/design/. Check them with check.py and keep the best as voices/<key>.wav.
+Takes go to out/takes/design/. Check them with check.py and show Steffen the best; his choice becomes
+sjs-donut-factory/world/cast/voices/<key>.wav.
 """
 import argparse
 import time

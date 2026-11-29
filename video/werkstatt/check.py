@@ -2,9 +2,9 @@
 
     .venv-check/bin/python werkstatt/check.py out/takes/design [--keep voices]
     .venv-check/bin/python werkstatt/check.py out/<id>/takes --script shorts/<id>.json --keep out/<id>/best
-Takes are named <key>_<i>.wav (a voice: the sample sentence), <key>-<line>_<i>.wav (a line of cast.json)
+Takes are named <key>_<i>.wav (a voice: the sample sentence), <key>-<line>_<i>.wav (a line of world/cast/cast.json)
 or <cue>-<key>_<i>.wav (a cue of a script).
-A take outside the character's pitch range (cast.json "f0") loses. --keep copies the best take of each
+A take outside the character's pitch range (world/cast/cast.json, "f0") loses. --keep copies the best take of each
 group to that folder as <key>.wav or <key>-<line>.wav.
 """
 import argparse

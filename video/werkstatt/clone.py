@@ -1,4 +1,4 @@
-"""Speak a character's lines in its fixed voice (voices/<key>.wav) with Qwen3-TTS Base.
+"""Speak a character's lines in its fixed voice (sjs-donut-factory/world/cast/voices/<key>.wav) with Qwen3-TTS Base.
 
     .venv-qwen/bin/python werkstatt/clone.py mila 0 1 -n 2
 Takes go to out/takes/clone/ as <key>-<line>_<i>.wav. Check them with check.py.
@@ -14,7 +14,7 @@ from common import CAST, OUT, VOICES, line, speak
 
 ap = argparse.ArgumentParser()
 ap.add_argument("key")
-ap.add_argument("lines", nargs="+", help="line numbers in cast.json")
+ap.add_argument("lines", nargs="+", help="line numbers in world/cast/cast.json")
 ap.add_argument("-n", type=int, default=2, help="takes per line")
 args = ap.parse_args()
 

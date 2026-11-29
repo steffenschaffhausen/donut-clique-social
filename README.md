@@ -10,7 +10,7 @@ Post images for the Instagram account [@donut.clique](https://instagram.com/donu
 | `templates/portraits.json`, `templates/scenes.json` | the clique's portraits and the game's backgrounds (without the player's own figure) |
 | `templates/sound.py` | original soundtrack for the reels: 160 BPM beat in F minor plus comic sound effects synced to the animation (numpy/scipy, no samples) |
 | `posts/<nr>-<slug>/` | one folder per post: `slide-N.png` or `reel.mp4` + `cover.png`, and `caption.md` |
-| `video/` | Erzähl-Werkstatt: narrator and character voices for the videos ([video/README.md](video/README.md)) |
+| `video/` | Erzähl-Werkstatt: tools for voices and videos ([video/README.md](video/README.md)); the cast and Brückwil themselves live in `sjs-donut-factory/world/` |
 
 Render: `node templates/render-pop.js [id ...]`, then `python3 templates/sound.py [id ...]` for the reels (needs Playwright with Chromium and ffmpeg).
 

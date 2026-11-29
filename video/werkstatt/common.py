@@ -1,13 +1,26 @@
-"""Shared paths, the cast and the pronunciation lexicon of the Erzähl-Werkstatt."""
+"""Shared paths of the Erzähl-Werkstatt; the cast and the pronunciation lexicon come from sjs-donut-factory/world/."""
 import json
+import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent  # video/
-CAST = json.loads((ROOT / "cast.json").read_text(encoding="utf-8"))
-VOICES = ROOT / "voices"          # the fixed voice of each character (reference clips)
 OUT = ROOT / "out"                # takes and renders, not in git
-_LEX = {k: v for k, v in json.loads((ROOT / "lexicon.json").read_text(encoding="utf-8")).items()
+
+
+def _world():
+    """The world of Die Donut Clique (Brückwil, the cast, voices, pronunciation) lives only in the private
+    repository sjs-donut-factory, folder world/, checked out next to this one, or wherever WORLD_DIR points."""
+    for d in (os.environ.get("WORLD_DIR"), ROOT.parent.parent / "sjs-donut-factory" / "world"):
+        if d and (Path(d) / "cast" / "cast.json").is_file():
+            return Path(d)
+    raise SystemExit("sjs-donut-factory/world/ not found: check it out next to donut-clique-social or set WORLD_DIR")
+
+
+WORLD = _world()
+CAST = json.loads((WORLD / "cast" / "cast.json").read_text(encoding="utf-8"))
+VOICES = WORLD / "cast" / "voices"  # the fixed voice of each character (reference clips)
+_LEX = {k: v for k, v in json.loads((WORLD / "cast" / "lexicon.json").read_text(encoding="utf-8")).items()
         if not k.startswith("_")}
 
 
