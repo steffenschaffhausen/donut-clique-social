@@ -1,15 +1,28 @@
 """Put a sketch together: several characters in one picture, the one who speaks hops, name tag and subtitle in sync.
 
-    .venv-check/bin/python werkstatt/sketch.py shorts/02-erster-tag-als-chef.json [--music pop/<track>.mp3]
-A sketch script has "scenes" (background, cast, props) and "cues" (scene, who, text to speak, optional "sub" for the
-subtitle, optional "together": cues with the same number are spoken at the same time). Reads out/<id>/best/<cue>-<who>.wav
-(check.py --keep), writes out/<id>/short.mp4 (1080x1920, 30 fps, H.264 + AAC 48 kHz), cover.png and timeline.json.
-Music as in short.py: never committed, found in claude-sjs/assets/music/ or MUSIC_DIR.
+    .venv-check/bin/python werkstatt/sketch.py shorts/<id>.json [--music pop/<track>.mp3] [--tempo 1.15]
+Reads out/<id>/best/<cue>-<who>.wav (check.py --keep), writes out/<id>/short.mp4 (1080x1920, 30 fps, H.264 + AAC
+48 kHz), cover.png and timeline.json. Music as in short.py: never committed, found in claude-sjs/assets/music/ or MUSIC_DIR.
+
+Script
+  cues    scene, who, text (spoken), optional: sub (subtitle), nosub, together (same number = spoken at the same time),
+          pre / post (seconds before / after the line, default LEAD / TAIL)
+  scenes  bg, cast, optional: pos {who: [x, y, w]}, enter (figures slide in, default true), halo, scene (a background
+          band from templates/scenes.json), frame "phone", prop, tags, burst/burstAt/tag, cloud, top, els (renderer
+          elements, see below)
+  hook    text on top of the first scene;  loop: true = no end card (the last line cuts back to the first)
+  sfx     [{at, fx, gain, dur}] comic sounds (impact, whoosh, bloop, splash, splat, kaching, klonk, ding, cricket, wind)
+  music_mute  [from, to] silence the music, e.g. for an awkward pause
+Times in els and sfx are tokens: "c5+200" = 200 ms after cue 5 starts, "e5-100" = 100 ms before its voice ends,
+"s+300" = 300 ms into the shot (els only), "end" = the end of the video. An element with "show": [from, to] is only
+visible in between. "{DONUT}" in a rect's inner HTML is the one Donut Clique logo (the game's donut).
 """
 import argparse
 import html
+import importlib.util
 import json
 import os
+import re
 import subprocess
 import textwrap
 from pathlib import Path
@@ -23,10 +36,16 @@ from common import OUT, ROOT
 SR = 48000
 LEAD, TAIL = 0.10, 0.16        # seconds before and after a line (TikTok pace)
 MAX_GAP = 0.18                 # longest pause kept inside a line
-END_CARD = 2.4                 # seconds of the end card
+END_CARD = 2.4                 # seconds of the end card (not for loops)
 NAMES = {"mila": "Mila", "leo": "Leo", "aysha": "Aysha", "jonas": "Jonas", "vreni": "Tante Vreni"}
 TINT = {"mila": "#ff7a5c", "leo": "#7fd6b5", "aysha": "#e8b22c", "jonas": "#1f6f78", "vreni": "#f4a6c0"}
 SUB_Y, SUB_H = 1160, 300       # subtitles above TikTok's caption area
+DONUT = ('<svg viewBox="0 0 46 46" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">'
+         '<circle cx="23" cy="23" r="19" fill="#e8a961" stroke="#1d1d1b" stroke-width="4"/>'
+         '<circle cx="23" cy="23" r="13.5" fill="#6b3e26" stroke="#1d1d1b" stroke-width="3.5"/>'
+         '<path d="M13 23 L18 17 L23 27 L28 18 L33 25" fill="none" stroke="#7fd6b5" stroke-width="3.5" '
+         'stroke-linecap="round" stroke-linejoin="round"/>'
+         '<circle cx="23" cy="23" r="5" fill="#bfe3df" stroke="#1d1d1b" stroke-width="3.5"/></svg>')
 
 ap = argparse.ArgumentParser()
 ap.add_argument("script")
@@ -37,6 +56,7 @@ ap.add_argument("--tempo", type=float, default=1.15, help="speak faster without 
 args = ap.parse_args()
 script = json.loads((ROOT / args.script).read_text(encoding="utf-8"))
 work = OUT / script["id"]
+LOOP = bool(script.get("loop"))
 
 
 def find_music(name):
@@ -57,36 +77,69 @@ for n, cue in enumerate(cues):
         groups[-1][1].append(n)
     else:
         groups.append((cue, [n]))
+
+
+def voice_of(n):
+    y, _ = librosa.load(work / "best" / f"{n:02d}-{cues[n]['who']}.wav", sr=SR, mono=True)
+    y, _ = librosa.effects.trim(y, top_db=40)
+    parts = librosa.effects.split(y, top_db=38)
+    if len(parts) > 1:  # shorten long pauses inside the line
+        keep, gap = [], int(MAX_GAP * SR)
+        for i, (a, b) in enumerate(parts):
+            if i:
+                keep.append(y[parts[i - 1][1]:parts[i - 1][1] + min(gap, a - parts[i - 1][1])])
+            keep.append(y[a:b])
+        y = np.concatenate(keep)
+    if args.tempo != 1:
+        y = librosa.effects.time_stretch(y, rate=args.tempo)
+    return y
+
+
 timeline, t, clips = [], 0.0, []
 for first, ns in groups:
-    longest = 0.0
-    for n in ns:
-        y, _ = librosa.load(work / "best" / f"{n:02d}-{cues[n]['who']}.wav", sr=SR, mono=True)
-        y, _ = librosa.effects.trim(y, top_db=40)
-        parts = librosa.effects.split(y, top_db=38)
-        if len(parts) > 1:  # shorten long pauses inside the line
-            keep, gap = [], int(MAX_GAP * SR)
-            for i, (a, b) in enumerate(parts):
-                if i:
-                    keep.append(y[parts[i - 1][1]:parts[i - 1][1] + min(gap, a - parts[i - 1][1])])
-                keep.append(y[a:b])
-            y = np.concatenate(keep)
-        if args.tempo != 1:
-            y = librosa.effects.time_stretch(y, rate=args.tempo)
-        clips.append((t + LEAD, y * (0.6 if len(ns) > 1 else 1.0)))
-        longest = max(longest, len(y) / SR)
-    for n in ns:
-        timeline.append({"cue": n, "who": cues[n]["who"], "scene": cues[n]["scene"], "start": round(t + LEAD, 3),
-                         "end": round(t + LEAD + longest, 3), "group": ns[0]})
-    t += LEAD + longest + TAIL
-voice = np.zeros(int(round((t + END_CARD) * SR)) + SR // 10, dtype=np.float32)
+    pre, post = first.get("pre", LEAD), first.get("post", TAIL)
+    ys = [voice_of(n) for n in ns]
+    longest = max(len(y) for y in ys) / SR
+    for n, y in zip(ns, ys):
+        clips.append((t + pre, y * (0.6 if len(ns) > 1 else 1.0)))
+        timeline.append({"cue": n, "who": cues[n]["who"], "scene": cues[n]["scene"], "pre": pre,
+                         "start": round(t + pre, 3), "end": round(t + pre + longest, 3), "group": ns[0]})
+    t += pre + longest + post
+total_s = t + (0 if LOOP else END_CARD)
+voice = np.zeros(int(round(total_s * SR)) + SR // 10, dtype=np.float32)
 for at, y in clips:
     i = int(round(at * SR))
     voice[i:i + len(y)] += y
 voice *= 0.89 / max(1e-6, float(np.abs(voice).max()))
-sf.write(work / "voice.wav", voice, SR)
+CUE = {c["cue"]: c for c in timeline}
+
+
+def at(token, t0=0.0):
+    """A time token as ms relative to t0 (seconds): numbers stay, "c5+200", "e5-100", "s+300", "end"."""
+    if isinstance(token, (int, float)):
+        return token
+    m = re.fullmatch(r"\s*(c|e|s|end)(\d*)\s*([+-]\s*\d+)?\s*", str(token))
+    if not m:
+        raise SystemExit(f"bad time token: {token}")
+    kind, num, off = m.group(1), m.group(2), int((m.group(3) or "0").replace(" ", ""))
+    base = {"c": lambda: CUE[int(num)]["start"], "e": lambda: CUE[int(num)]["end"], "s": lambda: t0,
+            "end": lambda: total_s}[kind]()
+    return int(round((base - t0) * 1000)) + off
+
 
 # ---------- 2. pictures: one shot per run of cues in the same scene ----------
+def clean(kf):
+    """Offsets must rise and stay within 0..1."""
+    out, last = [], -1
+    for k in kf:
+        o = min(1.0, max(0.0, k["offset"]))
+        if o < last:
+            continue
+        out.append(dict(k, offset=round(o, 5)))
+        last = o
+    return out
+
+
 def frames_visible(windows, dur, fade=60):
     """Keyframes for opacity: visible only inside the windows (ms within the shot)."""
     kf = [{"opacity": 0, "offset": 0}]
@@ -99,9 +152,9 @@ def frames_visible(windows, dur, fade=60):
 
 
 def frames_hop(windows, dur, enter=True, period=300, height=34):
-    """Keyframes for a figure: slides in at the start of the shot, hops while it speaks."""
-    kf = [{"transform": "translateY(900px)", "offset": 0}] if enter else [{"transform": "translateY(0)", "offset": 0}]
-    kf.append({"transform": "translateY(0)", "offset": min(1, 420 / dur)} if enter else {"transform": "translateY(0)", "offset": 0})
+    """Keyframes for a figure: slides in at the start of the shot (if enter), hops while it speaks."""
+    kf = [{"transform": "translateY(900px)" if enter else "translateY(0)", "offset": 0},
+          {"transform": "translateY(0)", "offset": min(1, 420 / dur) if enter else 0}]
     for a, b in windows:
         x = max(a, 420 if enter else 0)
         kf.append({"transform": "translateY(0) scale(1,1)", "offset": x / dur})
@@ -112,19 +165,6 @@ def frames_hop(windows, dur, enter=True, period=300, height=34):
             x += period
     kf.append({"transform": "translateY(0)", "offset": 1})
     return clean(kf)
-
-
-def clean(kf):
-    """Offsets must rise and stay within 0..1."""
-    out, last = [], -1
-    for k in kf:
-        o = min(1.0, max(0.0, k["offset"]))
-        if o < last:
-            continue
-        k = dict(k, offset=round(o, 5))
-        out.append(k)
-        last = o
-    return out
 
 
 def layout(cast):
@@ -163,6 +203,33 @@ def top_text(text, size=70):
             "style": "display:flex;align-items:flex-start;justify-content:center", "inner": inner, "a": [["pop", 0, 400]]}
 
 
+def resolve(el, t0, dur, windows):
+    """Time tokens in a scene element's animations and "show"; "follow" (hop with a figure, optionally after flying
+    in from "fly" within "flyMs"); the logo placeholder."""
+    el = json.loads(json.dumps(el))
+    a = []
+    if el.get("follow"):
+        kf = frames_hop(windows.get(el.pop("follow"), []), dur, enter=False)
+        if el.get("fly"):
+            kf = clean([{"transform": el.pop("fly"), "offset": 0},
+                        {"transform": "translateY(0)", "offset": el.pop("flyMs", 380) / dur}] + kf[2:])
+        a.append([kf, 0, dur, "linear"])
+    for an in el.get("a", []):
+        an = list(an)
+        if an[0] == "count":
+            an[3] = at(an[3], t0)
+        elif len(an) > 1:
+            an[1] = at(an[1], t0)
+        a.append(an)
+    if el.get("show"):
+        f, to = el.pop("show")
+        a.append([frames_visible([(at(f, t0), at(to, t0))], dur), 0, dur, "linear"])
+    el["a"] = a
+    if el.get("inner"):
+        el["inner"] = el["inner"].replace("{DONUT}", DONUT)
+    return el
+
+
 def ms(s):
     return int(round(s * 1000))
 
@@ -176,7 +243,7 @@ for c in timeline:
 shots, t0 = [], 0.0
 for k, run in enumerate(runs):
     sc = script["scenes"][run["scene"]]
-    t1 = runs[k + 1]["cues"][0]["start"] - LEAD if k + 1 < len(runs) else t
+    t1 = runs[k + 1]["cues"][0]["start"] - runs[k + 1]["cues"][0]["pre"] if k + 1 < len(runs) else t
     dur = ms(t1 - t0)
     rel = lambda s: ms(s - t0)
     els = []
@@ -187,16 +254,20 @@ for k, run in enumerate(runs):
         els.append({"k": "rect", "x": 120, "y": 380, "w": 840, "h": 1100, "z": 1,
                     "style": "border:16px solid #1d1d1b;border-radius:70px;background:rgba(255,246,230,.35);box-shadow:14px 14px 0 #1d1d1b",
                     "a": [["pop", 0, 350]]})
-    pos = layout(sc["cast"])
+    pos = dict(layout(sc["cast"]), **{w: tuple(p) for w, p in sc.get("pos", {}).items()})
     for who in sc["cast"]:
         x, y, w = pos[who]
         win = [(rel(c["start"]), rel(c["end"])) for c in run["cues"] if c["who"] == who]
         els.append({"k": "fig", "who": who, "x": x, "y": y, "w": w, "z": 10 if win else 5,
-                    "a": [[frames_hop(win, dur), 0, dur, "linear"]]})
+                    "a": [[frames_hop(win, dur, sc.get("enter", True)), 0, dur, "linear"]]})
         solo = [(rel(c["start"]), rel(c["end"])) for c in run["cues"]
                 if c["who"] == who and sum(1 for d in timeline if d["group"] == c["group"]) == 1]
-        if solo:
+        if solo and len(sc["cast"]) > 1:
             els.append(name_tag(who, x, y, w, solo, dur))
+        if sc.get("halo"):
+            els.append({"k": "rect", "x": x + w * 0.27, "y": y + w * 0.07, "w": w * 0.46, "h": w * 0.13, "z": 11,
+                        "style": "border:11px solid #e8b22c;border-radius:50%;box-shadow:0 0 34px #fff6e6,inset 0 0 18px #fff6e6",
+                        "a": [["wiggle", 0, 1400, "ease-in-out", 3]]})
         if who == sc.get("cloud"):
             first = min((rel(c["start"]) for c in run["cues"] if c["who"] == who), default=0)
             els.append({"k": "small", "text": "☁️", "x": x + w * 0.25, "y": y - 150, "w": 300, "fs": 200, "z": 20,
@@ -214,35 +285,91 @@ for k, run in enumerate(runs):
         if sc.get("tag"):
             els.append({"k": "box", "text": sc["tag"], "x": 640, "y": 560, "fs": 70, "rot": 4, "z": 31,
                         "a": [["pop", rel(hit["start"]) + 450, 350]]})
+    wins = {who: [(rel(c["start"]), rel(c["end"])) for c in run["cues"] if c["who"] == who] for who in sc["cast"]}
+    els += [resolve(e, t0, dur, wins) for e in sc.get("els", [])]
     if k == 0 and script.get("hook"):
         els.append(top_text(script["hook"], 62))
     if sc.get("top"):
         els.append(top_text(sc["top"], 84))
     seen = set()
     for c in run["cues"]:
-        if c["group"] in seen:
+        cue = cues[c["cue"]]
+        if c["group"] in seen or cue.get("nosub"):
             continue
         seen.add(c["group"])
-        cue = cues[c["cue"]]
         els.append(subtitle(cue.get("sub", cue["text"]), [(rel(c["start"]), rel(c["end"]) + 120)], dur))
-    shots.append({"dur": dur, "bg": sc["bg"], "els": els})
+    shots.append({"dur": dur, "bg": sc["bg"], **({"speed": sc["speed"]} if sc.get("speed") else {}), "els": els})
     t0 = t1
-shots.append({"dur": ms(END_CARD), "bg": "coral", "rays": True, "els": [
-    {"k": "brand", "x": 90, "y": 330, "w": 900, "fs": 170, "a": [["slam", 0, 500]]},
-    {"k": "rect", "x": 90, "y": 1080, "w": 900, "h": 150, "z": 30, "style": "display:flex;align-items:center;justify-content:center",
-     "inner": '<div style="background:#1d1d1b;color:#fff6e6;border-radius:999px;padding:22px 44px 14px;'
-              'font:400 76px var(--display);box-shadow:8px 8px 0 #fff6e6">donutclique.ch</div>', "a": [["pop", 400, 450]]}]})
+if not LOOP:
+    shots.append({"dur": ms(END_CARD), "bg": "coral", "rays": True, "els": [
+        {"k": "brand", "x": 90, "y": 330, "w": 900, "fs": 170, "a": [["slam", 0, 500]]},
+        {"k": "rect", "x": 90, "y": 1080, "w": 900, "h": 150, "z": 30, "style": "display:flex;align-items:center;justify-content:center",
+         "inner": '<div style="background:#1d1d1b;color:#fff6e6;border-radius:999px;padding:22px 44px 14px;'
+                  'font:400 76px var(--display);box-shadow:8px 8px 0 #fff6e6">donutclique.ch</div>', "a": [["pop", 400, 450]]}]})
 total = sum(s["dur"] for s in shots)
-(work / "shots.json").write_text(json.dumps({"shots": shots, "cover": shots[0]["dur"] + 900}, ensure_ascii=False))
+cover = script.get("cover")
+(work / "shots.json").write_text(json.dumps({"shots": shots, "cover": at(cover) if cover else shots[0]["dur"] + 900}, ensure_ascii=False))
 (work / "timeline.json").write_text(json.dumps(timeline, indent=1))
 if not (args.reuse_picture and (work / "picture.mp4").exists()):
     subprocess.run(["node", str(ROOT / "werkstatt" / "render-short.js"), str(work / "shots.json"),
                     str(work / "picture.mp4"), str(work / "cover.png")], check=True)
 
-# ---------- 3. sound: voices on top, music ducked under them, -14 LUFS ----------
+# ---------- 3. comic sounds on their own track ----------
+spec = importlib.util.spec_from_file_location("seriesound", ROOT.parent / "templates" / "sound.py")
+S = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(S)
+rng = np.random.default_rng(11)
+
+
+def cricket(dur=1.2):
+    n, out = int(dur * S.SR), None
+    out = np.zeros(n)
+    t = 0.05
+    while t < dur - 0.2:
+        for k in range(3):  # three chirps, then a breath
+            i = int((t + k * 0.055) * S.SR)
+            m = int(0.035 * S.SR)
+            if i + m < n:
+                out[i:i + m] += np.sin(2 * np.pi * 4300 * S.t_(m)) * np.sin(np.pi * S.t_(m) / 0.035) * 0.22
+        t += 0.42
+    return out
+
+
+def wind(dur=1.5):
+    n = int(dur * S.SR)
+    x = S.sweep_filter(S.noise(n), 'lowpass', 500, 1400, 10)
+    return x * np.sin(np.pi * S.t_(n) / dur) ** 2 * 0.5
+
+
+FX = {
+    "impact": lambda g, d: S.impact(g), "whoosh": lambda g, d: S.whoosh(g, d or 0.35), "bloop": lambda g, d: S.bloop(g),
+    "splash": lambda g, d: S.splash(g), "kaching": lambda g, d: S.kaching(g), "klonk": lambda g, d: S.klonk(g),
+    "splat": lambda g, d: S.splash(g * 0.8) + np.pad(S.impact(g * 0.5), (0, 0))[:len(S.splash(g))],
+    "ding": lambda g, d: sum(np.pad(S.pluck(m, g, 0.9), (int(i * 0.06 * S.SR), int(1.2 * S.SR)))[:int(1.2 * S.SR)]
+                             for i, m in enumerate((84, 88, 91, 96))),
+    "cricket": lambda g, d: cricket(d or 1.2) * g, "wind": lambda g, d: wind(d or 1.5) * g,
+}
+fxt = np.zeros_like(voice)
+for s in script.get("sfx", []):
+    x = FX[s["fx"]](s.get("gain", 0.6), s.get("dur"))
+    x = librosa.resample(np.asarray(x, dtype=np.float32), orig_sr=S.SR, target_sr=SR)
+    i = int(round(at(s["at"]) / 1000 * SR))
+    j = min(len(fxt), i + len(x))
+    if i < len(fxt):
+        fxt[i:j] += x[:j - i]
+if np.abs(fxt).max() > 0:
+    fxt *= 0.7 / max(0.7, float(np.abs(fxt).max()))
+sf.write(work / "voice.wav", voice + fxt * 0.8, SR)
+
+# ---------- 4. sound: voices and comic sounds on top, music ducked under them, -14 LUFS ----------
 secs = total / 1000
+mute = ""
+if script.get("music_mute"):
+    a_, b_ = (at(x) / 1000 for x in script["music_mute"])
+    mute = f",volume=enable='between(t,{a_:.2f},{b_:.2f})':volume=0"
 if music:
-    flt = (f"[1:a]aresample={SR},volume={args.music_db}dB,afade=t=in:d=0.4,afade=t=out:st={max(0, secs - 1.5):.2f}:d=1.5,atrim=0:{secs:.2f}[m];"
+    fade_out = f"afade=t=out:st={max(0, secs - 1.5):.2f}:d=1.5," if not LOOP else ""
+    flt = (f"[1:a]aresample={SR},volume={args.music_db}dB,afade=t=in:d={0.4 if not LOOP else 0.02},{fade_out}atrim=0:{secs:.2f}{mute}[m];"
            f"[2:a]aresample={SR},asplit=2[v][sc];[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];"
            f"[v][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SR}[a]")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(work / "picture.mp4"), "-stream_loop", "-1", "-i", str(music),

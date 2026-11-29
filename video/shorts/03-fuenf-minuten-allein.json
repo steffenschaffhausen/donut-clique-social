@@ -1,0 +1,1107 @@
+{
+ "id": "03-fuenf-minuten-allein",
+ "title": "5 Minuten allein",
+ "approved": "Drehbuch: Steffen, 29 November 2026 («5 Minuten allein», Loop)",
+ "format": "sketch",
+ "loop": true,
+ "music": {
+  "file": "pop/top-flow-upbeat-pop-fun-happy-commercial-music-401980.mp3",
+  "title": "Upbeat Pop Fun Happy",
+  "artist": "Top-Flow",
+  "source": "https://pixabay.com/music/",
+  "license": "Pixabay Content License"
+ },
+ "hook": "POV: Du lässt deine Clique 5 Minuten allein mit dem Donut-Truck",
+ "cues": [
+  {
+   "scene": "unschuld",
+   "who": "leo",
+   "together": 1,
+   "text": "Klar, Chef! Wir machen gar nichts!"
+  },
+  {
+   "scene": "unschuld",
+   "who": "jonas",
+   "together": 1,
+   "text": "Klar, Chef! Wir machen gar nichts!"
+  },
+  {
+   "scene": "unschuld",
+   "who": "aysha",
+   "together": 1,
+   "text": "Klar, Chef! Wir machen gar nichts!"
+  },
+  {
+   "scene": "unschuld",
+   "who": "mila",
+   "together": 1,
+   "text": "Klar, Chef! Wir machen gar nichts!"
+  },
+  {
+   "scene": "spaeter",
+   "who": "erzaehler",
+   "text": "Fünf Minuten später.",
+   "nosub": true,
+   "post": 0.25
+  },
+  {
+   "scene": "mila",
+   "who": "mila",
+   "text": "Ich hab nur kurz Teig bestellt.",
+   "pre": 0.45
+  },
+  {
+   "scene": "aysha",
+   "who": "aysha",
+   "text": "Weniger Kunden, weniger Arbeit. Genie.",
+   "pre": 0.2,
+   "post": 0.35
+  },
+  {
+   "scene": "jonas",
+   "who": "jonas",
+   "text": "Lieferung per Luftpost!",
+   "pre": 0.15,
+   "post": 0.9
+  },
+  {
+   "scene": "leo",
+   "who": "leo",
+   "text": "Das war geplant. Abonniert!",
+   "pre": 0.55,
+   "post": 0.4
+  },
+  {
+   "scene": "vreni",
+   "who": "vreni",
+   "text": "Kinder! Ich hab euch ein Kamel gekauft.",
+   "pre": 0.1,
+   "post": 0.7
+  },
+  {
+   "scene": "erklaeren",
+   "who": "mila",
+   "text": "Wir können das erklären.",
+   "pre": 0.2,
+   "post": 1.35
+  },
+  {
+   "scene": "erklaeren",
+   "who": "jonas",
+   "text": "Nein.",
+   "pre": 0.0,
+   "post": 0.35
+  }
+ ],
+ "scenes": {
+  "unschuld": {
+   "bg": "mint",
+   "cast": [
+    "leo",
+    "jonas",
+    "aysha",
+    "mila"
+   ],
+   "enter": false,
+   "halo": true,
+   "scene": "k1",
+   "els": [
+    {
+     "k": "note",
+     "title": "Bremsen:",
+     "lines": [
+      "später. – J."
+     ],
+     "x": 838,
+     "y": 452,
+     "w": 220,
+     "tfs": 30,
+     "fs": 26,
+     "rot": 8,
+     "z": 4
+    },
+    {
+     "k": "small",
+     "text": "✨",
+     "x": 40,
+     "y": 520,
+     "w": 120,
+     "fs": 90,
+     "z": 30,
+     "a": [
+      [
+       "pop",
+       "s+150",
+       300
+      ],
+      [
+       "wiggle",
+       "s+450",
+       900,
+       "ease-in-out",
+       2
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "✨",
+     "x": 930,
+     "y": 880,
+     "w": 120,
+     "fs": 80,
+     "z": 30,
+     "a": [
+      [
+       "pop",
+       "s+300",
+       300
+      ],
+      [
+       "wiggle",
+       "s+600",
+       900,
+       "ease-in-out",
+       2
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "✨",
+     "x": 480,
+     "y": 500,
+     "w": 120,
+     "fs": 70,
+     "z": 30,
+     "a": [
+      [
+       "pop",
+       "s+450",
+       300
+      ]
+     ]
+    }
+   ]
+  },
+  "spaeter": {
+   "bg": "mustard",
+   "cast": [],
+   "els": [
+    {
+     "k": "big",
+     "text": "5 Minuten\nspäter",
+     "x": 60,
+     "y": 560,
+     "w": 960,
+     "fs": 190,
+     "align": "center",
+     "a": [
+      [
+       "slam",
+       "s+0",
+       380
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 440,
+     "y": 1030,
+     "w": 200,
+     "h": 200,
+     "z": 5,
+     "inner": "<div style=\"width:100%;height:100%;filter:drop-shadow(6px 6px 0 #1d1d1b)\">{DONUT}</div>",
+     "a": [
+      [
+       "pop",
+       "s+250",
+       350
+      ]
+     ]
+    }
+   ]
+  },
+  "mila": {
+   "bg": "coral",
+   "cast": [
+    "mila"
+   ],
+   "enter": false,
+   "pos": {
+    "mila": [
+     310,
+     250,
+     460
+    ]
+   },
+   "els": [
+    {
+     "k": "small",
+     "text": "📦",
+     "x": 0,
+     "y": 1000,
+     "w": 240,
+     "fs": 190,
+     "z": 4,
+     "a": [
+      [
+       "down",
+       "s+0",
+       320,
+       "cubic-bezier(.3,1.4,.6,1)"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "📦",
+     "x": 210,
+     "y": 1000,
+     "w": 240,
+     "fs": 190,
+     "z": 4,
+     "a": [
+      [
+       "down",
+       "s+45",
+       320,
+       "cubic-bezier(.3,1.4,.6,1)"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "📦",
+     "x": 420,
+     "y": 1000,
+     "w": 240,
+     "fs": 190,
+     "z": 4,
+     "a": [
+      [
+       "down",
+       "s+90",
+       320,
+       "cubic-bezier(.3,1.4,.6,1)"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "📦",
+     "x": 630,
+     "y": 1000,
+     "w": 240,
+     "fs": 190,
+     "z": 4,
+     "a": [
+      [
+       "down",
+       "s+135",
+       320,
+       "cubic-bezier(.3,1.4,.6,1)"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "📦",
+     "x": 840,
+     "y": 1000,
+     "w": 240,
+     "fs": 190,
+     "z": 4,
+     "a": [
+      [
+       "down",
+       "s+180",
+       320,
+       "cubic-bezier(.3,1.4,.6,1)"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "📦",
+     "x": 105,
+     "y": 820,
+     "w": 240,
+     "fs": 190,
+     "z": 4,
+     "a": [
+      [
+       "down",
+       "s+225",
+       320,
+       "cubic-bezier(.3,1.4,.6,1)"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "📦",
+     "x": 315,
+     "y": 820,
+     "w": 240,
+     "fs": 190,
+     "z": 4,
+     "a": [
+      [
+       "down",
+       "s+270",
+       320,
+       "cubic-bezier(.3,1.4,.6,1)"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "📦",
+     "x": 525,
+     "y": 820,
+     "w": 240,
+     "fs": 190,
+     "z": 4,
+     "a": [
+      [
+       "down",
+       "s+315",
+       320,
+       "cubic-bezier(.3,1.4,.6,1)"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "📦",
+     "x": 735,
+     "y": 820,
+     "w": 240,
+     "fs": 190,
+     "z": 4,
+     "a": [
+      [
+       "down",
+       "s+360",
+       320,
+       "cubic-bezier(.3,1.4,.6,1)"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "📦",
+     "x": 210,
+     "y": 640,
+     "w": 240,
+     "fs": 190,
+     "z": 4,
+     "a": [
+      [
+       "down",
+       "s+405",
+       320,
+       "cubic-bezier(.3,1.4,.6,1)"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "📦",
+     "x": 420,
+     "y": 640,
+     "w": 240,
+     "fs": 190,
+     "z": 4,
+     "a": [
+      [
+       "down",
+       "s+450",
+       320,
+       "cubic-bezier(.3,1.4,.6,1)"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "📦",
+     "x": 630,
+     "y": 640,
+     "w": 240,
+     "fs": 190,
+     "z": 4,
+     "a": [
+      [
+       "down",
+       "s+495",
+       320,
+       "cubic-bezier(.3,1.4,.6,1)"
+      ]
+     ]
+    },
+    {
+     "k": "box",
+     "text": "Teig: 1000 Donuts",
+     "x": 40,
+     "y": 150,
+     "fs": 56,
+     "rot": -3,
+     "z": 30,
+     "a": [
+      [
+       "pop",
+       "c5+250",
+       300
+      ]
+     ]
+    },
+    {
+     "k": "box",
+     "text": "Kunden: 2",
+     "x": 640,
+     "y": 250,
+     "fs": 56,
+     "rot": 4,
+     "z": 30,
+     "a": [
+      [
+       "pop",
+       "c5+850",
+       300
+      ]
+     ]
+    },
+    {
+     "k": "note",
+     "title": "Milas Liste",
+     "lines": [
+      "1. Keine Panik ✗"
+     ],
+     "x": 790,
+     "y": 520,
+     "w": 260,
+     "tfs": 30,
+     "fs": 26,
+     "rot": 9,
+     "z": 6
+    },
+    {
+     "k": "small",
+     "text": "🐪",
+     "x": 1010,
+     "y": 1060,
+     "w": 120,
+     "fs": 80,
+     "z": 3,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateX(0)"
+        },
+        {
+         "transform": "translateX(-260px)"
+        }
+       ],
+       "s+0",
+       3000,
+       "linear"
+      ]
+     ]
+    }
+   ]
+  },
+  "aysha": {
+   "bg": "petrol",
+   "cast": [
+    "aysha"
+   ],
+   "enter": false,
+   "pos": {
+    "aysha": [
+     10,
+     560,
+     560
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 540,
+     "y": 400,
+     "w": 500,
+     "h": 420,
+     "z": 12,
+     "inner": "<div style=\"background:#fff6e6;border:9px solid #1d1d1b;border-radius:24px;box-shadow:12px 12px 0 #1d1d1b;padding:22px 18px;text-align:center;transform:rotate(4deg)\"><div style=\"font:900 34px Nunito,Arial\">DIE DONUT CLIQUE</div><div style=\"font:400 150px/1 var(--display);color:#ff7a5c;-webkit-text-stroke:6px #1d1d1b;paint-order:stroke fill\">35.–</div><div style=\"font:900 36px Nunito,Arial\">pro Donut</div></div>",
+     "a": [
+      [
+       "pop",
+       "s+0",
+       350
+      ]
+     ]
+    },
+    {
+     "k": "box",
+     "text": "Warteschlange: 0",
+     "x": 470,
+     "y": 880,
+     "fs": 48,
+     "rot": -3,
+     "z": 13,
+     "a": [
+      [
+       "pop",
+       "c6+300",
+       300
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 1100,
+     "y": 1000,
+     "w": 170,
+     "h": 170,
+     "z": 14,
+     "inner": "<svg viewBox=\"0 0 100 100\" width=\"100%\" height=\"100%\"><g fill=\"none\" stroke=\"#b07a3e\" stroke-width=\"5\" stroke-linecap=\"round\"><circle cx=\"50\" cy=\"50\" r=\"40\"/><path d=\"M15 40 Q50 10 85 45 M20 65 Q50 90 80 60 M30 20 Q60 50 35 85 M65 15 Q40 50 70 85 M10 55 Q50 45 90 52\"/></g></svg>",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateX(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateX(-1450px) rotate(-760deg)"
+        }
+       ],
+       "s+100",
+       2700,
+       "linear"
+      ]
+     ]
+    }
+   ]
+  },
+  "jonas": {
+   "bg": "mustard",
+   "speed": -14,
+   "cast": [
+    "jonas"
+   ],
+   "enter": false,
+   "pos": {
+    "jonas": [
+     -20,
+     580,
+     580
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 470,
+     "y": 690,
+     "w": 520,
+     "h": 380,
+     "z": 12,
+     "inner": "<svg viewBox=\"0 0 260 190\" width=\"100%\" height=\"100%\"><g stroke=\"#1d1d1b\" stroke-width=\"7\" stroke-linejoin=\"round\"><g transform=\"rotate(-35 150 110)\"><rect x=\"120\" y=\"70\" width=\"130\" height=\"56\" rx=\"12\" fill=\"#5f6f72\"/><rect x=\"236\" y=\"62\" width=\"22\" height=\"72\" rx=\"6\" fill=\"#1d1d1b\"/></g><rect x=\"20\" y=\"95\" width=\"160\" height=\"80\" rx=\"10\" fill=\"#9fb3b5\"/><rect x=\"40\" y=\"110\" width=\"60\" height=\"18\" rx=\"6\" fill=\"#ff7a5c\"/><circle cx=\"60\" cy=\"178\" r=\"12\" fill=\"#1d1d1b\"/><circle cx=\"150\" cy=\"178\" r=\"12\" fill=\"#1d1d1b\"/></g></svg>",
+     "a": [
+      [
+       "shake",
+       "c7+80",
+       350
+      ]
+     ]
+    },
+    {
+     "k": "burst",
+     "text": "BUMM!",
+     "x": 620,
+     "y": 380,
+     "w": 420,
+     "fs": 100,
+     "fill": "#ff7a5c",
+     "tc": "#fff6e6",
+     "z": 25,
+     "a": [
+      [
+       "pop",
+       "c7+80",
+       300
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 840,
+     "y": 660,
+     "w": 180,
+     "h": 180,
+     "z": 22,
+     "inner": "<div style=\"width:100%;height:100%;filter:drop-shadow(6px 6px 0 #1d1d1b)\">{DONUT}</div>",
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg) scale(.3)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(-20px,-60px) rotate(40deg) scale(.8)",
+         "opacity": 1,
+         "offset": 0.08
+        },
+        {
+         "transform": "translate(260px,-1000px) rotate(620deg) scale(1.1)",
+         "opacity": 1,
+         "offset": 1
+        }
+       ],
+       "c7+120",
+       950,
+       "cubic-bezier(.2,.7,.4,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 840,
+     "y": 660,
+     "w": 180,
+     "h": 180,
+     "z": 22,
+     "inner": "<div style=\"width:100%;height:100%;filter:drop-shadow(6px 6px 0 #1d1d1b)\">{DONUT}</div>",
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg) scale(.3)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(-20px,-60px) rotate(40deg) scale(.8)",
+         "opacity": 1,
+         "offset": 0.08
+        },
+        {
+         "transform": "translate(-120px,-1050px) rotate(-540deg) scale(1.1)",
+         "opacity": 1,
+         "offset": 1
+        }
+       ],
+       "c7+290",
+       950,
+       "cubic-bezier(.2,.7,.4,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 840,
+     "y": 660,
+     "w": 180,
+     "h": 180,
+     "z": 22,
+     "inner": "<div style=\"width:100%;height:100%;filter:drop-shadow(6px 6px 0 #1d1d1b)\">{DONUT}</div>",
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg) scale(.3)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(-20px,-60px) rotate(40deg) scale(.8)",
+         "opacity": 1,
+         "offset": 0.08
+        },
+        {
+         "transform": "translate(380px,-900px) rotate(700deg) scale(1.1)",
+         "opacity": 1,
+         "offset": 1
+        }
+       ],
+       "c7+460",
+       950,
+       "cubic-bezier(.2,.7,.4,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 840,
+     "y": 660,
+     "w": 180,
+     "h": 180,
+     "z": 22,
+     "inner": "<div style=\"width:100%;height:100%;filter:drop-shadow(6px 6px 0 #1d1d1b)\">{DONUT}</div>",
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg) scale(.3)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(-20px,-60px) rotate(40deg) scale(.8)",
+         "opacity": 1,
+         "offset": 0.08
+        },
+        {
+         "transform": "translate(60px,-1100px) rotate(480deg) scale(1.1)",
+         "opacity": 1,
+         "offset": 1
+        }
+       ],
+       "c7+630",
+       950,
+       "cubic-bezier(.2,.7,.4,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 840,
+     "y": 660,
+     "w": 180,
+     "h": 180,
+     "z": 22,
+     "inner": "<div style=\"width:100%;height:100%;filter:drop-shadow(6px 6px 0 #1d1d1b)\">{DONUT}</div>",
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg) scale(.3)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(-20px,-60px) rotate(40deg) scale(.8)",
+         "opacity": 1,
+         "offset": 0.08
+        },
+        {
+         "transform": "translate(-360px,-950px) rotate(-620deg) scale(1.1)",
+         "opacity": 1,
+         "offset": 1
+        }
+       ],
+       "c7+800",
+       950,
+       "cubic-bezier(.2,.7,.4,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 1100,
+     "y": 250,
+     "w": 320,
+     "h": 180,
+     "z": 26,
+     "inner": "<div style=\"display:flex;align-items:center;gap:4px\"><span style=\"font-size:160px;line-height:1\">🐦</span><div style=\"width:110px;height:110px\">{DONUT}</div></div>",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateX(0)"
+        },
+        {
+         "transform": "translateX(-1450px)"
+        }
+       ],
+       "c7+950",
+       1200,
+       "linear"
+      ]
+     ]
+    }
+   ]
+  },
+  "leo": {
+   "bg": "coral",
+   "cast": [
+    "leo"
+   ],
+   "enter": false,
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 160,
+     "w": 700,
+     "h": 110,
+     "z": 30,
+     "inner": "<div style=\"display:inline-block;background:#e0322c;color:#fff;border:6px solid #1d1d1b;border-radius:16px;padding:12px 26px 6px;font:400 50px var(--display);box-shadow:6px 6px 0 #1d1d1b\">● LIVE · Die Donut Clique</div>"
+    },
+    {
+     "k": "rect",
+     "x": 790,
+     "y": 160,
+     "w": 260,
+     "h": 110,
+     "z": 30,
+     "inner": "<div style=\"display:inline-block;background:#1d1d1b;color:#fff6e6;border:6px solid #1d1d1b;border-radius:16px;padding:12px 26px 6px;font:400 52px var(--display);box-shadow:6px 6px 0 #1d1d1b\">👁 3</div>",
+     "show": [
+      "s",
+      "e8+150"
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 790,
+     "y": 160,
+     "w": 260,
+     "h": 110,
+     "z": 30,
+     "inner": "<div style=\"display:inline-block;background:#1d1d1b;color:#fff6e6;border:6px solid #1d1d1b;border-radius:16px;padding:12px 26px 6px;font:400 52px var(--display);box-shadow:6px 6px 0 #1d1d1b\">👁 2</div>",
+     "show": [
+      "e8+150",
+      "s+60000"
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 450,
+     "y": 620,
+     "w": 190,
+     "h": 190,
+     "z": 25,
+     "inner": "<div style=\"width:100%;height:100%;filter:drop-shadow(6px 6px 0 #1d1d1b)\">{DONUT}</div>",
+     "follow": "leo",
+     "fly": "translate(-800px,-260px) rotate(-420deg)",
+     "flyMs": 380
+    },
+    {
+     "k": "burst",
+     "text": "SPLAT!",
+     "x": 600,
+     "y": 330,
+     "w": 420,
+     "fs": 96,
+     "fill": "#7fd6b5",
+     "z": 26,
+     "a": [
+      [
+       "pop",
+       "s+380",
+       300
+      ]
+     ]
+    }
+   ]
+  },
+  "vreni": {
+   "bg": "pink",
+   "cast": [
+    "vreni"
+   ],
+   "enter": false,
+   "frame": "phone",
+   "els": [
+    {
+     "k": "box",
+     "text": "📞 Tante Vreni ruft an",
+     "x": 220,
+     "y": 250,
+     "fs": 54,
+     "rot": -2,
+     "z": 30,
+     "a": [
+      [
+       "pop",
+       "s+0",
+       300
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🐪",
+     "x": 1100,
+     "y": 700,
+     "w": 620,
+     "fs": 440,
+     "z": 30,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateX(0)"
+        },
+        {
+         "transform": "translateX(-540px)"
+        }
+       ],
+       "c9+650",
+       450,
+       "cubic-bezier(.2,1.3,.5,1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "erklaeren": {
+   "bg": "sky",
+   "cast": [
+    "leo",
+    "jonas",
+    "aysha",
+    "mila"
+   ],
+   "enter": false,
+   "els": [
+    {
+     "k": "rect",
+     "x": 100,
+     "y": 705,
+     "w": 105,
+     "h": 105,
+     "z": 25,
+     "inner": "<div style=\"width:100%;height:100%;filter:drop-shadow(6px 6px 0 #1d1d1b)\">{DONUT}</div>",
+     "follow": "leo"
+    },
+    {
+     "k": "small",
+     "text": "🐪",
+     "x": 850,
+     "y": 300,
+     "w": 300,
+     "fs": 230,
+     "z": 3
+    },
+    {
+     "k": "box",
+     "text": "zirp … zirp …",
+     "x": 330,
+     "y": 420,
+     "fs": 50,
+     "rot": -2,
+     "z": 30,
+     "show": [
+      "e10+80",
+      "c11-30"
+     ]
+    }
+   ]
+  }
+ },
+ "sfx": [
+  {
+   "at": "c0-90",
+   "fx": "ding",
+   "gain": 0.45
+  },
+  {
+   "at": "c4-260",
+   "fx": "whoosh",
+   "gain": 0.4,
+   "dur": 0.3
+  },
+  {
+   "at": "c4-130",
+   "fx": "impact",
+   "gain": 0.55
+  },
+  {
+   "at": "c5-420",
+   "fx": "impact",
+   "gain": 0.3
+  },
+  {
+   "at": "c5-260",
+   "fx": "impact",
+   "gain": 0.3
+  },
+  {
+   "at": "c5-120",
+   "fx": "impact",
+   "gain": 0.35
+  },
+  {
+   "at": "c6-180",
+   "fx": "wind",
+   "gain": 0.6,
+   "dur": 2.6
+  },
+  {
+   "at": "c7+80",
+   "fx": "impact",
+   "gain": 0.9
+  },
+  {
+   "at": "c7+120",
+   "fx": "whoosh",
+   "gain": 0.25,
+   "dur": 0.3
+  },
+  {
+   "at": "c7+290",
+   "fx": "whoosh",
+   "gain": 0.25,
+   "dur": 0.3
+  },
+  {
+   "at": "c7+460",
+   "fx": "whoosh",
+   "gain": 0.25,
+   "dur": 0.3
+  },
+  {
+   "at": "c7+630",
+   "fx": "whoosh",
+   "gain": 0.25,
+   "dur": 0.3
+  },
+  {
+   "at": "c7+800",
+   "fx": "whoosh",
+   "gain": 0.25,
+   "dur": 0.3
+  },
+  {
+   "at": "c7+980",
+   "fx": "bloop",
+   "gain": 0.25
+  },
+  {
+   "at": "c8-560",
+   "fx": "whoosh",
+   "gain": 0.4,
+   "dur": 0.35
+  },
+  {
+   "at": "c8-170",
+   "fx": "splat",
+   "gain": 0.85
+  },
+  {
+   "at": "c9+650",
+   "fx": "whoosh",
+   "gain": 0.35,
+   "dur": 0.3
+  },
+  {
+   "at": "c9+1150",
+   "fx": "bloop",
+   "gain": 0.3
+  },
+  {
+   "at": "e10+80",
+   "fx": "cricket",
+   "gain": 0.9,
+   "dur": 1.25
+  }
+ ],
+ "music_mute": [
+  "e10+40",
+  "end"
+ ],
+ "cover": "c7+500"
+}
