@@ -1,7 +1,11 @@
 # Erzähl-Werkstatt – voices for the videos
 
 Narrator and character voices for the videos of Die Donut Clique (YouTube, YouTube Shorts, TikTok,
-Instagram Reels). Everything runs on a normal CPU, without a paid service.
+Instagram Reels), and a tool any other project can use for spoken text. Everything runs on a normal CPU,
+without a paid service.
+
+For Claude: the skill `/ki-stimmen` in `claude-sjs` sums up rules and workflow; the knowledge and decisions are
+on the Notion page «🎙️ KI-Stimmen» (under «🛠️ Arbeiten mit KI»).
 
 ## Rules
 
@@ -57,6 +61,52 @@ source and licence.
 
 **Every video description** says that the voices are made by AI and lists the licences: voices Qwen3-TTS
 (Apache 2.0), music (title, artist, Pixabay), fonts Luckiest Guy (Apache 2.0) and Nunito (SIL OFL 1.1).
+
+## The cast
+
+| Key | Voice | Approved |
+|---|---|---|
+| `erzaehler` | narrator: warm, deep, calm, a smile in the voice | 29 Nov 2026 |
+| `mila` | the voice designed as the female narrator: warm, bright, lively | 29 Nov 2026 |
+| `leo` | cheerful, hyped teenage boy, clear | 29 Nov 2026 |
+| `aysha` | smart, confident teenage girl, precise, dry humour | 29 Nov 2026 |
+| `jonas` | the friendliest of the clique: warm, gentle teenage boy (candidate C) | 29 Nov 2026 |
+| `vreni` | Swiss grandmother: clearly female, slow, a little trembling, warm (candidate E) | 29 Nov 2026 |
+
+The descriptions, sample sentences and pitch ranges are in `cast.json`. These voices belong to these characters:
+another project gets its own cast (new entries in `cast.json`, its own approval), so a voice never stands for
+two characters.
+
+## Using the voices elsewhere
+
+- **Any Claude session** with this repository can speak new lines: `werkstatt/clone.py` or a script for
+  `werkstatt/speak.py`. The network must reach Hugging Face (`huggingface.co`, `us.aws.cdn.hf.co`,
+  `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`, `transfer.xethub.hf.co`, `cdn-lfs.hf.co`).
+- **In the game or the app** (`sjs-donut-factory`, `sjs-donut-clique-app`): only as finished audio files shipped
+  with the game. The app sends nothing and must keep it that way, so no speech is generated on the device or
+  fetched from a server. A spoken line is an asset like a picture: approved by Steffen, then built in.
+- **Trailers and the website**: the same; the trailers in `sjs-donut-factory/assets/video` could get a narrator.
+- **Other games** (Gods & Commandments, Two Cradles): design their own cast with `design.py`.
+- **Not for Caro's AI**: this repository and the voices are in Steffen's area (ai-collaboration RULES.md).
+
+## Lessons learned (29 Nov 2026)
+
+- **Design once, then clone.** VoiceDesign invents a new voice on every call; a character only sounds the same
+  in every video when its approved take is fixed in `voices/` and new lines are cloned from it.
+- **Several takes, then check.** 2–4 takes per line; Whisper picks the clearest. About 20–40 s per take on 4 CPUs.
+- **Claude cannot hear.** Whisper and the pitch catch mumbling and wrong words, not an accent, an age or a mood.
+  Steffen listens to every new voice; offering 3 candidates side by side worked best.
+- **Very hyped descriptions swallow words.** Leo's design take was unclear; the clone of his fixed voice is clear.
+- **English words** («Bro», «Food-Truck») pull some takes into English. Against an accent: «native German speaker,
+  no English or American accent» in the description.
+- **Swiss words, places and web addresses** go into `lexicon.json`: Glace → Glasse, Brückwil → Brückwiel,
+  donutclique.ch → Donut-Clique Punkt C H. It works for every voice.
+- **Write numbers as words.** Whisper sometimes adds «Euro» to a price by itself; ask Steffen to listen.
+- **Pitch is only a hint.** Jonas at 91 Hz sounded «creepy and too old», at 220 Hz «super»; Vreni at 189 Hz not
+  female enough. The `f0` range in `cast.json` keeps takes near the approved voice.
+- **Chatterbox Multilingual** (MIT) was tried as a second clone engine: it keeps the pitch better but made more
+  mistakes in German; Steffen preferred Qwen3-TTS.
+- **Loudness:** Shorts, TikTok and Reels expect about -14 LUFS; `short.py` sets it.
 
 ## Swiss words
 
