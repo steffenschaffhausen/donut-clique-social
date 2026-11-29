@@ -59,6 +59,26 @@ subtitles every line, lowers the music under the voices and brings the sound to 
 `out/<id>/short.mp4` stays out of git until Steffen approves it. A music file is never committed here: the Pixabay licence
 forbids passing on a track as a file of its own.
 
+## Films (16:9)
+
+A landscape film is a script in `films/<id>.json`: the music, the cues (who says what) and the **beats**, one per shot.
+A beat names its scene (`night`, `day`, `black`, `title`, `image`), its camera (`cam: [from, to]`, shots of
+`world/brueckwil/brueckwil.json`; `tour` adds stops in between) and its effects (`letterbox`, `rec` for Leo's camera,
+`shake`, `bubble` for the speaker's portrait, `sticker`, `smoke`, `sfx`, `music`). A beat with a cue lasts as long as
+its line; others have a fixed `dur`.
+
+```
+.venv-qwen/bin/python werkstatt/speak.py films/mach-was-draus.json -n 2
+.venv-check/bin/python werkstatt/check.py out/mach-was-draus/takes --script films/mach-was-draus.json --keep out/mach-was-draus/best
+.venv-check/bin/python werkstatt/film.py films/mach-was-draus.json
+```
+
+`film.py` builds the timeline, draws the pictures with `render-film.js` (the map of Brückwil by day or by night from
+`sjs-donut-factory/world/`, the portraits and fonts from the game), makes the sound effects from numbers (no sample
+files, no licence), lowers the music under the voices, brings the sound to -14 LUFS and writes `film.srt` for YouTube.
+To check pictures without a whole render: `STILLS=1200,5000 node werkstatt/render-film.js out/<id>/timeline.json
+out/<id>/picture.mp4` writes `still-<ms>.png`. Like a Short, `out/<id>/film.mp4` stays out of git.
+
 ## Lessons learned (29 Nov 2026)
 
 - **Design once, then clone.** VoiceDesign invents a new voice on every call.
@@ -78,7 +98,8 @@ forbids passing on a track as a file of its own.
 
 | Path | What |
 |---|---|
-| `werkstatt/` | `common.py` (paths, reads `world/`), `design.py`, `clone.py`, `check.py`; for Shorts `speak.py`, `short.py`, `render-short.js` |
+| `werkstatt/` | `common.py` (paths, reads `world/`), `design.py`, `clone.py`, `check.py`; for Shorts `speak.py`, `short.py`, `render-short.js`; for films `film.py`, `render-film.js` |
 | `shorts/` | approved scripts of the Shorts |
+| `films/` | approved scripts of the landscape films |
 | `requirements/` | the two environments: `qwen.txt`, `check.txt` |
 | `out/` | takes and renders, not in git |
