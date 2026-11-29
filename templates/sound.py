@@ -2,7 +2,12 @@
 that land exactly on the animation events in posts.json (bursts, slams, chat pops, counters, cuts).
 
 Usage: python3 templates/sound.py [id ...]   -> posts/<id>/sound.wav, then muxed into posts/<id>/reel.mp4
-Needs numpy, scipy and ffmpeg. Everything is synthesised here: no samples, no third-party music, no licences.
+Needs numpy, scipy and ffmpeg. Beat and effects are synthesised here: no samples.
+
+A reel with a "music" block in posts.json uses a licensed track instead of the synthesised beat: only the
+effects are synthesised, the track is cut from music.start, ducked under the effects and faded out. The track
+itself is never committed (public repository, and the licence does not allow passing on the file): put it into
+music/ (git-ignored) or point MUSIC_DIR at it. Title, source and licence stay in posts.json.
 """
 import json
 import os
@@ -353,6 +358,36 @@ def fx_for(e, at, mix):
             mix.add('fx', whoosh(0.3, dur, up=False), when)
 
 
+def render_fx(post):
+    """Effects only, for reels with a licensed track."""
+    shots = post['shots']
+    total = sum(s['dur'] for s in shots) / 1000
+    mix = Mix(total)
+    mix.add('fx', impact(0.9), post.get('sound', {}).get('drop', 2.0))
+    starts = np.cumsum([0] + [s['dur'] for s in shots]) / 1000
+    for s, at in zip(shots, starts):
+        if s['dur'] <= 1000:
+            mix.add('fx', whoosh(0.22, 0.25), max(0, at - 0.12))
+        for e in s.get('els', []):
+            fx_for(e, at, mix)
+    return np.tanh(mix.fx * 0.9 * 1.1) * 0.9, total
+
+
+def mix_licensed(music, fx_wav, total, out_wav):
+    """Track cut from music['start'], ducked under the effects (sidechain), faded, loudness for Reels."""
+    path = os.path.join(os.environ.get('MUSIC_DIR', os.path.join(ROOT, 'music')), music['file'])
+    if not os.path.exists(path):
+        sys.exit(f'missing track {path}: download it from {music["source"]}')
+    fade = music.get('fadeOut', 2.0)
+    graph = (f"[0:a]aresample={SR},afade=t=in:d=0.4,afade=t=out:st={total - fade:.2f}:d={fade},"
+             f"volume={music.get('gain', 0.9)}[m];[1:a]asplit=2[fx][key];"
+             "[m][key]sidechaincompress=threshold=0.05:ratio=4:attack=5:release=250:makeup=1[md];"
+             "[md][fx]amix=inputs=2:weights='1 0.85':normalize=0,loudnorm=I=-14:TP=-2:LRA=9,"
+             f"aresample={SR},alimiter=limit=0.79:level=false[a]")
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(music['start']), '-t', f'{total:.3f}', '-i', path,
+                    '-i', fx_wav, '-filter_complex', graph, '-map', '[a]', '-c:a', 'pcm_s16le', out_wav], check=True)
+
+
 def render(post):
     shots = post['shots']
     total = sum(s['dur'] for s in shots) / 1000
@@ -399,12 +434,22 @@ def main():
             continue
         d = os.path.join(ROOT, 'posts', post['id'])
         wav = os.path.join(d, 'sound.wav')
-        x, total = render(post)
-        write_wav(wav, x)
+        music = post.get('sound', {}).get('music')
+        if music:
+            x, total = render_fx(post)
+            fx_wav = os.path.join(d, 'fx.tmp.wav')
+            write_wav(fx_wav, x)
+            mix_licensed(music, fx_wav, total, wav)
+            os.remove(fx_wav)
+            af = []  # already at -14 LUFS
+        else:
+            x, total = render(post)
+            write_wav(wav, x)
+            af = ['-af', 'loudnorm=I=-14:TP=-1.5:LRA=9']
         video = os.path.join(d, 'reel.mp4')
         tmp = os.path.join(d, 'reel.tmp.mp4')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-i', wav, '-map', '0:v', '-map', '1:a',
-                        '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100',
+                        '-c:v', 'copy', *af, '-c:a', 'aac', '-b:a', '192k', '-ar', '44100',
                         '-shortest', '-movflags', '+faststart', tmp], check=True)
         os.replace(tmp, video)
         print('sound', post['id'], round(total, 1), 's')

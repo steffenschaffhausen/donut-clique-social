@@ -10,9 +10,14 @@ Post images for the Instagram account [@donut.clique](https://instagram.com/donu
 | `templates/portraits.json`, `templates/scenes.json` | the clique's portraits and the game's backgrounds (without the player's own figure) |
 | `posts/<nr>-<slug>/` | one folder per post: `slide-N.png` or `reel.mp4` + `cover.png`, and `caption.md` |
 
-| `templates/sound.py` | original soundtrack for the reels: 160 BPM beat in F minor plus comic sound effects synced to the animation (numpy/scipy, no samples) |
+| `templates/sound.py` | sound for the reels: comic sound effects synced to the animation, under either an original 160 BPM beat in F minor (numpy/scipy, no samples) or a licensed track named in `posts.json` (`sound.music`) |
 
 Render: `node templates/render-pop.js [id ...]`, then `python3 templates/sound.py [id ...]` for the reels (needs Playwright with Chromium and ffmpeg).
+
+**Licensed music** (idea in progress: one style per character, e.g. jazz hip-hop for the whole clique): royalty-free
+tracks from Pixabay. `posts.json` keeps title, artist, source, licence and the start in the track. The MP3 itself is
+never committed: put it into `music/` (git-ignored) or set `MUSIC_DIR`. Currently: `18-finale` with
+«Jazz Hop 2 – Early Day Vibe Beat» by TopSecretMusicNetwork (CC0 / Pixabay Content License).
 
 Planning and approval live in Notion (Redaktionsplan). Publishing runs through Buffer, scheduled
 once a week after approval.

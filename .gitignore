@@ -2,3 +2,7 @@
 *.tmp
 node_modules/
 
+
+# licensed music tracks: never commit (public repo, licence), see templates/sound.py
+music/
+*.mp3
