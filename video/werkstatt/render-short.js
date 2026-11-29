@@ -8,6 +8,7 @@ const { execFileSync } = require('child_process');
 
 const [shotsFile, outFile, coverFile] = process.argv.slice(2);
 const tpl = path.resolve(__dirname, '..', '..', 'templates');
+const game = require(path.join(tpl, 'game.js')); // portraits and fonts come from the game
 const { shots, cover } = JSON.parse(fs.readFileSync(shotsFile, 'utf8'));
 const FPS = 30;
 
@@ -17,8 +18,10 @@ const FPS = 30;
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('file://' + path.join(tpl, 'pop.html'));
+  await page.addStyleTag({ content: game.fontsCss() });
+  await page.evaluate(() => Promise.all(['400 40px "Luckiest Guy"', '700 40px Nunito', '800 40px Nunito', '900 40px Nunito'].map((f) => document.fonts.load(f))));
   await page.evaluate(([P, S]) => { window.P = P; window.S = S; }, [
-    JSON.parse(fs.readFileSync(path.join(tpl, 'portraits.json'), 'utf8')),
+    game.portraits(),
     JSON.parse(fs.readFileSync(path.join(tpl, 'scenes.json'), 'utf8')),
   ]);
   const el = await page.$('#root');
