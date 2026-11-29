@@ -62,10 +62,10 @@
       "Da bist du ja! Willkommen in Brückwil. Die Badi ist gleich um die Ecke. Geh ruhig, ich muss noch Koffer packen.",
       "Wenn er bis Ende Sommer seine Schulden selbst bezahlt, gehört er euch. Viel Glück!"
     ],
-    "status": "new voice 2026-11-29: Swiss old lady, slow and trembling, to be heard",
+    "status": "approved 2026-11-29 (candidate E, Swiss grandmother)",
     "f0": [
-      210,
-      360
+      300,
+      450
     ]
   }
 }
