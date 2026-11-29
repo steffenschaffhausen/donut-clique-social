@@ -1,0 +1,2352 @@
+{
+ "id": "05-jonas-turbo",
+ "title": "Jonas: Jetzt mit Turbo",
+ "approved": "Drehbuch: Steffen, 29 November 2026 (Vorstellung Teil 2/5, Gags mit Zeit)",
+ "format": "sketch",
+ "music": {
+  "file": "jazz/tokyorifft-ambient-jazzthe-snows-of-kilimanjaro-410750.mp3",
+  "title": "Ambient Jazz – The Snows of Kilimanjaro",
+  "artist": "tokyorifft",
+  "source": "https://pixabay.com/music/",
+  "license": "Pixabay Content License"
+ },
+ "cues": [
+  {
+   "scene": "toaster",
+   "who": "leo",
+   "text": "Jonas, kannst du den kurz flicken?",
+   "pre": 0.4,
+   "post": 0.3
+  },
+  {
+   "scene": "toaster",
+   "who": "jonas",
+   "text": "Fertig. Jetzt mit Turbo.",
+   "pre": 2.0,
+   "post": 2.2
+  },
+  {
+   "scene": "kuli",
+   "who": "mila",
+   "text": "Der schreibt nicht mehr.",
+   "pre": 0.5,
+   "post": 0.3
+  },
+  {
+   "scene": "kuli",
+   "who": "jonas",
+   "text": "Jetzt mit Turbo.",
+   "pre": 1.9,
+   "post": 2.6
+  },
+  {
+   "scene": "schwein",
+   "who": "aysha",
+   "text": "Nur flicken. Nicht tunen.",
+   "sub": "Nur flicken. NICHT tunen.",
+   "pre": 0.6,
+   "post": 0.2
+  },
+  {
+   "scene": "schwein",
+   "who": "jonas",
+   "text": "… Klar.",
+   "pre": 0.9,
+   "post": 0.2
+  },
+  {
+   "scene": "schwein",
+   "who": "aysha",
+   "text": "Mein Geld!",
+   "sub": "MEIN GELD!",
+   "pre": 3.0,
+   "post": 0.5
+  },
+  {
+   "scene": "schwein",
+   "who": "jonas",
+   "text": "… Jetzt mit Turbo.",
+   "pre": 0.7,
+   "post": 1.0
+  },
+  {
+   "scene": "bremsen",
+   "who": "leo",
+   "text": "Hat es wenigstens Bremsen?",
+   "pre": 0.5,
+   "post": 0.4
+  },
+  {
+   "scene": "bremsen",
+   "who": "jonas",
+   "text": "Bremsen? … Später.",
+   "pre": 0.2,
+   "post": 1.5
+  }
+ ],
+ "scenes": {
+  "toaster": {
+   "bg": "mint",
+   "cast": [
+    "leo",
+    "jonas"
+   ],
+   "enter": false,
+   "pos": {
+    "leo": [
+     -40,
+     560,
+     560
+    ],
+    "jonas": [
+     520,
+     520,
+     560
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 2/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 380,
+     "y": 1040,
+     "w": 760,
+     "h": 64,
+     "z": 12,
+     "style": "background:#9a6a44;border:8px solid #1d1d1b;border-radius:8px"
+    },
+    {
+     "k": "rect",
+     "x": 430,
+     "y": 1100,
+     "w": 26,
+     "h": 220,
+     "z": 11,
+     "style": "background:#7a5034;border:6px solid #1d1d1b"
+    },
+    {
+     "k": "rect",
+     "x": 1010,
+     "y": 1100,
+     "w": 26,
+     "h": 220,
+     "z": 11,
+     "style": "background:#7a5034;border:6px solid #1d1d1b"
+    },
+    {
+     "k": "rect",
+     "x": 650,
+     "y": 890,
+     "w": 240,
+     "h": 150,
+     "z": 13,
+     "inner": "<svg viewBox=\"0 0 240 150\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><g stroke=\"#1d1d1b\" stroke-width=\"7\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"22\" width=\"220\" height=\"120\" rx=\"34\" fill=\"#c9d3d6\"/><rect x=\"50\" y=\"8\" width=\"56\" height=\"26\" rx=\"8\" fill=\"#3b3b3b\"/><rect x=\"134\" y=\"8\" width=\"56\" height=\"26\" rx=\"8\" fill=\"#3b3b3b\"/><rect x=\"226\" y=\"60\" width=\"18\" height=\"40\" rx=\"6\" fill=\"#ff7a5c\"/><rect x=\"40\" y=\"100\" width=\"160\" height=\"14\" rx=\"7\" fill=\"#9fb3b5\"/></g></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "s",
+      "c1-200"
+     ],
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(-520px,40px)"
+        },
+        {
+         "transform": "translate(0,0)"
+        }
+       ],
+       "e0+80",
+       420,
+       "cubic-bezier(.2,1.2,.5,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 650,
+     "y": 890,
+     "w": 240,
+     "h": 150,
+     "z": 13,
+     "inner": "<svg viewBox=\"0 0 240 150\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><g stroke=\"#1d1d1b\" stroke-width=\"7\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"22\" width=\"220\" height=\"120\" rx=\"34\" fill=\"#c9d3d6\"/><path d=\"M20 110 L120 70 L220 110 L220 128 L20 128 Z\" fill=\"#ff7a5c\"/><rect x=\"50\" y=\"8\" width=\"56\" height=\"26\" rx=\"8\" fill=\"#3b3b3b\"/><rect x=\"134\" y=\"8\" width=\"56\" height=\"26\" rx=\"8\" fill=\"#3b3b3b\"/><rect x=\"-30\" y=\"70\" width=\"44\" height=\"30\" rx=\"6\" fill=\"#5f6f72\"/><path d=\"M-30 74 L-62 85 L-30 96 Z\" fill=\"#e8b22c\"/></g><text x=\"120\" y=\"66\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">TURBO</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "c1-200",
+      "s+60000"
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 700,
+     "y": 870,
+     "w": 140,
+     "h": 140,
+     "z": 12,
+     "inner": "<svg viewBox=\"0 0 120 120\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><path d=\"M14 50 Q6 14 40 10 Q60 0 80 10 Q114 14 106 50 L104 112 L16 112 Z\" fill=\"#f1c27d\" stroke=\"#9a5b2d\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M30 52 Q26 28 46 26 Q60 20 74 26 Q94 28 90 52 L88 96 L32 96 Z\" fill=\"#f8dcae\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "e1+330",
+      "s+60000"
+     ],
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg) scale(1,1)",
+         "offset": 0
+        },
+        {
+         "transform": "translateY(-640px) rotate(8deg) scale(.9,1.12)",
+         "offset": 0.28
+        },
+        {
+         "transform": "translateY(-640px) rotate(-6deg) scale(1.1,.86)",
+         "offset": 0.36
+        },
+        {
+         "transform": "translateY(-640px) rotate(4deg)",
+         "offset": 0.5
+        },
+        {
+         "transform": "translateY(-640px) rotate(-2deg)",
+         "offset": 0.66
+        },
+        {
+         "transform": "translateY(-640px) rotate(0deg)",
+         "offset": 1
+        }
+       ],
+       "e1+350",
+       1100,
+       "linear"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 236,
+     "w": 1080,
+     "h": 10,
+     "z": 11,
+     "style": "background:#1d1d1b",
+     "show": [
+      "e1+350",
+      "s+60000"
+     ]
+    },
+    {
+     "k": "burst",
+     "text": "?!",
+     "x": 60,
+     "y": 420,
+     "w": 240,
+     "fs": 110,
+     "fill": "#e8b22c",
+     "z": 33,
+     "a": [
+      [
+       "pop",
+       "e1+900",
+       300
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 430,
+     "y": 560,
+     "w": 640,
+     "h": 560,
+     "z": 30,
+     "inner": "<svg viewBox=\"0 0 640 560\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><g fill=\"#efe9dc\" stroke=\"#1d1d1b\" stroke-width=\"10\"><circle cx=\"170\" cy=\"250\" r=\"150\"/><circle cx=\"330\" cy=\"190\" r=\"170\"/><circle cx=\"480\" cy=\"260\" r=\"150\"/><circle cx=\"250\" cy=\"390\" r=\"160\"/><circle cx=\"420\" cy=\"400\" r=\"150\"/><circle cx=\"320\" cy=\"300\" r=\"170\"/></g><g fill=\"#efe9dc\"><circle cx=\"320\" cy=\"300\" r=\"150\"/><circle cx=\"250\" cy=\"330\" r=\"120\"/><circle cx=\"410\" cy=\"320\" r=\"120\"/></g></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "c1-1900",
+      "c1-200"
+     ],
+     "a": [
+      [
+       "shake",
+       "c1-1900",
+       420,
+       "linear",
+       8
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🔧",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(-380px,-420px) rotate(-540deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "c1-1900+150",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🔨",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(360px,-460px) rotate(620deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "c1-1900+340",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "⚙️",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(-420px,120px) rotate(-720deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "c1-1900+530",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🔩",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(420px,160px) rotate(700deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "c1-1900+720",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🪛",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(60px,-560px) rotate(480deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "c1-1900+910",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🔧",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(-200px,-520px) rotate(-400deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "c1-1900+1100",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "burst",
+     "text": "KLONK!",
+     "x": 370,
+     "y": 520,
+     "w": 360,
+     "fs": 84,
+     "fill": "#e8b22c",
+     "z": 32,
+     "show": [
+      "c1-1900+200",
+      "c1-200"
+     ],
+     "a": [
+      [
+       "pop",
+       "c1-1900+200",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "burst",
+     "text": "BONK!",
+     "x": 790,
+     "y": 600,
+     "w": 360,
+     "fs": 84,
+     "fill": "#ff7a5c",
+     "z": 32,
+     "show": [
+      "c1-1900+620",
+      "c1-200"
+     ],
+     "a": [
+      [
+       "pop",
+       "c1-1900+620",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "burst",
+     "text": "ZISCH!",
+     "x": 510,
+     "y": 940,
+     "w": 360,
+     "fs": 84,
+     "fill": "#7fd6b5",
+     "z": 32,
+     "show": [
+      "c1-1900+1040",
+      "c1-200"
+     ],
+     "a": [
+      [
+       "pop",
+       "c1-1900+1040",
+       260
+      ]
+     ]
+    }
+   ]
+  },
+  "kuli": {
+   "bg": "sky",
+   "cast": [
+    "mila",
+    "jonas"
+   ],
+   "enter": false,
+   "pos": {
+    "mila": [
+     -40,
+     560,
+     560
+    ],
+    "jonas": [
+     520,
+     520,
+     560
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 2/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 380,
+     "y": 1040,
+     "w": 760,
+     "h": 64,
+     "z": 12,
+     "style": "background:#9a6a44;border:8px solid #1d1d1b;border-radius:8px"
+    },
+    {
+     "k": "rect",
+     "x": 430,
+     "y": 1100,
+     "w": 26,
+     "h": 220,
+     "z": 11,
+     "style": "background:#7a5034;border:6px solid #1d1d1b"
+    },
+    {
+     "k": "rect",
+     "x": 1010,
+     "y": 1100,
+     "w": 26,
+     "h": 220,
+     "z": 11,
+     "style": "background:#7a5034;border:6px solid #1d1d1b"
+    },
+    {
+     "k": "rect",
+     "x": 640,
+     "y": 960,
+     "w": 260,
+     "h": 40,
+     "z": 13,
+     "inner": "<svg viewBox=\"0 0 260 40\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><g stroke=\"#1d1d1b\" stroke-width=\"6\" stroke-linejoin=\"round\"><rect x=\"40\" y=\"6\" width=\"190\" height=\"28\" rx=\"10\" fill=\"#1f6f78\"/><path d=\"M40 6 L4 20 L40 34 Z\" fill=\"#fff6e6\"/><rect x=\"200\" y=\"0\" width=\"16\" height=\"22\" rx=\"4\" fill=\"#e8b22c\"/></g></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "s",
+      "c3-200"
+     ],
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(-500px,-60px) rotate(-20deg)"
+        },
+        {
+         "transform": "translate(0,0) rotate(0deg)"
+        }
+       ],
+       "e2+80",
+       420,
+       "cubic-bezier(.2,1.2,.5,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 560,
+     "y": 800,
+     "w": 400,
+     "h": 300,
+     "z": 13,
+     "inner": "<div style=\"width:100%;height:100%;background:#fffdf6;border:7px solid #1d1d1b;border-radius:10px;box-shadow:8px 8px 0 #1d1d1b;background-image:repeating-linear-gradient(transparent 0 46px,#cfe7e6 46px 50px);background-position:0 60px;padding:12px 20px;box-sizing:border-box\"><div style=\"font:400 40px var(--display)\">Milas Liste</div></div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "c3-200",
+      "s+60000"
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 600,
+     "y": 860,
+     "w": 260,
+     "h": 40,
+     "z": 16,
+     "inner": "<svg viewBox=\"0 0 260 40\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><g stroke=\"#1d1d1b\" stroke-width=\"6\" stroke-linejoin=\"round\"><rect x=\"40\" y=\"6\" width=\"190\" height=\"28\" rx=\"10\" fill=\"#ff7a5c\"/><path d=\"M40 6 L4 20 L40 34 Z\" fill=\"#fff6e6\"/><path d=\"M230 10 L262 0 L252 20 L262 40 L230 30 Z\" fill=\"#e8b22c\"/></g></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "c3-200",
+      "s+60000"
+     ],
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(-30deg)"
+        },
+        {
+         "transform": "translate(230px,40px) rotate(-30deg)"
+        },
+        {
+         "transform": "translate(0,80px) rotate(-30deg)"
+        },
+        {
+         "transform": "translate(230px,130px) rotate(-30deg)"
+        },
+        {
+         "transform": "translate(0,180px) rotate(-30deg)"
+        },
+        {
+         "transform": "translate(230px,220px) rotate(-30deg)"
+        }
+       ],
+       "e3+250",
+       850,
+       "linear"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "💨",
+     "x": 720,
+     "y": 700,
+     "w": 220,
+     "fs": 170,
+     "z": 17,
+     "a": [
+      [
+       "pop",
+       "e3+1150",
+       300
+      ],
+      [
+       "wiggle",
+       "e3+1450",
+       900,
+       "ease-in-out",
+       2
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🔥",
+     "x": 600,
+     "y": 760,
+     "w": 260,
+     "fs": 220,
+     "z": 18,
+     "a": [
+      [
+       "pop",
+       "e3+1650",
+       300
+      ],
+      [
+       "wiggle",
+       "e3+1950",
+       700,
+       "ease-in-out",
+       3
+      ]
+     ]
+    },
+    {
+     "k": "burst",
+     "text": "MEINE LISTE!",
+     "x": 10,
+     "y": 400,
+     "w": 460,
+     "fs": 64,
+     "fill": "#ff7a5c",
+     "tc": "#fff6e6",
+     "z": 33,
+     "a": [
+      [
+       "pop",
+       "e3+1900",
+       300
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 585,
+     "y": 890,
+     "w": 330,
+     "h": 30,
+     "z": 15,
+     "inner": "<svg viewBox=\"0 0 330 30\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><path d=\"M6 14 L10 16 L24 17 L38 5 L52 12 L66 20 L80 19 L94 16 L108 13 L122 19 L136 15 L150 22 L164 10 L178 20 L192 8 L206 13 L220 8 L234 7 L248 23 L262 12 L276 21 L290 23 L304 8\" fill=\"none\" stroke=\"#1f3fa8\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "clipPath": "inset(0 100% 0 0)"
+        },
+        {
+         "clipPath": "inset(0 0 0 0)"
+        }
+       ],
+       "e3+250",
+       170,
+       "linear"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 585,
+     "y": 938,
+     "w": 330,
+     "h": 30,
+     "z": 15,
+     "inner": "<svg viewBox=\"0 0 330 30\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><path d=\"M6 14 L10 8 L24 22 L38 6 L52 12 L66 7 L80 19 L94 18 L108 19 L122 24 L136 16 L150 10 L164 7 L178 19 L192 4 L206 16 L220 17 L234 23 L248 4 L262 18 L276 12 L290 11 L304 22\" fill=\"none\" stroke=\"#1f3fa8\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "clipPath": "inset(0 100% 0 0)"
+        },
+        {
+         "clipPath": "inset(0 0 0 0)"
+        }
+       ],
+       "e3+420",
+       170,
+       "linear"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 585,
+     "y": 986,
+     "w": 330,
+     "h": 30,
+     "z": 15,
+     "inner": "<svg viewBox=\"0 0 330 30\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><path d=\"M6 14 L10 5 L24 6 L38 6 L52 15 L66 9 L80 13 L94 12 L108 23 L122 10 L136 23 L150 5 L164 22 L178 9 L192 17 L206 24 L220 16 L234 20 L248 15 L262 21 L276 18 L290 20 L304 12\" fill=\"none\" stroke=\"#1f3fa8\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "clipPath": "inset(0 100% 0 0)"
+        },
+        {
+         "clipPath": "inset(0 0 0 0)"
+        }
+       ],
+       "e3+590",
+       170,
+       "linear"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 585,
+     "y": 1034,
+     "w": 330,
+     "h": 30,
+     "z": 15,
+     "inner": "<svg viewBox=\"0 0 330 30\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><path d=\"M6 14 L10 11 L24 22 L38 21 L52 8 L66 15 L80 23 L94 19 L108 24 L122 22 L136 6 L150 23 L164 4 L178 19 L192 12 L206 21 L220 11 L234 10 L248 19 L262 21 L276 21 L290 19 L304 16\" fill=\"none\" stroke=\"#1f3fa8\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "clipPath": "inset(0 100% 0 0)"
+        },
+        {
+         "clipPath": "inset(0 0 0 0)"
+        }
+       ],
+       "e3+760",
+       170,
+       "linear"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 585,
+     "y": 1082,
+     "w": 330,
+     "h": 30,
+     "z": 15,
+     "inner": "<svg viewBox=\"0 0 330 30\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><path d=\"M6 14 L10 11 L24 13 L38 7 L52 16 L66 19 L80 8 L94 6 L108 6 L122 4 L136 16 L150 21 L164 13 L178 5 L192 11 L206 20 L220 21 L234 15 L248 12 L262 9 L276 7 L290 12 L304 10\" fill=\"none\" stroke=\"#1f3fa8\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "clipPath": "inset(0 100% 0 0)"
+        },
+        {
+         "clipPath": "inset(0 0 0 0)"
+        }
+       ],
+       "e3+930",
+       170,
+       "linear"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 430,
+     "y": 560,
+     "w": 640,
+     "h": 560,
+     "z": 30,
+     "inner": "<svg viewBox=\"0 0 640 560\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><g fill=\"#efe9dc\" stroke=\"#1d1d1b\" stroke-width=\"10\"><circle cx=\"170\" cy=\"250\" r=\"150\"/><circle cx=\"330\" cy=\"190\" r=\"170\"/><circle cx=\"480\" cy=\"260\" r=\"150\"/><circle cx=\"250\" cy=\"390\" r=\"160\"/><circle cx=\"420\" cy=\"400\" r=\"150\"/><circle cx=\"320\" cy=\"300\" r=\"170\"/></g><g fill=\"#efe9dc\"><circle cx=\"320\" cy=\"300\" r=\"150\"/><circle cx=\"250\" cy=\"330\" r=\"120\"/><circle cx=\"410\" cy=\"320\" r=\"120\"/></g></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "c3-1800",
+      "c3-200"
+     ],
+     "a": [
+      [
+       "shake",
+       "c3-1800",
+       420,
+       "linear",
+       8
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🔧",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(-380px,-420px) rotate(-540deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "c3-1800+150",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🔨",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(360px,-460px) rotate(620deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "c3-1800+340",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "⚙️",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(-420px,120px) rotate(-720deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "c3-1800+530",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🔩",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(420px,160px) rotate(700deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "c3-1800+720",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🪛",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(60px,-560px) rotate(480deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "c3-1800+910",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🔧",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(-200px,-520px) rotate(-400deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "c3-1800+1100",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "burst",
+     "text": "KLONK!",
+     "x": 370,
+     "y": 520,
+     "w": 360,
+     "fs": 84,
+     "fill": "#e8b22c",
+     "z": 32,
+     "show": [
+      "c3-1800+200",
+      "c3-200"
+     ],
+     "a": [
+      [
+       "pop",
+       "c3-1800+200",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "burst",
+     "text": "BONK!",
+     "x": 790,
+     "y": 600,
+     "w": 360,
+     "fs": 84,
+     "fill": "#ff7a5c",
+     "z": 32,
+     "show": [
+      "c3-1800+620",
+      "c3-200"
+     ],
+     "a": [
+      [
+       "pop",
+       "c3-1800+620",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "burst",
+     "text": "ZISCH!",
+     "x": 510,
+     "y": 940,
+     "w": 360,
+     "fs": 84,
+     "fill": "#7fd6b5",
+     "z": 32,
+     "show": [
+      "c3-1800+1040",
+      "c3-200"
+     ],
+     "a": [
+      [
+       "pop",
+       "c3-1800+1040",
+       260
+      ]
+     ]
+    }
+   ]
+  },
+  "schwein": {
+   "bg": "pink",
+   "cast": [
+    "aysha",
+    "jonas"
+   ],
+   "enter": false,
+   "pos": {
+    "aysha": [
+     -40,
+     560,
+     560
+    ],
+    "jonas": [
+     520,
+     520,
+     560
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 2/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 380,
+     "y": 1040,
+     "w": 760,
+     "h": 64,
+     "z": 12,
+     "style": "background:#9a6a44;border:8px solid #1d1d1b;border-radius:8px"
+    },
+    {
+     "k": "rect",
+     "x": 430,
+     "y": 1100,
+     "w": 26,
+     "h": 220,
+     "z": 11,
+     "style": "background:#7a5034;border:6px solid #1d1d1b"
+    },
+    {
+     "k": "rect",
+     "x": 1010,
+     "y": 1100,
+     "w": 26,
+     "h": 220,
+     "z": 11,
+     "style": "background:#7a5034;border:6px solid #1d1d1b"
+    },
+    {
+     "k": "rect",
+     "x": 640,
+     "y": 850,
+     "w": 260,
+     "h": 200,
+     "z": 13,
+     "inner": "<svg viewBox=\"0 0 260 200\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><g stroke=\"#1d1d1b\" stroke-width=\"7\" stroke-linejoin=\"round\"><rect x=\"60\" y=\"150\" width=\"26\" height=\"36\" rx=\"8\" fill=\"#5fbf9b\"/><rect x=\"170\" y=\"150\" width=\"26\" height=\"36\" rx=\"8\" fill=\"#5fbf9b\"/><ellipse cx=\"128\" cy=\"105\" rx=\"112\" ry=\"74\" fill=\"#7fd6b5\"/><path d=\"M70 42 L84 8 L106 36 Z\" fill=\"#7fd6b5\"/><ellipse cx=\"236\" cy=\"108\" rx=\"24\" ry=\"30\" fill=\"#a9e8cf\"/><circle cx=\"232\" cy=\"98\" r=\"5\" fill=\"#1d1d1b\"/><circle cx=\"232\" cy=\"118\" r=\"5\" fill=\"#1d1d1b\"/><rect x=\"100\" y=\"38\" width=\"60\" height=\"12\" rx=\"6\" fill=\"#1d1d1b\"/></g><circle cx=\"196\" cy=\"84\" r=\"9\" fill=\"#1d1d1b\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "s",
+      "e5+1750"
+     ],
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(-520px,30px)"
+        },
+        {
+         "transform": "translate(0,0)"
+        }
+       ],
+       "c4-500",
+       420,
+       "cubic-bezier(.2,1.2,.5,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 640,
+     "y": 850,
+     "w": 260,
+     "h": 200,
+     "z": 35,
+     "inner": "<svg viewBox=\"0 0 260 200\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><g stroke=\"#1d1d1b\" stroke-width=\"7\" stroke-linejoin=\"round\"><rect x=\"30\" y=\"150\" width=\"70\" height=\"44\" rx=\"10\" fill=\"#5f6f72\"/><rect x=\"150\" y=\"150\" width=\"70\" height=\"44\" rx=\"10\" fill=\"#5f6f72\"/><path d=\"M40 194 L65 250 L90 194 Z\" fill=\"#ff7a5c\"/><path d=\"M160 194 L185 250 L210 194 Z\" fill=\"#ff7a5c\"/><path d=\"M52 194 L65 226 L78 194 Z\" fill=\"#e8b22c\"/><path d=\"M172 194 L185 226 L198 194 Z\" fill=\"#e8b22c\"/></g><g stroke=\"#1d1d1b\" stroke-width=\"7\" stroke-linejoin=\"round\"><rect x=\"60\" y=\"150\" width=\"26\" height=\"36\" rx=\"8\" fill=\"#5fbf9b\"/><rect x=\"170\" y=\"150\" width=\"26\" height=\"36\" rx=\"8\" fill=\"#5fbf9b\"/><ellipse cx=\"128\" cy=\"105\" rx=\"112\" ry=\"74\" fill=\"#7fd6b5\"/><path d=\"M70 42 L84 8 L106 36 Z\" fill=\"#7fd6b5\"/><ellipse cx=\"236\" cy=\"108\" rx=\"24\" ry=\"30\" fill=\"#a9e8cf\"/><circle cx=\"232\" cy=\"98\" r=\"5\" fill=\"#1d1d1b\"/><circle cx=\"232\" cy=\"118\" r=\"5\" fill=\"#1d1d1b\"/><rect x=\"100\" y=\"38\" width=\"60\" height=\"12\" rx=\"6\" fill=\"#1d1d1b\"/></g><circle cx=\"196\" cy=\"84\" r=\"9\" fill=\"#1d1d1b\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "e5+1750",
+      "s+60000"
+     ],
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "offset": 0
+        },
+        {
+         "transform": "translate(-6px,0) rotate(-2deg)",
+         "offset": 0.1
+        },
+        {
+         "transform": "translate(6px,0) rotate(2deg)",
+         "offset": 0.2
+        },
+        {
+         "transform": "translate(-6px,0) rotate(-2deg)",
+         "offset": 0.3
+        },
+        {
+         "transform": "translate(0,-40px) rotate(0deg)",
+         "offset": 0.42
+        },
+        {
+         "transform": "translate(120px,-1300px) rotate(14deg)",
+         "offset": 1
+        }
+       ],
+       "e5+1850",
+       1300,
+       "cubic-bezier(.5,0,.9,.6)"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "💨",
+     "x": 620,
+     "y": 980,
+     "w": 300,
+     "fs": 220,
+     "z": 14,
+     "a": [
+      [
+       "pop",
+       "e5+2300",
+       300
+      ],
+      [
+       "wiggle",
+       "e5+2600",
+       900,
+       "ease-in-out",
+       2
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 945,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1514px) rotate(-540deg)"
+        }
+       ],
+       "e5+2250",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 806,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1419px) rotate(360deg)"
+        }
+       ],
+       "e5+2320",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 178,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1429px) rotate(-360deg)"
+        }
+       ],
+       "e5+2390",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 276,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1372px) rotate(360deg)"
+        }
+       ],
+       "e5+2460",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 845,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1521px) rotate(360deg)"
+        }
+       ],
+       "e5+2530",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 377,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1395px) rotate(-360deg)"
+        }
+       ],
+       "e5+2600",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 233,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1421px) rotate(540deg)"
+        }
+       ],
+       "e5+2670",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 71,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1351px) rotate(360deg)"
+        }
+       ],
+       "e5+2740",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 910,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1496px) rotate(360deg)"
+        }
+       ],
+       "e5+2810",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 701,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1545px) rotate(360deg)"
+        }
+       ],
+       "e5+2880",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 500,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1455px) rotate(-360deg)"
+        }
+       ],
+       "e5+2950",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 413,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1460px) rotate(360deg)"
+        }
+       ],
+       "e5+3020",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 442,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1409px) rotate(-360deg)"
+        }
+       ],
+       "e5+3090",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 292,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1361px) rotate(360deg)"
+        }
+       ],
+       "e5+3160",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 63,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1468px) rotate(-540deg)"
+        }
+       ],
+       "e5+3230",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 621,
+     "y": -120,
+     "w": 90,
+     "h": 90,
+     "z": 34,
+     "inner": "<svg viewBox=\"0 0 80 80\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"7\"/><circle cx=\"40\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#b88a14\" stroke-width=\"4\"/><text x=\"40\" y=\"52\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"34\" fill=\"#1d1d1b\">5</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) rotate(0deg)"
+        },
+        {
+         "transform": "translateY(1482px) rotate(360deg)"
+        }
+       ],
+       "e5+3300",
+       1000,
+       "cubic-bezier(.4,0,1,1)"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 430,
+     "y": 560,
+     "w": 640,
+     "h": 560,
+     "z": 30,
+     "inner": "<svg viewBox=\"0 0 640 560\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><g fill=\"#efe9dc\" stroke=\"#1d1d1b\" stroke-width=\"10\"><circle cx=\"170\" cy=\"250\" r=\"150\"/><circle cx=\"330\" cy=\"190\" r=\"170\"/><circle cx=\"480\" cy=\"260\" r=\"150\"/><circle cx=\"250\" cy=\"390\" r=\"160\"/><circle cx=\"420\" cy=\"400\" r=\"150\"/><circle cx=\"320\" cy=\"300\" r=\"170\"/></g><g fill=\"#efe9dc\"><circle cx=\"320\" cy=\"300\" r=\"150\"/><circle cx=\"250\" cy=\"330\" r=\"120\"/><circle cx=\"410\" cy=\"320\" r=\"120\"/></g></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "e5+100",
+      "e5+1750"
+     ],
+     "a": [
+      [
+       "shake",
+       "e5+100",
+       420,
+       "linear",
+       8
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🔧",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(-380px,-420px) rotate(-540deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e5+100+150",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🔨",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(360px,-460px) rotate(620deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e5+100+340",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "⚙️",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(-420px,120px) rotate(-720deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e5+100+530",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🔩",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(420px,160px) rotate(700deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e5+100+720",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🪛",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(60px,-560px) rotate(480deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e5+100+910",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "🔧",
+     "x": 690,
+     "y": 760,
+     "w": 160,
+     "fs": 120,
+     "z": 31,
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)",
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "transform": "translate(0,0)",
+         "opacity": 1,
+         "offset": 0.05
+        },
+        {
+         "transform": "translate(-200px,-520px) rotate(-400deg)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e5+100+1100",
+       700,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "burst",
+     "text": "KLONK!",
+     "x": 370,
+     "y": 520,
+     "w": 360,
+     "fs": 84,
+     "fill": "#e8b22c",
+     "z": 32,
+     "show": [
+      "e5+100+200",
+      "e5+1750"
+     ],
+     "a": [
+      [
+       "pop",
+       "e5+100+200",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "burst",
+     "text": "BONK!",
+     "x": 790,
+     "y": 600,
+     "w": 360,
+     "fs": 84,
+     "fill": "#ff7a5c",
+     "z": 32,
+     "show": [
+      "e5+100+620",
+      "e5+1750"
+     ],
+     "a": [
+      [
+       "pop",
+       "e5+100+620",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "burst",
+     "text": "ZISCH!",
+     "x": 510,
+     "y": 940,
+     "w": 360,
+     "fs": 84,
+     "fill": "#7fd6b5",
+     "z": 32,
+     "show": [
+      "e5+100+1040",
+      "e5+1750"
+     ],
+     "a": [
+      [
+       "pop",
+       "e5+100+1040",
+       260
+      ]
+     ]
+    }
+   ]
+  },
+  "bremsen": {
+   "bg": "sky",
+   "cast": [
+    "leo",
+    "jonas"
+   ],
+   "enter": false,
+   "pos": {
+    "leo": [
+     -40,
+     560,
+     560
+    ],
+    "jonas": [
+     520,
+     520,
+     560
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 2/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 380,
+     "y": 1040,
+     "w": 760,
+     "h": 64,
+     "z": 12,
+     "style": "background:#9a6a44;border:8px solid #1d1d1b;border-radius:8px"
+    },
+    {
+     "k": "rect",
+     "x": 430,
+     "y": 1100,
+     "w": 26,
+     "h": 220,
+     "z": 11,
+     "style": "background:#7a5034;border:6px solid #1d1d1b"
+    },
+    {
+     "k": "rect",
+     "x": 1010,
+     "y": 1100,
+     "w": 26,
+     "h": 220,
+     "z": 11,
+     "style": "background:#7a5034;border:6px solid #1d1d1b"
+    },
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 270,
+     "w": 520,
+     "h": 100,
+     "z": 40,
+     "inner": "<div style=\"display:inline-block;background:#e0322c;color:#fff;border:6px solid #1d1d1b;border-radius:16px;padding:10px 24px 4px;font:400 46px var(--display);box-shadow:6px 6px 0 #1d1d1b\">● LIVE · 1'997 👥</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 760,
+     "y": 300,
+     "w": 140,
+     "h": 110,
+     "z": 5,
+     "inner": "<svg viewBox=\"0 0 260 200\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><g stroke=\"#1d1d1b\" stroke-width=\"7\" stroke-linejoin=\"round\"><rect x=\"30\" y=\"150\" width=\"70\" height=\"44\" rx=\"10\" fill=\"#5f6f72\"/><rect x=\"150\" y=\"150\" width=\"70\" height=\"44\" rx=\"10\" fill=\"#5f6f72\"/><path d=\"M40 194 L65 250 L90 194 Z\" fill=\"#ff7a5c\"/><path d=\"M160 194 L185 250 L210 194 Z\" fill=\"#ff7a5c\"/><path d=\"M52 194 L65 226 L78 194 Z\" fill=\"#e8b22c\"/><path d=\"M172 194 L185 226 L198 194 Z\" fill=\"#e8b22c\"/></g><g stroke=\"#1d1d1b\" stroke-width=\"7\" stroke-linejoin=\"round\"><rect x=\"60\" y=\"150\" width=\"26\" height=\"36\" rx=\"8\" fill=\"#5fbf9b\"/><rect x=\"170\" y=\"150\" width=\"26\" height=\"36\" rx=\"8\" fill=\"#5fbf9b\"/><ellipse cx=\"128\" cy=\"105\" rx=\"112\" ry=\"74\" fill=\"#7fd6b5\"/><path d=\"M70 42 L84 8 L106 36 Z\" fill=\"#7fd6b5\"/><ellipse cx=\"236\" cy=\"108\" rx=\"24\" ry=\"30\" fill=\"#a9e8cf\"/><circle cx=\"232\" cy=\"98\" r=\"5\" fill=\"#1d1d1b\"/><circle cx=\"232\" cy=\"118\" r=\"5\" fill=\"#1d1d1b\"/><rect x=\"100\" y=\"38\" width=\"60\" height=\"12\" rx=\"6\" fill=\"#1d1d1b\"/></g><circle cx=\"196\" cy=\"84\" r=\"9\" fill=\"#1d1d1b\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(14deg)"
+        },
+        {
+         "transform": "translate(180px,-160px) rotate(20deg)"
+        }
+       ],
+       "s+0",
+       4000,
+       "linear"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "✨",
+     "x": 960,
+     "y": 180,
+     "w": 120,
+     "fs": 70,
+     "z": 5,
+     "show": [
+      "e9+200",
+      "s+60000"
+     ],
+     "a": [
+      [
+       "pop",
+       "e9+200",
+       300
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "outro": {
+  "dur": 2.8,
+  "bg": "mustard",
+  "els": [
+   {
+    "k": "rect",
+    "x": 390,
+    "y": 330,
+    "w": 300,
+    "h": 300,
+    "z": 5,
+    "inner": "<div style=\"width:100%;height:100%;filter:drop-shadow(10px 10px 0 #1d1d1b)\">{DONUT}</div>",
+    "style": "display:flex;align-items:center;justify-content:center",
+    "a": [
+     [
+      "pop",
+      "s+0",
+      400
+     ]
+    ]
+   },
+   {
+    "k": "big",
+    "text": "Morgen:",
+    "x": 60,
+    "y": 720,
+    "w": 960,
+    "fs": 130,
+    "align": "center",
+    "a": [
+     [
+      "slam",
+      "s+250",
+      350
+     ]
+    ]
+   },
+   {
+    "k": "big",
+    "text": "Aysha 🧮",
+    "x": 60,
+    "y": 880,
+    "w": 960,
+    "fs": 190,
+    "align": "center",
+    "tc": "#7fd6b5",
+    "a": [
+     [
+      "slam",
+      "s+650",
+      380
+     ]
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 40,
+    "y": 1200,
+    "w": 1000,
+    "h": 90,
+    "z": 10,
+    "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 3/5</div>",
+    "style": "display:flex;align-items:center;justify-content:center",
+    "a": [
+     [
+      "up",
+      "s+900",
+      400
+     ]
+    ]
+   }
+  ]
+ },
+ "sfx": [
+  {
+   "at": "c1-1700",
+   "fx": "klonk",
+   "gain": 0.6
+  },
+  {
+   "at": "c1-1280",
+   "fx": "impact",
+   "gain": 0.4
+  },
+  {
+   "at": "c1-860",
+   "fx": "klonk",
+   "gain": 0.6
+  },
+  {
+   "at": "c1-600",
+   "fx": "scribble",
+   "gain": 0.3,
+   "dur": 0.35
+  },
+  {
+   "at": "e1+350",
+   "fx": "whoosh",
+   "gain": 0.5,
+   "dur": 0.3
+  },
+  {
+   "at": "e1+650",
+   "fx": "impact",
+   "gain": 0.45
+  },
+  {
+   "at": "e1+900",
+   "fx": "bloop",
+   "gain": 0.3
+  },
+  {
+   "at": "c3-1600",
+   "fx": "klonk",
+   "gain": 0.6
+  },
+  {
+   "at": "c3-1180",
+   "fx": "impact",
+   "gain": 0.4
+  },
+  {
+   "at": "c3-760",
+   "fx": "klonk",
+   "gain": 0.6
+  },
+  {
+   "at": "c3-500",
+   "fx": "scribble",
+   "gain": 0.3,
+   "dur": 0.35
+  },
+  {
+   "at": "e3+250",
+   "fx": "scribble",
+   "gain": 0.5,
+   "dur": 0.9
+  },
+  {
+   "at": "e3+1150",
+   "fx": "whoosh",
+   "gain": 0.3,
+   "dur": 0.5
+  },
+  {
+   "at": "e3+1650",
+   "fx": "wind",
+   "gain": 0.5,
+   "dur": 1.0
+  },
+  {
+   "at": "e5+300",
+   "fx": "klonk",
+   "gain": 0.6
+  },
+  {
+   "at": "e5+720",
+   "fx": "impact",
+   "gain": 0.4
+  },
+  {
+   "at": "e5+1140",
+   "fx": "klonk",
+   "gain": 0.6
+  },
+  {
+   "at": "e5+1400",
+   "fx": "scribble",
+   "gain": 0.3,
+   "dur": 0.35
+  },
+  {
+   "at": "e5+1850",
+   "fx": "riser",
+   "gain": 0.6,
+   "dur": 0.9
+  },
+  {
+   "at": "e5+2400",
+   "fx": "impact",
+   "gain": 0.7
+  },
+  {
+   "at": "e5+2400",
+   "fx": "kaching",
+   "gain": 0.5
+  },
+  {
+   "at": "e5+2800",
+   "fx": "kaching",
+   "gain": 0.4
+  },
+  {
+   "at": "e5+3150",
+   "fx": "kaching",
+   "gain": 0.35
+  },
+  {
+   "at": "end-2750",
+   "fx": "whoosh",
+   "gain": 0.4,
+   "dur": 0.3
+  },
+  {
+   "at": "end-2150",
+   "fx": "impact",
+   "gain": 0.5
+  }
+ ],
+ "music_mute": [
+  [
+   "e1+300",
+   "e1+1700"
+  ],
+  [
+   "e4+0",
+   "e5+1700"
+  ],
+  [
+   "c7-500",
+   "e7+800"
+  ],
+  [
+   "e9+0",
+   "end-2800"
+  ]
+ ],
+ "cover": "e5+2600"
+}

@@ -122,10 +122,11 @@ def at(token, t0=0.0):
     """A time token as ms relative to t0 (seconds): numbers stay, "c5+200", "e5-100", "s+300", "end"."""
     if isinstance(token, (int, float)):
         return token
-    m = re.fullmatch(r"\s*(c|e|s|end)(\d*)\s*([+-]\s*\d+)?\s*", str(token))
+    m = re.fullmatch(r"\s*(c|e|s|end)(\d*)((?:\s*[+-]\s*\d+)*)\s*", str(token))
     if not m:
         raise SystemExit(f"bad time token: {token}")
-    kind, num, off = m.group(1), m.group(2), int((m.group(3) or "0").replace(" ", ""))
+    kind, num = m.group(1), m.group(2)
+    off = sum(int(x.replace(" ", "")) for x in re.findall(r"[+-]\s*\d+", m.group(3)))
     base = {"c": lambda: CUE[int(num)]["start"], "e": lambda: CUE[int(num)]["end"], "s": lambda: t0,
             "end": lambda: total_s}[kind]()
     return int(round((base - t0) * 1000)) + off
@@ -413,6 +414,9 @@ FX = {
     "cricket": lambda g, d: cricket(d or 1.2) * g, "wind": lambda g, d: wind(d or 1.5) * g,
     "recorder": lambda g, d: recorder(d or 2.2) * g, "sad": lambda g, d: sad() * g, "scratch": lambda g, d: scratch() * g,
     "glitch": lambda g, d: glitch(d or 0.7) * g,
+    "riser": lambda g, d: S.riser(d or 1.2, g), "tick": lambda g, d: S.tick(g),
+    "scribble": lambda g, d: sum(np.pad(S.tick(g), (int(i * 0.045 * S.SR), int((d or 1.0) * S.SR)))[:int((d or 1.0) * S.SR)]
+                                 for i in range(int((d or 1.0) / 0.045))),
 }
 fxt = np.zeros_like(voice)
 for s in script.get("sfx", []):
