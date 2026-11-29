@@ -56,16 +56,16 @@
   },
   "vreni": {
     "name": "Tante Vreni",
-    "design": "Cartoon voice of a sweet, very old great-aunt, about eighty. Thin, slightly shaky and quavering old-lady voice, a little breathy and doddery, slower pace with small hesitations, but warm, affectionate and cheerful. Clear German pronunciation.",
+    "design": "Cartoon voice of a sweet little old lady, a grandmother of about eighty. Clearly female and feminine: soft, gentle and fairly high-pitched, with a light tremble in the voice, a little breathy, slow and a bit doddery with small hesitations, but warm, affectionate and cheerful. Clear German pronunciation.",
     "sample": "Da bist du ja! Willkommen in Brückwil. Die Badi ist gleich um die Ecke. Geh ruhig, ich muss noch Koffer packen.",
     "lines": [
       "Da bist du ja! Willkommen in Brückwil. Die Badi ist gleich um die Ecke. Geh ruhig, ich muss noch Koffer packen.",
       "Wenn er bis Ende Sommer seine Schulden selbst bezahlt, gehört er euch. Viel Glück!"
     ],
-    "status": "new voice 2026-11-29: older, a little doddery, to be heard",
+    "status": "new voice 2026-11-29: old lady, clearly female, a little doddery, to be heard",
     "f0": [
-      150,
-      320
+      210,
+      360
     ]
   }
 }
