@@ -35,6 +35,29 @@ Models are downloaded from Hugging Face on first use (about 9 GB). On a CPU a se
 Chatterbox Multilingual (MIT) was tested as a second clone engine on 29 November 2026; Steffen preferred
 Qwen3-TTS, so it is not used.
 
+## Shorts
+
+A Short (9:16, for YouTube Shorts, TikTok and Reels) is a script in `shorts/<id>.json`: one cue per line, with
+the speaker, the text and the look of its picture, plus the music. Only scripts Steffen has approved go in here.
+
+```
+.venv-qwen/bin/python werkstatt/speak.py shorts/01-wer-ist-die-clique.json -n 3
+.venv-check/bin/python werkstatt/check.py out/01-wer-ist-die-clique/takes --script shorts/01-wer-ist-die-clique.json --keep out/01-wer-ist-die-clique/best
+.venv-check/bin/python werkstatt/short.py shorts/01-wer-ist-die-clique.json
+```
+
+`short.py` cuts each picture to the length of its line, draws it with the series' renderer (`templates/pop.html`)
+and subtitles every line, lowers the music under the voices and brings the sound to -14 LUFS. The result,
+`out/<id>/short.mp4`, stays out of git until Steffen approves it.
+
+**Music** is never committed here: the Pixabay licence forbids passing on a track as a file of its own. Tracks live
+in the private repository `claude-sjs` (`assets/music/`, checked out next to this one) or wherever `MUSIC_DIR`
+points, the same as for `templates/sound.py`. A script names the file relative to that folder, with title, artist,
+source and licence.
+
+**Every video description** says that the voices are made by AI and lists the licences: voices Qwen3-TTS
+(Apache 2.0), music (title, artist, Pixabay), fonts Luckiest Guy (Apache 2.0) and Nunito (SIL OFL 1.1).
+
 ## Swiss words
 
 A Standard German voice says some Swiss words wrong, for example «Glace» (Swiss: [ˈɡlasə], stress on the
@@ -48,6 +71,7 @@ the normal spelling. When a take gets a word wrong, add it there and check it by
 | `cast.json` | the characters: voice description, sample sentence, lines, pitch range, approval status |
 | `lexicon.json` | Swiss words and how the voice says them |
 | `voices/` | the fixed voice of each approved character (reference clips) |
-| `werkstatt/` | `design.py`, `clone.py`, `check.py`, `common.py` |
+| `shorts/` | approved scripts of the Shorts |
+| `werkstatt/` | `design.py`, `clone.py`, `check.py`, `common.py`; for Shorts `speak.py`, `short.py`, `render-short.js` |
 | `requirements/` | the two environments: `qwen.txt`, `check.txt` |
 | `out/` | takes and renders, not in git |

@@ -1,7 +1,9 @@
 """Check takes: Whisper writes down what it hears, compared word for word with the script; plus the pitch.
 
     .venv-check/bin/python werkstatt/check.py out/takes/design [--keep voices]
-Takes are named <key>_<i>.wav (a voice: the sample sentence) or <key>-<line>_<i>.wav (a line).
+    .venv-check/bin/python werkstatt/check.py out/<id>/takes --script shorts/<id>.json --keep out/<id>/best
+Takes are named <key>_<i>.wav (a voice: the sample sentence), <key>-<line>_<i>.wav (a line of cast.json)
+or <cue>-<key>_<i>.wav (a cue of a script).
 A take outside the character's pitch range (cast.json "f0") loses. --keep copies the best take of each
 group to that folder as <key>.wav or <key>-<line>.wav.
 """
@@ -16,7 +18,7 @@ import librosa
 import numpy as np
 from faster_whisper import WhisperModel
 
-from common import CAST, line, speak
+from common import CAST, ROOT, line, speak
 
 # How Whisper writes numbers, back into words
 NUM = {"4.50": "vier franken fünfzig", "4,50": "vier franken fünfzig", "1.20": "einen franken zwanzig",
@@ -34,14 +36,20 @@ def norm(s):
 ap = argparse.ArgumentParser()
 ap.add_argument("folder", type=Path)
 ap.add_argument("--keep", type=Path)
+ap.add_argument("--script", help="a script in shorts/: takes are its cues")
 args = ap.parse_args()
+cues = json.loads((ROOT / args.script).read_text(encoding="utf-8"))["cues"] if args.script else None
 
 whisper = WhisperModel("small", device="cpu", compute_type="int8")
 best, report = {}, {}
 for f in sorted(args.folder.glob("*.wav")):
     group = f.stem.rsplit("_", 1)[0]
-    key, _, n = group.partition("-")
-    want = speak(line(key, n or "sample"))
+    if cues:
+        cue, _, key = group.partition("-")
+        want = speak(cues[int(cue)]["text"])
+    else:
+        key, _, n = group.partition("-")
+        want = speak(line(key, n or "sample"))
     y, sr = librosa.load(f, sr=16000)
     f0, _, _ = librosa.pyin(y, fmin=60, fmax=600, sr=sr)
     f0 = f0[~np.isnan(f0)]
