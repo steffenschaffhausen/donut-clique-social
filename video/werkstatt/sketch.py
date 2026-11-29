@@ -10,6 +10,8 @@ Script
   scenes  bg, cast, optional: pos {who: [x, y, w]}, enter (figures slide in, default true), halo, scene (a background
           band from templates/scenes.json), frame "phone", prop, tags, burst/burstAt/tag, cloud, top, els (renderer
           elements, see below)
+  cam     {focus: who, like: [x, y, w], delay, dur}: elements with "cam" (and the scene's figures) start zoomed in on
+          one figure, framed as it was in the shot before, then the camera pulls back to the full view
   hook    text on top of the first scene;  loop: true = no end card (the last line cuts back to the first)
   sfx     [{at, fx, gain, dur}] comic sounds (impact, whoosh, bloop, splash, splat, kaching, klonk, ding, cricket, wind)
   music_mute  [from, to] or a list of them: silence the music, e.g. for an awkward pause
@@ -260,12 +262,12 @@ for k, run in enumerate(runs):
     for who in sc["cast"]:
         x, y, w = pos[who]
         win = [(rel(c["start"]), rel(c["end"]) + cues[c["cue"]].get("hop_extra", 0)) for c in run["cues"] if c["who"] == who]
-        els.append({"k": "fig", "who": who, "x": x, "y": y, "w": w, "z": 10 if win else 5,
+        els.append({"k": "fig", "who": who, "x": x, "y": y, "w": w, "z": 10 if win else 5, **({"cam": True} if sc.get("cam") else {}),
                     "a": [[frames_hop(win, dur, sc.get("enter", True)), 0, dur, "linear"]]})
         solo = [(rel(c["start"]), rel(c["end"])) for c in run["cues"]
                 if c["who"] == who and sum(1 for d in timeline if d["group"] == c["group"]) == 1]
         if solo and len(sc["cast"]) > 1:
-            els.append(name_tag(who, x, y, w, solo, dur))
+            els.append(dict(name_tag(who, x, y, w, solo, dur), **({"cam": True} if sc.get("cam") else {})))
         if sc.get("halo"):
             els.append({"k": "rect", "x": x + w * 0.27, "y": y + w * 0.07, "w": w * 0.46, "h": w * 0.13, "z": 11,
                         "style": "border:11px solid #e8b22c;border-radius:50%;box-shadow:0 0 34px #fff6e6,inset 0 0 18px #fff6e6",
@@ -300,7 +302,16 @@ for k, run in enumerate(runs):
             continue
         seen.add(c["group"])
         els.append(subtitle(cue.get("sub", cue["text"]), [(rel(c["start"]), rel(c["end"]) + 120)], dur))
-    shots.append({"dur": dur, "bg": sc["bg"], **({"speed": sc["speed"]} if sc.get("speed") else {}), "els": els})
+    shot = {"dur": dur, "bg": sc["bg"], **({"speed": sc["speed"]} if sc.get("speed") else {}), "els": els}
+    if sc.get("cam"):  # a camera move: start close on one figure, framed like "like" [x, y, w], then move to the full view
+        cm = sc["cam"]
+        fx, fy, fw = pos[cm["focus"]]
+        lx, ly, lw = cm["like"]
+        k_ = lw / fw
+        shot["cam"] = {"kf": [{"transform": f"translate({lx - k_ * fx:.1f}px,{ly - k_ * fy:.1f}px) scale({k_:.4f})"},
+                              {"transform": "translate(0px,0px) scale(1)"}],
+                       "delay": at(cm.get("delay", "s+0"), t0), "dur": cm.get("dur", 900), "easing": cm.get("easing")}
+    shots.append(shot)
     t0 = t1
 if OUTRO:  # an own last picture without a voice, e.g. "Morgen: Jonas"
     od = ms(OUTRO["dur"])
@@ -377,6 +388,16 @@ def scratch():
     return x * np.abs(np.sin(2 * np.pi * 3 * S.t_(n))) * 0.8
 
 
+def glitch(dur=0.7):
+    """A broken screen: buzzing square bursts and crackle."""
+    n = int(dur * S.SR)
+    t = S.t_(n)
+    gate = (np.sin(2 * np.pi * 13 * t) > 0.2).astype(float) * (np.sin(2 * np.pi * 3.1 * t) > -0.6)
+    buzz = np.sign(np.sin(2 * np.pi * 120 * t)) * 0.3 + np.sign(np.sin(2 * np.pi * 2400 * t)) * 0.08
+    crackle = S.noise(n) * (S.noise(n) > 2.2) * 0.8
+    return S.filt(buzz * gate + crackle, 'lowpass', 6000) * 0.6
+
+
 def wind(dur=1.5):
     n = int(dur * S.SR)
     x = S.sweep_filter(S.noise(n), 'lowpass', 500, 1400, 10)
@@ -391,6 +412,7 @@ FX = {
                              for i, m in enumerate((84, 88, 91, 96))),
     "cricket": lambda g, d: cricket(d or 1.2) * g, "wind": lambda g, d: wind(d or 1.5) * g,
     "recorder": lambda g, d: recorder(d or 2.2) * g, "sad": lambda g, d: sad() * g, "scratch": lambda g, d: scratch() * g,
+    "glitch": lambda g, d: glitch(d or 0.7) * g,
 }
 fxt = np.zeros_like(voice)
 for s in script.get("sfx", []):

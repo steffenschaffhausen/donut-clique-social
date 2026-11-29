@@ -48,14 +48,14 @@
    "text": "Tipp drei. Ganz wichtig: Authentisch sein.",
    "sub": "Tipp 3. Ganz wichtig: Authentisch sein.",
    "pre": 0.6,
-   "post": 0.2
+   "post": 1.3
   },
   {
    "scene": "reveal",
    "who": "leo",
    "text": "Folgt mir für Teil zwei!",
    "sub": "Folgt mir für Teil 2!",
-   "pre": 2.0,
+   "pre": 3.5,
    "post": 0.6
   },
   {
@@ -495,6 +495,118 @@
    "els": [
     {
      "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 1,
+     "style": "background:linear-gradient(#7fd3f0 0%,#c4ecf6 44%,#33a9cb 44%,#2a8db0 58%,#f3d79f 58%,#e6c07c 100%)"
+    },
+    {
+     "k": "rect",
+     "x": 740,
+     "y": 430,
+     "w": 210,
+     "h": 210,
+     "z": 2,
+     "style": "border-radius:50%;background:#ffd84a;border:8px solid #1d1d1b;box-shadow:0 0 70px #fff2a0"
+    },
+    {
+     "k": "small",
+     "text": "🌴",
+     "x": -70,
+     "y": 620,
+     "w": 420,
+     "fs": 380,
+     "z": 3
+    },
+    {
+     "k": "small",
+     "text": "🌴",
+     "x": 820,
+     "y": 700,
+     "w": 340,
+     "fs": 300,
+     "z": 3
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 4,
+     "style": "background:#36c35a",
+     "a": [
+      [
+       [
+        {
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "opacity": 1,
+         "offset": 0.12
+        },
+        {
+         "opacity": 0,
+         "offset": 0.24
+        },
+        {
+         "opacity": 1,
+         "offset": 0.38
+        },
+        {
+         "opacity": 0.25,
+         "offset": 0.5
+        },
+        {
+         "opacity": 1,
+         "offset": 0.66
+        },
+        {
+         "opacity": 1,
+         "offset": 1
+        }
+       ],
+       "e4+150",
+       650,
+       "linear"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 5,
+     "style": "background:repeating-linear-gradient(transparent 0 7px,rgba(0,0,0,.14) 7px 10px)",
+     "show": [
+      "e4+150",
+      "s+60000"
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 90,
+     "y": 560,
+     "w": 620,
+     "h": 130,
+     "z": 31,
+     "inner": "<div style=\"background:#e0322c;color:#fff;border:8px solid #1d1d1b;border-radius:22px;box-shadow:10px 10px 0 #1d1d1b;padding:20px 30px 12px;text-align:center;font:400 54px/1.05 var(--display);transform:rotate(-4deg)\">⚠ Greenscreen-Fehler</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       "pop",
+       "e4+450",
+       300
+      ]
+     ]
+    },
+    {
+     "k": "rect",
      "x": 40,
      "y": 150,
      "w": 1000,
@@ -541,7 +653,214 @@
     "aysha"
    ],
    "enter": false,
+   "pos": {
+    "leo": [
+     375,
+     600,
+     330
+    ],
+    "mila": [
+     10,
+     860,
+     290
+    ],
+    "jonas": [
+     790,
+     860,
+     290
+    ],
+    "aysha": [
+     800,
+     1250,
+     240
+    ]
+   },
+   "cam": {
+    "focus": "leo",
+    "like": [
+     140,
+     600,
+     760
+    ],
+    "delay": "s+450",
+    "dur": 1000
+   },
    "els": [
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1300,
+     "z": 1,
+     "style": "background:#474c55",
+     "cam": true
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 1300,
+     "w": 1080,
+     "h": 620,
+     "z": 1,
+     "style": "background:#6b7079;border-top:8px solid #1d1d1b",
+     "cam": true
+    },
+    {
+     "k": "rect",
+     "x": 330,
+     "y": 420,
+     "w": 420,
+     "h": 690,
+     "z": 2,
+     "style": "background:#36c35a;border:8px solid #1d1d1b",
+     "cam": true
+    },
+    {
+     "k": "rect",
+     "x": 330,
+     "y": 425,
+     "w": 420,
+     "h": 60,
+     "z": 3,
+     "inner": "<div style=\"font:400 34px var(--display);color:#1f7a37;letter-spacing:.08em\">GREENSCREEN</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "cam": true
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 4,
+     "inner": "<svg viewBox=\"0 0 1080 1920\" width=\"1080\" height=\"1920\"><g fill=\"none\" stroke=\"#1d1d1b\" stroke-linecap=\"round\"><path d=\"M150 590 L150 1310 M100 1310 L200 1310\" stroke-width=\"12\"/><path d=\"M910 630 L910 1300 M860 1300 L960 1300\" stroke-width=\"12\"/><path d=\"M330 1110 L320 1300 M750 1110 L760 1300\" stroke-width=\"10\"/><path d=\"M915 1060 L600 470\" stroke=\"#3a3a3a\" stroke-width=\"14\"/><path d=\"M150 1300 C300 1420 420 1330 560 1420 S840 1480 910 1300\" stroke=\"#222\" stroke-width=\"9\"/><path d=\"M420 1340 C380 1500 700 1420 760 1300\" stroke=\"#222\" stroke-width=\"8\"/></g><ellipse cx=\"585\" cy=\"452\" rx=\"78\" ry=\"38\" fill=\"#9b9b9b\" stroke=\"#1d1d1b\" stroke-width=\"7\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "cam": true
+    },
+    {
+     "k": "rect",
+     "x": 20,
+     "y": 400,
+     "w": 260,
+     "h": 190,
+     "z": 5,
+     "style": "background:#fffdf2;border:8px solid #1d1d1b;border-radius:12px;box-shadow:0 0 80px #fffbe0",
+     "cam": true
+    },
+    {
+     "k": "rect",
+     "x": 800,
+     "y": 400,
+     "w": 220,
+     "h": 220,
+     "z": 5,
+     "style": "border:16px solid #fff6e6;border-radius:50%;box-shadow:0 0 60px #fff6e6,inset 0 0 30px #fff6e6",
+     "cam": true
+    },
+    {
+     "k": "rect",
+     "x": 340,
+     "y": 1190,
+     "w": 160,
+     "h": 160,
+     "z": 6,
+     "inner": "<svg viewBox=\"0 0 100 100\" width=\"100%\" height=\"100%\"><circle cx=\"50\" cy=\"50\" r=\"46\" fill=\"#dfe6e8\" stroke=\"#1d1d1b\" stroke-width=\"5\"/><g fill=\"#7fd6b5\" stroke=\"#1d1d1b\" stroke-width=\"3\"><path d=\"M50 50 Q60 15 78 22 Q70 42 50 50Z\"/><path d=\"M50 50 Q85 60 78 78 Q58 70 50 50Z\"/><path d=\"M50 50 Q40 85 22 78 Q30 58 50 50Z\"/><path d=\"M50 50 Q15 40 22 22 Q42 30 50 50Z\"/></g><circle cx=\"50\" cy=\"50\" r=\"7\" fill=\"#1d1d1b\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "cam": true,
+     "a": [
+      [
+       [
+        {
+         "transform": "rotate(0deg)"
+        },
+        {
+         "transform": "rotate(360deg)"
+        }
+       ],
+       "s+0",
+       380,
+       "linear",
+       40
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": -20,
+     "y": 720,
+     "w": 340,
+     "h": 160,
+     "z": 12,
+     "inner": "<div style=\"background:#fff6e6;color:#1d1d1b;border:8px solid #1d1d1b;border-radius:22px;box-shadow:10px 10px 0 #1d1d1b;padding:20px 30px 12px;text-align:center;font:400 44px/1.05 var(--display);transform:rotate(-5deg)\">Tipp 3:<br>Authentisch sein</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "cam": true
+    },
+    {
+     "k": "rect",
+     "x": 740,
+     "y": 1140,
+     "w": 330,
+     "h": 120,
+     "z": 12,
+     "inner": "<div style=\"background:#e8b22c;color:#1d1d1b;border:8px solid #1d1d1b;border-radius:22px;box-shadow:10px 10px 0 #1d1d1b;padding:20px 30px 12px;text-align:center;font:400 48px/1.05 var(--display);transform:rotate(5deg)\">APPLAUS 👏</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "cam": true
+    },
+    {
+     "k": "rect",
+     "x": 20,
+     "y": 600,
+     "w": 360,
+     "h": 90,
+     "z": 30,
+     "inner": "<div style=\"background:#e8b22c;border:5px solid #1d1d1b;border-radius:10px;box-shadow:5px 5px 0 #1d1d1b;padding:8px 18px 3px;font:400 40px var(--display);transform:rotate(-4deg);white-space:nowrap\">Natürliches Licht</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "cam": true,
+     "a": [
+      [
+       "pop",
+       "s+1500",
+       320
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 250,
+     "y": 1360,
+     "w": 360,
+     "h": 90,
+     "z": 30,
+     "inner": "<div style=\"background:#e8b22c;border:5px solid #1d1d1b;border-radius:10px;box-shadow:5px 5px 0 #1d1d1b;padding:8px 18px 3px;font:400 40px var(--display);transform:rotate(3deg);white-space:nowrap\">Spontaner Wind</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "cam": true,
+     "a": [
+      [
+       "pop",
+       "s+2050",
+       320
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 690,
+     "y": 1070,
+     "w": 360,
+     "h": 90,
+     "z": 30,
+     "inner": "<div style=\"background:#e8b22c;border:5px solid #1d1d1b;border-radius:10px;box-shadow:5px 5px 0 #1d1d1b;padding:8px 18px 3px;font:400 40px var(--display);transform:rotate(-6deg);white-space:nowrap\">Echte Fans™</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "cam": true,
+     "a": [
+      [
+       "pop",
+       "s+2600",
+       320
+      ]
+     ]
+    },
     {
      "k": "rect",
      "x": 40,
@@ -563,7 +882,7 @@
      "style": "display:flex;align-items:center;justify-content:center",
      "show": [
       "s",
-      "s+900"
+      "s+1500"
      ]
     },
     {
@@ -576,7 +895,7 @@
      "inner": "<div style=\"background:#fff6e6;border:6px solid #1d1d1b;border-radius:16px;box-shadow:6px 6px 0 #1d1d1b;padding:12px 28px 6px;font:400 76px var(--display)\">👥 1'997</div>",
      "style": "display:flex;align-items:center;justify-content:center",
      "show": [
-      "s+900",
+      "s+1500",
       "e5+300"
      ]
     },
@@ -636,7 +955,7 @@
          "offset": 1
         }
        ],
-       "s+900",
+       "s+1500",
        1000,
        "ease-out"
       ]
@@ -707,49 +1026,6 @@
        "c6-1000",
        1000,
        "ease-out"
-      ]
-     ]
-    },
-    {
-     "k": "rect",
-     "x": -20,
-     "y": 400,
-     "w": 440,
-     "h": 250,
-     "z": 25,
-     "inner": "<div style=\"background:#fff6e6;color:#1d1d1b;border:8px solid #1d1d1b;border-radius:22px;box-shadow:10px 10px 0 #1d1d1b;padding:20px 30px 12px;text-align:center;font:400 58px/1.05 var(--display);transform:rotate(-4deg)\">Tipp 3:<br>Authentisch sein</div>",
-     "style": "display:flex;align-items:center;justify-content:center",
-     "a": [
-      [
-       "pop",
-       "s+60",
-       300
-      ]
-     ]
-    },
-    {
-     "k": "rect",
-     "x": 500,
-     "y": 380,
-     "w": 320,
-     "h": 320,
-     "z": 4,
-     "style": "border:16px solid #fff6e6;border-radius:50%;box-shadow:0 0 60px #fff6e6,inset 0 0 40px #fff6e6"
-    },
-    {
-     "k": "rect",
-     "x": 720,
-     "y": 470,
-     "w": 340,
-     "h": 130,
-     "z": 25,
-     "inner": "<div style=\"background:#e8b22c;color:#1d1d1b;border:8px solid #1d1d1b;border-radius:22px;box-shadow:10px 10px 0 #1d1d1b;padding:20px 30px 12px;text-align:center;font:400 52px/1.05 var(--display);transform:rotate(6deg)\">APPLAUS 👏</div>",
-     "style": "display:flex;align-items:center;justify-content:center",
-     "a": [
-      [
-       "pop",
-       "s+160",
-       300
       ]
      ]
     },
@@ -872,22 +1148,6 @@
    "gain": 0.7
   },
   {
-   "at": "c5-2000",
-   "fx": "scratch",
-   "gain": 0.8
-  },
-  {
-   "at": "c5-1950",
-   "fx": "whoosh",
-   "gain": 0.4,
-   "dur": 0.35
-  },
-  {
-   "at": "c5-1100",
-   "fx": "sad",
-   "gain": 0.6
-  },
-  {
    "at": "e5+300",
    "fx": "sad",
    "gain": 0.7
@@ -912,6 +1172,43 @@
    "at": "end-2150",
    "fx": "impact",
    "gain": 0.5
+  },
+  {
+   "at": "e4+150",
+   "fx": "glitch",
+   "gain": 0.8,
+   "dur": 0.8
+  },
+  {
+   "at": "c5-3200",
+   "fx": "scratch",
+   "gain": 0.8
+  },
+  {
+   "at": "c5-3050",
+   "fx": "whoosh",
+   "gain": 0.45,
+   "dur": 0.6
+  },
+  {
+   "at": "c5-2000",
+   "fx": "sad",
+   "gain": 0.6
+  },
+  {
+   "at": "c5-2000",
+   "fx": "bloop",
+   "gain": 0.3
+  },
+  {
+   "at": "c5-1450",
+   "fx": "bloop",
+   "gain": 0.3
+  },
+  {
+   "at": "c5-900",
+   "fx": "bloop",
+   "gain": 0.3
   }
  ],
  "music_mute": [
@@ -924,9 +1221,9 @@
    "e3+2700"
   ],
   [
-   "c5-2000",
-   "c5-1000"
+   "e4+150",
+   "c5-200"
   ]
  ],
- "cover": "c5-700"
+ "cover": "c5-1200"
 }
