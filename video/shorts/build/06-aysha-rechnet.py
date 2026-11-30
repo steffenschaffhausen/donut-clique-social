@@ -123,7 +123,7 @@ sc["hud_franken"] = {"bg": "mustard", "cast": ["jonas"], "enter": False, "pos": 
                       rect(220, 1930, 640, 620, RECEIPT, z=44, a=[[[{"transform": "translateY(0)"}, {"transform": "translateY(-1260px)"}], "e3+250", 1300, "steps(13,end)"]])]}
 # 3 Birthday ---------------------------------------------------------
 sc["geburtstag"] = {"bg": "pink", "cast": ["mila", "aysha"], "enter": False, "pos": POS2("mila"), "els": [SERIES,
-                    rect(300, 860, 300, 220, CAKE, z=13), ] + [rect(340 + i * 52, 820, 30, 120, candle(i, 0, 0), z=14) for i in range(5)] +
+                    rect(300, 860, 300, 220, CAKE, z=13), ] + [rect(340 + i * 52, 860 + 96 + 6 - 120, 30, 120, candle(i, 0, 0), z=14) for i in range(5)] +
                     [{"k": "small", "text": "🎉", "x": 40, "y": 400, "w": 200, "fs": 140, "z": 30, "a": [["pop", "c4+100", 300]]}]}
 h2 = "c5-3000"
 cake_x, cake_y = 290, 900
@@ -131,14 +131,15 @@ candles = []
 for i in range(5):
     cx = cake_x + 50 + i * 85
     # in the HUD view: candles burn, then fly one by one into the box "Nächstes Jahr"
-    candles.append(rect(cx, cake_y - 150, 46, 180, candle(i, 0, 0), z=14,
+    cy = int(cake_y + 96 * 380 / 220 + 8 - 180)
+    candles.append(rect(cx, cy, 46, 180, candle(i, 0, 0), z=14,
                         a=[[[{"transform": "translate(0,0) rotate(0deg)"}, {"transform": "translate(0,-160px) rotate(20deg)", "offset": .4},
-                             {"transform": f"translate({830 - cx}px,{1010 - cake_y + 150}px) rotate(160deg) scale(.6)", "opacity": 1, "offset": .95},
-                             {"transform": f"translate({830 - cx}px,{1010 - cake_y + 150}px) rotate(160deg) scale(.6)", "opacity": 0, "offset": 1}],
+                             {"transform": f"translate({830 - cx}px,{1010 - cy}px) rotate(160deg) scale(.6)", "opacity": 1, "offset": .95},
+                             {"transform": f"translate({830 - cx}px,{1010 - cy}px) rotate(160deg) scale(.6)", "opacity": 0, "offset": 1}],
                             f"e5+{200 + i * 230}", 650, "ease-in-out"]]))
 sc["hud_kerzen"] = {"bg": "pink", "cast": ["mila"], "enter": False, "pos": {"mila": [-60, 560, 700]}, "els": [SERIES] + hud_frame() + [
                     rect(cake_x, cake_y, 520, 380, CAKE, z=13)] + candles +
-                    target(cake_x - 10, cake_y - 180, 540, 560, "KERZEN ERKANNT: 5", f"{h2}+250", color="#ffd23f") +
+                    target(cake_x - 10, cake_y - 20, 540, 420, "KERZEN ERKANNT: 5", f"{h2}+250", color="#ffd23f") +
                     panel(80, 400, ["Kerzen ......... 1.80", "Ausblasen ..... −1.80"], f"{h2}+650", step=420) +
                     [stamp("AUSBLASEN = VERSCHWENDUNG", f"{h2}+1900", color="#e8b22c", rot=-4, y=650, fs=64),
                      rect(760, 960, 260, 200, BOX, z=15, a=[["pop", "e5+0", 300]])]}
@@ -166,17 +167,24 @@ sc["hud_beste"] = {"bg": "mint", "cast": ["leo"], "enter": False, "pos": {"leo":
     rect(0, 0, 1080, 1920, BSOD, z=46, a=[["fade", f"{v0}+3400", 40]]),
     plain(90, 1370, 900, 30, "background:rgba(255,255,255,.25);border-radius:15px", z=47, a=[["fade", f"{v0}+3400", 40]]),
     plain(90, 1370, 900, 30, "background:#fff;border-radius:15px", z=48, o="0% 50%",
-          a=[["fade", f"{v0}+3400", 40], [[{"transform": "scaleX(0)"}, {"transform": "scaleX(.02)"}], f"{v0}+3600", 1200, "linear"]]),
+          a=[["fade", f"{v0}+3400", 40], [[{"transform": "scaleX(0)"}, {"transform": "scaleX(.02)"}], f"{v0}+3600", 3000, "linear"]]),
+    rect(90, 1420, 900, 70, '<span style="font:900 46px Nunito,Arial,sans-serif;color:#fff">0</span>', z=48, style="display:flex;align-items:center",
+         a=[["fade", f"{v0}+3400", 40], ["count", 0, 1, f"{v0}+3600", 3000]]),
+    rect(122, 1420, 600, 70, '<span style="font:900 46px Nunito,Arial,sans-serif;color:#fff">% abgeschlossen</span>', z=48, style="display:flex;align-items:center",
+         a=[["fade", f"{v0}+3400", 40]]),
 ]}
 # 5 Danke: Aysha blushes ----------------------------------------------
 hearts = [{"k": "small", "text": "💗", "x": 700 + random.randint(-120, 160), "y": 760, "w": 120, "fs": 90, "z": 30,
            "a": [[[{"transform": "translateY(0) scale(.3)", "opacity": 0}, {"transform": "translateY(-60px) scale(1)", "opacity": 1, "offset": .2},
                    {"transform": f"translate({random.randint(-80, 80)}px,-460px) scale(1.1)", "opacity": 0}], f"s+{300 + i * 260}", 1500, "ease-out"]]} for i in range(7)]
 sc["danke"] = {"bg": "pink", "cast": ["leo", "aysha"], "enter": False, "pos": POS2("leo"), "els": [SERIES,
-               plain(520 + 175, 560 + 240, 90, 50, "border-radius:50%;background:rgba(255,90,120,.6);filter:blur(6px)", z=12, a=[["fade", "s+200", 500]]),
-               plain(520 + 300, 560 + 240, 90, 50, "border-radius:50%;background:rgba(255,90,120,.6);filter:blur(6px)", z=12, a=[["fade", "s+200", 500]]),
+               plain(520 + 70 * 2.8 - 48, 560 + 122 * 2.8 - 30, 96, 60, "border-radius:50%;background:rgba(255,70,110,.65);filter:blur(5px)", z=12,
+                     follow="aysha", a=[["fade", "s+200", 500]]),
+               plain(520 + 130 * 2.8 - 48, 560 + 122 * 2.8 - 30, 96, 60, "border-radius:50%;background:rgba(255,70,110,.65);filter:blur(5px)", z=12,
+                     follow="aysha", a=[["fade", "s+200", 500]]),
                ] + hearts}
 d["scenes"] = sc
+d["cues"][6]["post"] = 7.0  # the blue screen stays a good 3 seconds
 d["outro"] = {"dur": 2.8, "bg": "mustard", "els": [
     rect(390, 330, 300, 300, '<div style="width:100%;height:100%;filter:drop-shadow(10px 10px 0 #1d1d1b)">{DONUT}</div>', z=5, a=[["pop", "s+0", 400]]),
     {"k": "big", "text": "Morgen:", "x": 60, "y": 720, "w": 960, "fs": 130, "align": "center", "a": [["slam", "s+250", 350]]},

@@ -58,7 +58,7 @@
    "who": "leo",
    "text": "Aysha, du bist die Beste.",
    "pre": 0.6,
-   "post": 4.8
+   "post": 7.0
   },
   {
    "scene": "danke",
@@ -653,7 +653,7 @@
     {
      "k": "rect",
      "x": 340,
-     "y": 820,
+     "y": 842,
      "w": 30,
      "h": 120,
      "z": 14,
@@ -663,7 +663,7 @@
     {
      "k": "rect",
      "x": 392,
-     "y": 820,
+     "y": 842,
      "w": 30,
      "h": 120,
      "z": 14,
@@ -673,7 +673,7 @@
     {
      "k": "rect",
      "x": 444,
-     "y": 820,
+     "y": 842,
      "w": 30,
      "h": 120,
      "z": 14,
@@ -683,7 +683,7 @@
     {
      "k": "rect",
      "x": 496,
-     "y": 820,
+     "y": 842,
      "w": 30,
      "h": 120,
      "z": 14,
@@ -693,7 +693,7 @@
     {
      "k": "rect",
      "x": 548,
-     "y": 820,
+     "y": 842,
      "w": 30,
      "h": 120,
      "z": 14,
@@ -819,7 +819,7 @@
     {
      "k": "rect",
      "x": 340,
-     "y": 750,
+     "y": 893,
      "w": 46,
      "h": 180,
      "z": 14,
@@ -836,12 +836,12 @@
          "offset": 0.4
         },
         {
-         "transform": "translate(490px,260px) rotate(160deg) scale(.6)",
+         "transform": "translate(490px,117px) rotate(160deg) scale(.6)",
          "opacity": 1,
          "offset": 0.95
         },
         {
-         "transform": "translate(490px,260px) rotate(160deg) scale(.6)",
+         "transform": "translate(490px,117px) rotate(160deg) scale(.6)",
          "opacity": 0,
          "offset": 1
         }
@@ -855,7 +855,7 @@
     {
      "k": "rect",
      "x": 425,
-     "y": 750,
+     "y": 893,
      "w": 46,
      "h": 180,
      "z": 14,
@@ -872,12 +872,12 @@
          "offset": 0.4
         },
         {
-         "transform": "translate(405px,260px) rotate(160deg) scale(.6)",
+         "transform": "translate(405px,117px) rotate(160deg) scale(.6)",
          "opacity": 1,
          "offset": 0.95
         },
         {
-         "transform": "translate(405px,260px) rotate(160deg) scale(.6)",
+         "transform": "translate(405px,117px) rotate(160deg) scale(.6)",
          "opacity": 0,
          "offset": 1
         }
@@ -891,7 +891,7 @@
     {
      "k": "rect",
      "x": 510,
-     "y": 750,
+     "y": 893,
      "w": 46,
      "h": 180,
      "z": 14,
@@ -908,12 +908,12 @@
          "offset": 0.4
         },
         {
-         "transform": "translate(320px,260px) rotate(160deg) scale(.6)",
+         "transform": "translate(320px,117px) rotate(160deg) scale(.6)",
          "opacity": 1,
          "offset": 0.95
         },
         {
-         "transform": "translate(320px,260px) rotate(160deg) scale(.6)",
+         "transform": "translate(320px,117px) rotate(160deg) scale(.6)",
          "opacity": 0,
          "offset": 1
         }
@@ -927,7 +927,7 @@
     {
      "k": "rect",
      "x": 595,
-     "y": 750,
+     "y": 893,
      "w": 46,
      "h": 180,
      "z": 14,
@@ -944,12 +944,12 @@
          "offset": 0.4
         },
         {
-         "transform": "translate(235px,260px) rotate(160deg) scale(.6)",
+         "transform": "translate(235px,117px) rotate(160deg) scale(.6)",
          "opacity": 1,
          "offset": 0.95
         },
         {
-         "transform": "translate(235px,260px) rotate(160deg) scale(.6)",
+         "transform": "translate(235px,117px) rotate(160deg) scale(.6)",
          "opacity": 0,
          "offset": 1
         }
@@ -963,7 +963,7 @@
     {
      "k": "rect",
      "x": 680,
-     "y": 750,
+     "y": 893,
      "w": 46,
      "h": 180,
      "z": 14,
@@ -980,12 +980,12 @@
          "offset": 0.4
         },
         {
-         "transform": "translate(150px,260px) rotate(160deg) scale(.6)",
+         "transform": "translate(150px,117px) rotate(160deg) scale(.6)",
          "opacity": 1,
          "offset": 0.95
         },
         {
-         "transform": "translate(150px,260px) rotate(160deg) scale(.6)",
+         "transform": "translate(150px,117px) rotate(160deg) scale(.6)",
          "opacity": 0,
          "offset": 1
         }
@@ -999,9 +999,9 @@
     {
      "k": "rect",
      "x": 280,
-     "y": 720,
+     "y": 880,
      "w": 540,
-     "h": 560,
+     "h": 420,
      "z": 41,
      "style": "border:6px dashed #ffd23f;border-radius:12px",
      "a": [
@@ -1025,7 +1025,7 @@
     {
      "k": "rect",
      "x": 280,
-     "y": 656,
+     "y": 816,
      "w": 540,
      "h": 56,
      "z": 42,
@@ -1477,8 +1477,49 @@
         }
        ],
        "e6+300+3600",
-       1200,
+       3000,
        "linear"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 90,
+     "y": 1420,
+     "w": 900,
+     "h": 70,
+     "z": 48,
+     "inner": "<span style=\"font:900 46px Nunito,Arial,sans-serif;color:#fff\">0</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "fade",
+       "e6+300+3400",
+       40
+      ],
+      [
+       "count",
+       0,
+       1,
+       "e6+300+3600",
+       3000
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 122,
+     "y": 1420,
+     "w": 600,
+     "h": 70,
+     "z": 48,
+     "inner": "<span style=\"font:900 46px Nunito,Arial,sans-serif;color:#fff\">% abgeschlossen</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "fade",
+       "e6+300+3400",
+       40
       ]
      ]
     }
@@ -1516,12 +1557,13 @@
     },
     {
      "k": "rect",
-     "x": 695,
-     "y": 800,
-     "w": 90,
-     "h": 50,
+     "x": 668.0,
+     "y": 871.5999999999999,
+     "w": 96,
+     "h": 60,
      "z": 12,
-     "style": "border-radius:50%;background:rgba(255,90,120,.6);filter:blur(6px)",
+     "style": "border-radius:50%;background:rgba(255,70,110,.65);filter:blur(5px)",
+     "follow": "aysha",
      "a": [
       [
        "fade",
@@ -1532,12 +1574,13 @@
     },
     {
      "k": "rect",
-     "x": 820,
-     "y": 800,
-     "w": 90,
-     "h": 50,
+     "x": 836.0,
+     "y": 871.5999999999999,
+     "w": 96,
+     "h": 60,
      "z": 12,
-     "style": "border-radius:50%;background:rgba(255,90,120,.6);filter:blur(6px)",
+     "style": "border-radius:50%;background:rgba(255,70,110,.65);filter:blur(5px)",
+     "follow": "aysha",
      "a": [
       [
        "fade",
