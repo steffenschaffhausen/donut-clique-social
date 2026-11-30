@@ -1,0 +1,145 @@
+"""Builds the scenes of video/shorts/07-mila-plan.json (Mila 4/5): lists, plans B to Z, 300 Rüebli, the Saturday scroll."""
+import json
+import pathlib
+import random
+
+P = pathlib.Path(__file__).resolve().parent.parent / '07-mila-plan.json'
+d = json.load(open(P, encoding='utf-8'))
+INK = '#1d1d1b'
+random.seed(11)
+
+
+def rect(x, y, w, h, inner='', z=20, **kw):
+    e = {"k": "rect", "x": x, "y": y, "w": w, "h": h, "z": z, "inner": inner,
+         "style": "display:flex;align-items:center;justify-content:center"}
+    e.update(kw)
+    return e
+
+
+def plain(x, y, w, h, style, z=2, **kw):
+    e = {"k": "rect", "x": x, "y": y, "w": w, "h": h, "z": z, "style": style}
+    e.update(kw)
+    return e
+
+
+def note(x, y, w, title, lines, at, rot=-4, tfs=52, fs=38, z=20):
+    return {"k": "note", "title": title, "lines": lines, "x": x, "y": y, "w": w, "tfs": tfs, "fs": fs, "rot": rot, "z": z, "a": [["pop", at, 320]]}
+
+
+SERIES = rect(40, 150, 1000, 90, '<div style="background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;'
+              'font:400 40px var(--display)">Die Donut Clique stellt sich vor · Teil 4/5</div>', z=45)
+SOLO = {"mila": [190, 470, 700]}
+sc = {}
+
+# 1 lists -------------------------------------------------------------
+stack = [plain(600 + i * 4, 930 + i * 5, 400, 300, f"background:#fffdf6;border:5px solid {INK};border-radius:8px", z=18 + i // 4,
+               a=[[[{"transform": "translateY(-1700px)"}, {"transform": "translateY(0)"}], "e0+2050", 300, "cubic-bezier(.3,1.4,.6,1)"]]) for i in range(10)]
+sc["listen"] = {"bg": "coral", "cast": ["mila"], "enter": False, "pos": SOLO, "els": [SERIES,
+    note(30, 370, 380, "Einkaufsliste", ["Teig ✓", "Glasur ✓", "Rüebli: 30"], "e0+300", rot=-8),
+    note(640, 350, 410, "Liste meiner Listen", ["1. Einkaufsliste", "2. Liste meiner Listen ✓"], "e0+1150", rot=6, tfs=46, fs=34),
+] + stack + [
+    {"k": "note", "title": "Dinge, die ich vergessen könnte", "lines": ["Seite 1 von 47"], "x": 600, "y": 900, "w": 420, "tfs": 44, "fs": 38, "rot": -3, "z": 22,
+     "a": [[[{"transform": "translateY(-1700px)"}, {"transform": "translateY(0)"}], "e0+2050", 300, "cubic-bezier(.3,1.4,.6,1)"]]}]}
+
+# 2 plans B..Y dealt faster and faster behind her, then PLAN Z: PANIK --
+letters = "BCDEFGHIJKLMNOPQRSTUVWXY"
+cards, t = [], 150
+for i, L in enumerate(letters):
+    x, y, r = random.randint(-40, 820), random.randint(300, 1250), random.randint(-25, 25)
+    cards.append(rect(x, y, 300, 160, f'<div style="background:#fff6e6;border:7px solid {INK};border-radius:16px;box-shadow:8px 8px 0 {INK};'
+                      f'padding:14px 26px 6px;font:400 64px var(--display);transform:rotate({r}deg);white-space:nowrap">Plan {L}</div>', z=4,
+                      a=[["pop", f"e1+{int(t)}", 220]]))
+    t += max(45, 170 - i * 7)
+deal_end = int(t)
+alarm = [{"opacity": 0, "offset": 0}] + [{"opacity": .55 if k % 2 == 0 else 0, "offset": (k + 1) / 9} for k in range(8)] + [{"opacity": 0, "offset": 1}]
+sweat = [{"k": "small", "text": "💦", "x": x, "y": y, "w": 130, "fs": 100, "z": 30, "a": [["pop", f"e1+{deal_end + 350 + k * 180}", 260]]}
+         for k, (x, y) in enumerate(((180, 560), (760, 520), (210, 760)))]
+sc["plaene"] = {"bg": "mustard", "cast": ["mila"], "enter": False, "pos": SOLO, "els": [SERIES] + cards + [
+    plain(0, 0, 1080, 1920, "background:radial-gradient(circle at 50% 40%,rgba(255,40,40,.0),rgba(224,50,44,.85))", z=8,
+          a=[[alarm, f"e1+{deal_end + 300}", 1800, "linear"]]),
+    rect(90, 300, 900, 200, f'<div style="background:#e0322c;color:#fff;border:10px solid {INK};border-radius:22px;box-shadow:14px 14px 0 {INK};'
+         f'padding:22px 40px 10px;font:400 110px var(--display);transform:rotate(-4deg);white-space:nowrap">PLAN Z: PANIK</div>', z=31,
+         a=[["slam", f"e1+{deal_end + 250}", 320]]),
+] + sweat}
+
+# 3 market: the order slip with one zero too many, the carrot rain ----
+slip = ('<div style="background:#fffdf6;border:7px solid #1d1d1b;border-radius:12px;box-shadow:10px 10px 0 #1d1d1b;padding:18px 30px;'
+        'font:900 46px/1.3 Nunito,Arial,sans-serif;transform:rotate(4deg)"><div style="font:400 54px var(--display)">BESTELLUNG</div>'
+        'Rüebli: 30<span style="display:inline-block;border:6px solid #e0322c;border-radius:50%;padding:0 10px;margin-left:4px;color:#e0322c">0</span></div>')
+carrots = []
+n_c = 90
+for i in range(n_c):
+    land = int(1520 - (i / n_c) * 560 + random.randint(-40, 40))  # the pile grows from the floor up to her chin
+    x = random.randint(-30, 980)
+    carrots.append({"k": "small", "text": "🥕", "x": x, "y": -160, "w": 140, "fs": 120, "z": 12 + i // 30,
+                    "a": [[[{"transform": "translateY(0) rotate(0deg)"},
+                            {"transform": f"translateY({land + 160}px) rotate({random.choice([-1, 1]) * random.randint(90, 420)}deg)"}],
+                           f"e3+{900 + int(i * 18)}", 520, "cubic-bezier(.45,0,1,.7)"]]})
+rain_end = 900 + n_c * 18 + 520
+sc["markt"] = {"bg": "sky", "cast": ["mila"], "enter": False, "pos": SOLO, "scene": "market", "els": [SERIES,
+    rect(560, 300, 480, 240, slip, z=30, a=[["pop", "e3+350", 300]]),
+    rect(40, 300, 420, 120, f'<div style="background:#ff7a5c;border:7px solid {INK};border-radius:16px;box-shadow:8px 8px 0 {INK};padding:12px 26px 4px;'
+         f'font:400 70px var(--display);color:#fff6e6">🥕 <span>0</span></div>', z=31, a=[["pop", "e3+900", 250], ["count", 0, 300, "e3+900", rain_end - 900]]),
+] + carrots}
+
+# 4 Saturday: Leo asks --------------------------------------------------
+POS2 = {"leo": [-40, 560, 560], "mila": [520, 560, 560]}
+sc["samstag"] = {"bg": "pink", "cast": ["leo", "mila"], "enter": False, "pos": POS2, "els": [SERIES]}
+
+# 5 the scroll: Mila unrolls her Saturday, the camera follows it down, zooms on the highlight
+rows = ["06:00  Aufstehen", "06:01  Liste lesen", "06:15  Liste für heute schreiben", "07:00  Zmorge (8 Min.)", "07:08  Zähne (3 Min. pro Seite)",
+        "08:00  Plan B prüfen", "09:00  Plan C prüfen", "10:00  Rüebli zählen (300)", "11:30  Zmittag (pünktlich)", "12:30  Verdauen",
+        "13:00  Liste nachführen", "13:45  Vorbereitung: spontan sein", "14:00–14:15  SPONTAN SEIN ★", "14:15  Spontaneität auswerten",
+        "14:30  Liste für Sonntag"]
+HI = 12
+PX, PY, PW, RH, TOP = 330, 980, 720, 104, 150
+row_html = "".join(
+    (f'<div style="height:{RH}px;display:flex;align-items:center;border-bottom:3px solid #cfe7e6;font:900 40px Nunito,Arial,sans-serif;white-space:nowrap;'
+     + ('background:#ffe46b;font:400 46px var(--display);color:#e0322c;' if i == HI else '') + f'">{r}</div>')
+    for i, r in enumerate(rows))
+paper_h = TOP + RH * len(rows) + 60
+SCROLL = (f'<div style="width:100%;height:100%;background:#fffdf6;border:7px solid {INK};border-radius:10px;box-shadow:10px 10px 0 {INK};'
+          f'padding:20px 26px;box-sizing:border-box;overflow:hidden"><div style="font:400 80px var(--display);height:{TOP - 20}px">SAMSTAG</div>{row_html}</div>')
+hi_y = PY + 20 + TOP - 20 + HI * RH + RH / 2  # middle of the highlighted row
+cx = PX + PW / 2
+k = 1.35
+zoom_to = (540 - k * cx, 760 - k * hi_y)
+pan_to = 760 - hi_y
+UNROLL, PAN0, PAN1, ZOOM1 = 500, 900, 3000, 3500
+cam = [{"transform": "translate(0px,0px) scale(1)", "offset": 0},
+       {"transform": "translate(0px,0px) scale(1)", "offset": PAN0 / ZOOM1},
+       {"transform": f"translate(0px,{pan_to:.0f}px) scale(1)", "offset": PAN1 / ZOOM1, "easing": "ease-in-out"},
+       {"transform": f"translate({zoom_to[0]:.0f}px,{zoom_to[1]:.0f}px) scale({k})", "offset": 1}]
+cam[1]["easing"] = "cubic-bezier(.6,0,.4,1)"
+sc["rolle"] = {"bg": "pink", "cast": ["leo", "mila"], "enter": False, "pos": POS2,
+               "cam": {"kf": cam, "delay": "c6-3900", "dur": ZOOM1, "easing": "linear"},
+               "els": [SERIES,
+    rect(PX, PY, PW, paper_h, SCROLL, z=14, cam=True,
+         a=[[[{"clipPath": "inset(0 0 100% 0)"}, {"clipPath": "inset(0 0 0% 0)"}], f"c6-{3900 - UNROLL}", 2300, "cubic-bezier(.3,0,.5,1)"]]),
+    plain(PX - 20, PY - 30, PW + 40, 60, f"background:#e8d9b5;border:7px solid {INK};border-radius:30px", z=15, cam=True),
+    {"k": "small", "text": "✨", "x": PX + PW - 60, "y": int(hi_y - 90), "w": 140, "fs": 100, "z": 16, "cam": True, "a": [["pop", f"c6-{3900 - ZOOM1}", 300]]},
+    {"k": "small", "text": "✨", "x": PX - 70, "y": int(hi_y - 10), "w": 140, "fs": 80, "z": 16, "cam": True, "a": [["pop", f"c6-{3900 - ZOOM1 - 150}", 300]]},
+]}
+d["scenes"] = sc
+d["cues"][2]["pre"] = round((deal_end + 250 + 700) / 1000 - 0.2, 2)  # the PANIK card lands, then she says it
+d["cues"][4]["pre"] = round((rain_end + 600) / 1000 - 0.2, 2)        # buried, a beat, then the line
+d["outro"] = {"dur": 2.8, "bg": "mustard", "els": [
+    rect(390, 330, 300, 300, '<div style="width:100%;height:100%;filter:drop-shadow(10px 10px 0 #1d1d1b)">{DONUT}</div>', z=5, a=[["pop", "s+0", 400]]),
+    {"k": "big", "text": "Morgen:", "x": 60, "y": 720, "w": 960, "fs": 130, "align": "center", "a": [["slam", "s+250", 350]]},
+    {"k": "big", "text": "Tante Vreni 🧳", "x": 30, "y": 880, "w": 1020, "fs": 150, "align": "center", "tc": "#f4a6c0", "a": [["slam", "s+650", 380]]},
+    rect(40, 1200, 1000, 90, '<div style="background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)">'
+         'Die Donut Clique stellt sich vor · Teil 5/5</div>', z=10, a=[["up", "s+900", 400]])]}
+d["sfx"] = ([{"at": "e0+300", "fx": "bloop", "gain": 0.35}, {"at": "e0+1150", "fx": "bloop", "gain": 0.35},
+             {"at": "e0+2050", "fx": "whoosh", "gain": 0.4, "dur": 0.25}, {"at": "e0+2250", "fx": "impact", "gain": 0.7}] +
+            [{"at": f"e1+{int(150 + sum(max(45, 170 - j * 7) for j in range(i)))}", "fx": "tick", "gain": 0.5} for i in range(len(letters))] +
+            [{"at": f"e1+{deal_end + 250}", "fx": "impact", "gain": 0.8}, {"at": f"e1+{deal_end + 300}", "fx": "glitch", "gain": 0.35, "dur": 1.6},
+             {"at": "e3+350", "fx": "bloop", "gain": 0.35}, {"at": "e3+900", "fx": "whoosh", "gain": 0.4, "dur": 0.4}] +
+            [{"at": f"e3+{900 + int(i * 18 * 6) + 450}", "fx": "tick", "gain": 0.45} for i in range(n_c // 6)] +
+            [{"at": f"e3+{rain_end - 100}", "fx": "impact", "gain": 0.4},
+             {"at": f"c6-{3900 - UNROLL}", "fx": "whoosh", "gain": 0.45, "dur": 0.6}, {"at": f"c6-{3900 - PAN0}", "fx": "riser", "gain": 0.4, "dur": 2.0},
+             {"at": f"c6-{3900 - ZOOM1}", "fx": "ding", "gain": 0.45},
+             {"at": "end-2750", "fx": "whoosh", "gain": 0.4, "dur": 0.3}, {"at": "end-2150", "fx": "impact", "gain": 0.5}])
+d["music_mute"] = [["e1+0", "e2+900"], ["e3+300", "e4+900"], [f"c6-{3900 - ZOOM1}", "end-2800"]]
+d["cover"] = f"e3+{rain_end}"
+json.dump(d, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print("ok", {k_: len(v["els"]) for k_, v in sc.items()}, "deal_end", deal_end, "rain_end", rain_end)
