@@ -88,7 +88,7 @@ SCREEN = ('<div style="width:100%;height:100%;background:#0b1f3a;background-imag
 
 
 def label(text, at, until, color="#7fd6b5"):
-    return rect(60, 1180, 960, 110, f'<div style="font:400 66px var(--display);color:{color};text-shadow:0 0 18px {color}">{text}</div>', z=40,
+    return rect(60, 1460, 960, 110, f'<div style="font:400 66px var(--display);color:{color};text-shadow:0 0 18px {color}">{text}</div>', z=40,
                 show=[at, until], a=[["pop", at, 250]])
 
 
