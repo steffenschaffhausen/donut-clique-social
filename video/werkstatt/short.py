@@ -98,7 +98,7 @@ def shots_outro(cue, dur, split):
          "inner": '<div style="background:#1d1d1b;color:#fff6e6;border-radius:999px;padding:22px 44px 14px;'
                   'font:400 76px var(--display);box-shadow:8px 8px 0 #fff6e6">' + html.escape(cue["look"]["link"]) + '</div>',
          "a": [["pop", 600, 450]]},
-        subtitle("Die Donut Clique. Gratis spielen auf donutclique.ch.")]}
+        subtitle("Die Donut Clique" + cue["text"].split("Die Donut Clique", 1)[1])]}  # the end of the last line, as spoken
     return [a, b]
 
 
