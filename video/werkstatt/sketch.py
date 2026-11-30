@@ -429,6 +429,9 @@ FX = {
     "cricket": lambda g, d: cricket(d or 1.2) * g, "wind": lambda g, d: wind(d or 1.5) * g,
     "recorder": lambda g, d: recorder(d or 2.2) * g, "sad": lambda g, d: sad() * g, "scratch": lambda g, d: scratch() * g,
     "glitch": lambda g, d: glitch(d or 0.7) * g,
+    "kuckuck": lambda g, d: np.concatenate([np.sin(2 * np.pi * f * S.t_(int(.2 * S.SR))) * np.minimum(1, S.t_(int(.2 * S.SR)) / .02)
+                                            * np.exp(-S.t_(int(.2 * S.SR)) / .12) * 0.4 * g for f in (784, 622, 784, 622)]),
+    "heart": lambda g, d: np.concatenate([S.kick(g), np.zeros(int(.05 * S.SR)), S.kick(g * .7)])[:int(.7 * S.SR)],
     "faint": lambda g, d: np.sin(2 * np.pi * np.cumsum(np.geomspace(1400, 260, int((d or 0.7) * S.SR))) / S.SR)
                           * np.minimum(1, S.t_(int((d or 0.7) * S.SR)) / 0.05) * 0.35 * g,
     "riser": lambda g, d: S.riser(d or 1.2, g), "roar": lambda g, d: roar(d or 2.5) * g, "tick": lambda g, d: S.tick(g),
