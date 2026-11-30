@@ -31,9 +31,9 @@ for n, cue in enumerate(script["cues"]):
     if who not in prompts:
         prompts[who] = tts.create_voice_clone_prompt(ref_audio=str(VOICES / f"{who}.wav"),
                                                      ref_text=speak(CAST[who]["sample"]))
-    text = speak(cue["text"])
+    text = speak(cue.get("say", cue["text"]))  # "say": how it is spoken, if not as written (subtitles keep "text")
     for i in range(args.n):
         t = time.time()
-        wavs, sr = tts.generate_voice_clone(text=text, language="German", voice_clone_prompt=prompts[who])
+        wavs, sr = tts.generate_voice_clone(text=text, language=cue.get("lang", "German"), voice_clone_prompt=prompts[who])
         sf.write(out / f"{n:02d}-{who}_{i}.wav", wavs[0], sr)
         print(f"{n:02d}-{who}_{i}: {len(wavs[0]) / sr:.1f}s in {time.time() - t:.0f}s | {text}", flush=True)

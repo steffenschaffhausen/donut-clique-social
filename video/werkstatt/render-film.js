@@ -32,7 +32,8 @@ const images = {}; TL.beats.filter((b) => b.image).forEach((b) => { images[b.ima
 // the presenter: a friend as the game draws them (bust 200 x 240), eyes and mouth wrapped so they can blink and talk
 const presenterSvg = (who) => P[who]
   .replace(/<ellipse cx="([\d.]+)" cy="([\d.]+)" rx="4" ry="5" fill="#1d1d1b"\/>/g, (m, x, y) => `<g class="pe" data-x="${x}" data-y="${y}">${m}</g>`)
-  .replace(/<path d="M8\d 12\d Q100 1\d\d 11\d 12\d Z"[^>]*\/>/, (m) => `<g class="pm">${m}</g>`);
+  .replace(/<path d="M8\d 12\d Q100 1\d\d 11\d 12\d Z"[^>]*\/>/, (m) => `<g class="pm">${m}</g>`)
+  .replace(/<path d="M9\d 13\d Q100 1\d\d 10\d 13\d Q100 1\d\d 9\d 13\d Z" fill="#ff7a5c"\/>/, (m) => `<g class="pm">${m}</g>`); // the tongue
 const TIE = '<g class="tie" transform="rotate(16 100 170)"><path d="M90 166 L110 166 L106 182 L94 182 Z" fill="#ff7a5c" stroke="#1d1d1b" stroke-width="5" stroke-linejoin="round"/><path d="M94 182 L106 182 L114 232 L100 248 L86 232 Z" fill="#ff7a5c" stroke="#1d1d1b" stroke-width="5" stroke-linejoin="round"/><path d="M92 198 L109 192 M90 214 L111 207 M89 230 L113 222" stroke="#1f6f78" stroke-width="5"/></g>';
 
 /* ---------- the timeline, prepared once ---------- */
@@ -78,7 +79,7 @@ const css = (gameCss) => `${game.fontsCss()}${gameCss}
 #card div{padding:26px 56px 8px;border:10px solid #1d1d1b;box-shadow:14px 14px 0 #1d1d1b;border-radius:28px;transform:rotate(-3deg);white-space:nowrap}
 #card b{font:400 120px/1 "Luckiest Guy";color:#fff6e6;-webkit-text-stroke:14px #1d1d1b;paint-order:stroke fill}
 #gm.frozen .in{filter:saturate(.55) contrast(1.05)}
-#note{right:110px;top:250px;width:620px;display:none;background:#fff6e6;border:8px solid #1d1d1b;box-shadow:12px 12px 0 rgba(29,29,27,.4);padding:40px 44px;transform:rotate(3deg);font:900 46px/1.25 Nunito;color:#1d1d1b}
+#note{right:110px;top:250px;width:620px;display:none;background:#fff6e6;border:8px solid #1d1d1b;box-shadow:12px 12px 0 rgba(29,29,27,.4);padding:40px 44px;transform:rotate(3deg);font:900 46px/1.25 Nunito;color:#1d1d1b;white-space:pre-line}
 #note:before{content:"";position:absolute;left:50%;top:-30px;width:150px;height:46px;margin-left:-75px;background:rgba(232,178,44,.75);transform:rotate(-4deg)}
 #phone{left:50%;top:110px;width:470px;height:900px;margin-left:-235px;display:none;background:#1d1d1b;border-radius:70px;padding:22px;box-shadow:20px 20px 0 rgba(0,0,0,.35)}
 #phone .scr{position:relative;width:100%;height:100%;border-radius:52px;overflow:hidden;background:#fff6e6}
@@ -179,10 +180,10 @@ function frameState(ms) {
   if (b.bubble && b.who) s.bubble = { who: b.who, svg: P[b.who] || '', bg: FR[b.who], name: NAMES[b.who] || '', pop: clamp((local - b.lead + 250) / 250, 0, 1), talk };
   if (b.sticker) { const at = arrival(b) < b.dur ? arrival(b) - 250 : (b.scene === 'day' && !b.slow ? Math.max(300, 0.55 * b.dur) : 300); s.sticker = { text: b.sticker, pop: pop(local, at, 280) }; if (s.sticker.pop <= 0) delete s.sticker; }
   if (b.tour) { const names = { muehle: 'Mühle', bauernhof: 'Bauernhof', markt: 'Markt', zuckerwerk: 'Zuckerwerk AG', dorfplatz: 'Dorfplatz' }; const seg = Math.min(b.tour.length - 1, Math.floor(clamp(local / b.dur, 0, 0.999) * b.tour.length)); s.sticker = { text: names[b.tour[seg]], pop: clamp(((local / b.dur) * b.tour.length - seg) * 4, 0, 1) }; }
-  if (b.stamp) s.stamp = { text: b.stamp, k: pop(local, 120, 220) };
+  if (b.stamp) s.stamp = { text: b.stamp, k: b.stampKeep ? 1 : pop(local, 120, 220) }; // stampKeep: the same stamp goes on from the beat before
   if (b.big) { const at = b.bigAt || 0, k = pop(local, at, 300); if (k > 0) { s.big = { text: b.big, scale: 2.2 - 1.2 * ease(k) }; s.flash = local - at < 120 ? 0.7 * (1 - (local - at) / 120) : 0; } }
   if (b.card && b.freeze !== undefined && local >= b.freeze) { const k = pop(local, b.freeze, 240); s.card = { text: b.card, bg: FR[b.cardWho || b.who] || '#fff6e6', scale: 1.8 - 0.8 * ease(k) }; s.flash = local - b.freeze < 100 ? 0.6 * (1 - (local - b.freeze) / 100) : 0; }
-  if (b.note) s.note = { text: b.note, k: pop(local, b.lead - 200, 300) };
+  if (b.note) s.note = { text: b.note, k: pop(local, b.noteAt !== undefined ? b.noteAt : (b.lead || 0) - 200, 300) };
   if (b.phone) s.phone = { mode: 'lock', from: b.phone.from, text: b.phone.text, who: b.phone.who, k: ease(clamp(local / 450, 0, 1)), shake: (local > 500 && local % 1300 < 520) ? Math.sin(local / 18) * 9 : 0, note: pop(local, 520, 200) };
   if (b.chat) { const n = b.chat.length, step = (b.voice || b.dur) / (n + 1); s.phone = { mode: 'chat', k: ease(clamp(local / 450, 0, 1)), shake: 0, items: b.chat.map((m, i) => { const at = (b.lead || 0) + i * step; return local >= at + 450 ? 2 : (local >= at ? 1 : 0); }), chat: b.chat, pick: b.pick && local >= (b.lead || 0) + n * step ? (local >= (b.lead || 0) + n * step + 700 ? 2 : 1) : 0, pickText: b.pick }; }
   if (b.rain) s.rain = { t: ms };
@@ -233,7 +234,7 @@ function pageSetup(data) {
       pr.style.bottom = big ? '-170px' : '-60px';
       pr.style.transform = 'translateY(' + ((1 - s.pres.inK) * 800 - s.pres.talk * 10).toFixed(1) + 'px) rotate(' + (Math.sin(s.pres.t / 700) * 1.2 + s.pres.talk * 1.5).toFixed(2) + 'deg)';
       pr.querySelectorAll('.pe').forEach((e) => { const x = e.dataset.x, y = e.dataset.y; e.setAttribute('transform', s.pres.blink ? 'translate(' + x + ' ' + y + ') scale(1 0.12) translate(' + -x + ' ' + -y + ')' : ''); });
-      const m = pr.querySelector('.pm'); if (m) m.setAttribute('transform', 'translate(100 122) scale(1 ' + (0.45 + 0.55 * s.pres.talk).toFixed(2) + ') translate(-100 -122)');
+      pr.querySelectorAll('.pm').forEach((m) => m.setAttribute('transform', 'translate(100 122) scale(1 ' + (0.45 + 0.55 * s.pres.talk).toFixed(2) + ') translate(-100 -122)'));
       const tie = pr.querySelector('.tie'); if (tie) tie.setAttribute('transform', 'translate(' + (s.pres.tieFly * 260).toFixed(1) + ' ' + (-s.pres.tieFly * 420 + s.pres.tieFly * s.pres.tieFly * 120).toFixed(1) + ') rotate(' + (16 + s.pres.tieFly * 560).toFixed(1) + ' 100 170)');
     }
     $('lbt').style.height = $('lbb').style.height = s.letterbox + 'px';
@@ -260,7 +261,7 @@ function pageSetup(data) {
       const lock = ph.querySelector('.lock'), chat = ph.querySelector('.chat');
       lock.style.display = s.phone.mode === 'lock' ? 'block' : 'none'; chat.style.display = s.phone.mode === 'chat' ? 'block' : 'none';
       if (s.phone.mode === 'lock') {
-        let n = lock.querySelector('.note'); if (!n) { n = document.createElement('div'); n.className = 'note'; n.innerHTML = '<div class="av" style="background:' + data.FR[s.phone.who] + '">' + head(s.phone.who) + '</div><div><b>' + s.phone.from + '</b><span>' + s.phone.text + '</span></div>'; lock.appendChild(n); }
+        let n = lock.querySelector('.note'); if (!n) { n = document.createElement('div'); n.className = 'note'; n.innerHTML = (s.phone.who ? '<div class="av" style="background:' + data.FR[s.phone.who] + '">' + head(s.phone.who) + '</div>' : '') + '<div>' + (s.phone.from ? '<b>' + s.phone.from + '</b>' : '') + '<span>' + s.phone.text + '</span></div>'; lock.appendChild(n); }
         n.style.transform = 'scale(' + (0.6 + 0.4 * s.phone.note).toFixed(3) + ')'; n.style.opacity = s.phone.note;
       } else {
         const list = chat.querySelector('.list');

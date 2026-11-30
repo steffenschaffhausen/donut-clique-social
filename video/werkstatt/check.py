@@ -46,7 +46,7 @@ for f in sorted(args.folder.glob("*.wav")):
     group = f.stem.rsplit("_", 1)[0]
     if cues:
         cue, _, key = group.partition("-")
-        want = speak(cues[int(cue)]["text"])
+        want = speak(cues[int(cue)].get("say", cues[int(cue)]["text"]))
     else:
         key, _, n = group.partition("-")
         want = speak(line(key, n or "sample"))
@@ -54,7 +54,8 @@ for f in sorted(args.folder.glob("*.wav")):
     f0, _, _ = librosa.pyin(y, fmin=60, fmax=600, sr=sr)
     f0 = f0[~np.isnan(f0)]
     pitch = float(np.median(f0)) if len(f0) else 0.0
-    heard = " ".join(s.text.strip() for s in whisper.transcribe(str(f), language="de", beam_size=5)[0])
+    lang = "en" if cues and cues[int(f.stem.split("-")[0])].get("lang") == "English" else "de"
+    heard = " ".join(s.text.strip() for s in whisper.transcribe(str(f), language=lang, beam_size=5)[0])
     match = difflib.SequenceMatcher(None, norm(want), norm(heard)).ratio()
     lo, hi = CAST[key].get("f0", [0, 9999])
     score = match - (0 if lo <= pitch <= hi else 0.5)

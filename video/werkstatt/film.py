@@ -48,6 +48,8 @@ for b in film["beats"]:
         c = cues[b["cue"]]
         y, _ = librosa.load(work / "best" / f"{b['cue']:02d}-{c['who']}.wav", sr=SR, mono=True)
         y, _ = librosa.effects.trim(y, top_db=40)
+        if c.get("stretch"):  # drawn out, the pitch stays (e.g. a call with long vowels)
+            y = librosa.effects.time_stretch(y, rate=1 / c["stretch"])
         loud = y[np.abs(y) > 0.02]  # the spoken part, without the quiet edges
         y = y * (10 ** (VOICE_DB / 20) / (np.sqrt(np.mean(loud ** 2)) + 1e-9))
         b.update(who=c["who"], line=c["text"], lead=b.get("lead", LEAD), voice=round(len(y) / SR * 1000))
