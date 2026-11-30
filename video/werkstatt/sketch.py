@@ -187,7 +187,7 @@ def subtitle(text, windows, dur):
     lines = "<br>".join(html.escape(l) for l in textwrap.wrap(text, 26))
     inner = ('<div style="background:#fff6e6;border:7px solid #1d1d1b;box-shadow:8px 8px 0 #1d1d1b;border-radius:20px;'
              'padding:14px 26px;font:900 52px/1.18 Nunito,Arial,sans-serif;color:#1d1d1b;text-align:center">' + lines + '</div>')
-    return {"k": "rect", "x": 70, "y": SUB_Y, "w": 940, "h": SUB_H, "z": 40,
+    return {"k": "rect", "x": 70, "y": SUB_Y, "w": 940, "h": SUB_H, "z": 50,
             "style": "display:flex;align-items:flex-start;justify-content:center", "inner": inner,
             "a": [[frames_visible(windows, dur), 0, dur, "linear"]]}
 

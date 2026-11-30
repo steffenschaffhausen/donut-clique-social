@@ -1,0 +1,2043 @@
+{
+ "id": "06-aysha-rechnet",
+ "title": "Aysha: Wie Aysha die Welt sieht",
+ "approved": "Drehbuch: Steffen, 29 November 2026 (Vorstellung Teil 3/5, Gags mit Zeit)",
+ "format": "sketch",
+ "music": {
+  "file": "pop/top-flow-upbeat-pop-fun-happy-commercial-music-401980.mp3",
+  "title": "Upbeat Pop Fun Happy",
+  "artist": "Top-Flow",
+  "source": "https://pixabay.com/music/",
+  "license": "Pixabay Content License"
+ },
+ "cues": [
+  {
+   "scene": "glace",
+   "who": "leo",
+   "text": "Komm, wir holen ein Glace!",
+   "pre": 0.4,
+   "post": 0.5
+  },
+  {
+   "scene": "hud_glace",
+   "who": "aysha",
+   "text": "Wir gehen in den Laden.",
+   "pre": 3.4,
+   "post": 1.0
+  },
+  {
+   "scene": "franken",
+   "who": "jonas",
+   "text": "Kannst du mir einen Franken leihen?",
+   "pre": 0.5,
+   "post": 0.5
+  },
+  {
+   "scene": "hud_franken",
+   "who": "aysha",
+   "text": "Gegen Quittung.",
+   "pre": 3.2,
+   "post": 2.0
+  },
+  {
+   "scene": "geburtstag",
+   "who": "mila",
+   "text": "Alles Gute zum Geburtstag!",
+   "pre": 0.6,
+   "post": 0.5
+  },
+  {
+   "scene": "hud_kerzen",
+   "who": "aysha",
+   "text": "Die brauchen wir nächstes Jahr.",
+   "pre": 3.0,
+   "post": 2.0
+  },
+  {
+   "scene": "hud_beste",
+   "who": "leo",
+   "text": "Aysha, du bist die Beste.",
+   "pre": 0.6,
+   "post": 4.8
+  },
+  {
+   "scene": "danke",
+   "who": "aysha",
+   "text": "… Danke.",
+   "pre": 0.9,
+   "post": 1.5
+  }
+ ],
+ "scenes": {
+  "glace": {
+   "bg": "mint",
+   "cast": [
+    "leo",
+    "aysha"
+   ],
+   "enter": false,
+   "pos": {
+    "leo": [
+     -40,
+     560,
+     560
+    ],
+    "aysha": [
+     520,
+     560,
+     560
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 3/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    }
+   ]
+  },
+  "hud_glace": {
+   "bg": "sky",
+   "cast": [
+    "leo"
+   ],
+   "enter": false,
+   "pos": {
+    "leo": [
+     140,
+     700,
+     760
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 3/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 39,
+     "style": "background:rgba(10,40,34,.28)"
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 40,
+     "style": "background:repeating-linear-gradient(transparent 0 6px,rgba(127,214,181,.10) 6px 8px)"
+    },
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 270,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:10px 0 0 10px;"
+    },
+    {
+     "k": "rect",
+     "x": 930,
+     "y": 270,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:10px 10px 0 0;"
+    },
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 1500,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:0 0 10px 10px;"
+    },
+    {
+     "k": "rect",
+     "x": 930,
+     "y": 1500,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:0 10px 10px 0;"
+    },
+    {
+     "k": "rect",
+     "x": 70,
+     "y": 280,
+     "w": 560,
+     "h": 60,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre;font-size:34px\">● AYSHA-VISION™ v3.30</span>",
+     "style": "display:flex;align-items:center"
+    },
+    {
+     "k": "rect",
+     "x": 330,
+     "y": 690,
+     "w": 420,
+     "h": 380,
+     "z": 41,
+     "style": "border:6px dashed #7fd6b5;border-radius:12px",
+     "a": [
+      [
+       [
+        {
+         "transform": "scale(1.6)",
+         "opacity": 0
+        },
+        {
+         "transform": "scale(1)",
+         "opacity": 1
+        }
+       ],
+       "c1-3400+250",
+       280,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 330,
+     "y": 626,
+     "w": 520,
+     "h": 56,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre;font-size:36px;color:#7fd6b5\">ZIEL: LEO · WILL GLACE 🍦</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "type",
+       "c1-3400+250",
+       400
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 60,
+     "y": 380,
+     "w": 960,
+     "h": 238,
+     "z": 41,
+     "style": "background:rgba(8,30,26,.78);border:4px solid #7fd6b5;border-radius:14px",
+     "a": [
+      [
+       [
+        {
+         "transform": "scaleY(0)"
+        },
+        {
+         "transform": "scaleY(1)"
+        }
+       ],
+       "c1-3400+700",
+       220,
+       "ease-out"
+      ]
+     ],
+     "o": "50% 0%"
+    },
+    {
+     "k": "rect",
+     "x": 80,
+     "y": 400,
+     "w": 900,
+     "h": 60,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre\">Kiosk .......... 4.50</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "type",
+       "c1-3400+700+250",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 80,
+     "y": 466,
+     "w": 900,
+     "h": 60,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre\">Laden .......... 1.20</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "type",
+       "c1-3400+700+700",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 80,
+     "y": 532,
+     "w": 900,
+     "h": 60,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre\">Ersparnis ...... 3.30</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "type",
+       "c1-3400+700+1150",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 60,
+     "y": 1000,
+     "w": 960,
+     "h": 150,
+     "z": 43,
+     "inner": "<div style=\"border:10px solid #1d1d1b;background:#e8b22c;color:#1d1d1b;padding:16px 30px 8px;border-radius:16px;font:400 76px/1 var(--display);transform:rotate(-6deg);box-shadow:12px 12px 0 #1d1d1b;white-space:nowrap\">LAUFEN LOHNT SICH ✓</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       "slam",
+       "c1-3400+2500",
+       300
+      ]
+     ]
+    }
+   ]
+  },
+  "franken": {
+   "bg": "coral",
+   "cast": [
+    "jonas",
+    "aysha"
+   ],
+   "enter": false,
+   "pos": {
+    "jonas": [
+     -40,
+     560,
+     560
+    ],
+    "aysha": [
+     520,
+     560,
+     560
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 3/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    }
+   ]
+  },
+  "hud_franken": {
+   "bg": "mustard",
+   "cast": [
+    "jonas"
+   ],
+   "enter": false,
+   "pos": {
+    "jonas": [
+     140,
+     700,
+     760
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 3/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 39,
+     "style": "background:rgba(10,40,34,.28)"
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 40,
+     "style": "background:repeating-linear-gradient(transparent 0 6px,rgba(127,214,181,.10) 6px 8px)"
+    },
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 270,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:10px 0 0 10px;"
+    },
+    {
+     "k": "rect",
+     "x": 930,
+     "y": 270,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:10px 10px 0 0;"
+    },
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 1500,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:0 0 10px 10px;"
+    },
+    {
+     "k": "rect",
+     "x": 930,
+     "y": 1500,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:0 10px 10px 0;"
+    },
+    {
+     "k": "rect",
+     "x": 70,
+     "y": 280,
+     "w": 560,
+     "h": 60,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre;font-size:34px\">● AYSHA-VISION™ v3.30</span>",
+     "style": "display:flex;align-items:center"
+    },
+    {
+     "k": "rect",
+     "x": 330,
+     "y": 690,
+     "w": 420,
+     "h": 380,
+     "z": 41,
+     "style": "border:6px dashed #ff8a6a;border-radius:12px",
+     "a": [
+      [
+       [
+        {
+         "transform": "scale(1.6)",
+         "opacity": 0
+        },
+        {
+         "transform": "scale(1)",
+         "opacity": 1
+        }
+       ],
+       "c3-3200+250",
+       280,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 330,
+     "y": 626,
+     "w": 520,
+     "h": 56,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre;font-size:36px;color:#ff8a6a\">RISIKO: SEHR HOCH ⚠</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "type",
+       "c3-3200+250",
+       400
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 60,
+     "y": 380,
+     "w": 960,
+     "h": 238,
+     "z": 41,
+     "style": "background:rgba(8,30,26,.78);border:4px solid #7fd6b5;border-radius:14px",
+     "a": [
+      [
+       [
+        {
+         "transform": "scaleY(0)"
+        },
+        {
+         "transform": "scaleY(1)"
+        }
+       ],
+       "c3-3200+650",
+       220,
+       "ease-out"
+      ]
+     ],
+     "o": "50% 0%"
+    },
+    {
+     "k": "rect",
+     "x": 80,
+     "y": 400,
+     "w": 900,
+     "h": 60,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre\">Betrag ......... 1.00</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "type",
+       "c3-3200+650+250",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 80,
+     "y": 466,
+     "w": 900,
+     "h": 60,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre\">Zins ............ 5 %</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "type",
+       "c3-3200+650+700",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 80,
+     "y": 532,
+     "w": 900,
+     "h": 60,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre\">Rückzahlung .... unwahrsch.</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "type",
+       "c3-3200+650+1150",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 60,
+     "y": 1000,
+     "w": 960,
+     "h": 150,
+     "z": 43,
+     "inner": "<div style=\"border:10px solid #1d1d1b;background:#ff7a5c;color:#1d1d1b;padding:16px 30px 8px;border-radius:16px;font:400 76px/1 var(--display);transform:rotate(5deg);box-shadow:12px 12px 0 #1d1d1b;white-space:nowrap\">NUR GEGEN QUITTUNG</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       "slam",
+       "c3-3200+2400",
+       300
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 220,
+     "y": 1930,
+     "w": 640,
+     "h": 620,
+     "z": 44,
+     "inner": "<div style=\"width:100%;height:100%;background:#fffdf6;border:6px solid #1d1d1b;box-shadow:10px 10px 0 #1d1d1b;padding:26px 34px;box-sizing:border-box;font:900 40px/1.5 Nunito,Arial,sans-serif;color:#1d1d1b;background-image:radial-gradient(circle at 12px 0,transparent 12px,#fffdf6 13px);background-size:24px 24px;background-repeat:repeat-x;background-position:0 100%\"><div style=\"font:400 58px var(--display);text-align:center\">QUITTUNG</div><div>Schuldner: Jonas</div><div>Betrag: 1.00 Fr.</div><div>Zins: 0.05 Fr.</div><div>Total: 1.05 Fr.</div><div style=\"margin-top:18px\">Unterschrift: ________</div></div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0)"
+        },
+        {
+         "transform": "translateY(-1260px)"
+        }
+       ],
+       "e3+250",
+       1300,
+       "steps(13,end)"
+      ]
+     ]
+    }
+   ]
+  },
+  "geburtstag": {
+   "bg": "pink",
+   "cast": [
+    "mila",
+    "aysha"
+   ],
+   "enter": false,
+   "pos": {
+    "mila": [
+     -40,
+     560,
+     560
+    ],
+    "aysha": [
+     520,
+     560,
+     560
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 3/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 300,
+     "y": 860,
+     "w": 300,
+     "h": 220,
+     "z": 13,
+     "inner": "<svg viewBox=\"0 0 300 220\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><g stroke=\"#1d1d1b\" stroke-width=\"7\" stroke-linejoin=\"round\"><ellipse cx=\"150\" cy=\"196\" rx=\"146\" ry=\"22\" fill=\"#fff6e6\"/><rect x=\"30\" y=\"96\" width=\"240\" height=\"96\" rx=\"18\" fill=\"#f4a6c0\"/><path d=\"M30 120 Q60 140 90 120 Q120 140 150 120 Q180 140 210 120 Q240 140 270 120\" fill=\"none\" stroke=\"#fff6e6\" stroke-width=\"12\"/><rect x=\"30\" y=\"96\" width=\"240\" height=\"96\" rx=\"18\" fill=\"none\"/></g></svg>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 340,
+     "y": 820,
+     "w": 30,
+     "h": 120,
+     "z": 14,
+     "inner": "<svg viewBox=\"0 0 30 120\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><rect x=\"6\" y=\"40\" width=\"18\" height=\"80\" rx=\"5\" fill=\"#7fd6b5\" stroke=\"#1d1d1b\" stroke-width=\"5\"/><path d=\"M15 4 C24 18 24 30 15 36 C6 30 6 18 15 4 Z\" fill=\"#ffd23f\" stroke=\"#e07a1c\" stroke-width=\"3\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 392,
+     "y": 820,
+     "w": 30,
+     "h": 120,
+     "z": 14,
+     "inner": "<svg viewBox=\"0 0 30 120\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><rect x=\"6\" y=\"40\" width=\"18\" height=\"80\" rx=\"5\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"5\"/><path d=\"M15 4 C24 18 24 30 15 36 C6 30 6 18 15 4 Z\" fill=\"#ffd23f\" stroke=\"#e07a1c\" stroke-width=\"3\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 444,
+     "y": 820,
+     "w": 30,
+     "h": 120,
+     "z": 14,
+     "inner": "<svg viewBox=\"0 0 30 120\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><rect x=\"6\" y=\"40\" width=\"18\" height=\"80\" rx=\"5\" fill=\"#ff7a5c\" stroke=\"#1d1d1b\" stroke-width=\"5\"/><path d=\"M15 4 C24 18 24 30 15 36 C6 30 6 18 15 4 Z\" fill=\"#ffd23f\" stroke=\"#e07a1c\" stroke-width=\"3\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 496,
+     "y": 820,
+     "w": 30,
+     "h": 120,
+     "z": 14,
+     "inner": "<svg viewBox=\"0 0 30 120\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><rect x=\"6\" y=\"40\" width=\"18\" height=\"80\" rx=\"5\" fill=\"#1f6f78\" stroke=\"#1d1d1b\" stroke-width=\"5\"/><path d=\"M15 4 C24 18 24 30 15 36 C6 30 6 18 15 4 Z\" fill=\"#ffd23f\" stroke=\"#e07a1c\" stroke-width=\"3\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 548,
+     "y": 820,
+     "w": 30,
+     "h": 120,
+     "z": 14,
+     "inner": "<svg viewBox=\"0 0 30 120\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><rect x=\"6\" y=\"40\" width=\"18\" height=\"80\" rx=\"5\" fill=\"#7fd6b5\" stroke=\"#1d1d1b\" stroke-width=\"5\"/><path d=\"M15 4 C24 18 24 30 15 36 C6 30 6 18 15 4 Z\" fill=\"#ffd23f\" stroke=\"#e07a1c\" stroke-width=\"3\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "small",
+     "text": "🎉",
+     "x": 40,
+     "y": 400,
+     "w": 200,
+     "fs": 140,
+     "z": 30,
+     "a": [
+      [
+       "pop",
+       "c4+100",
+       300
+      ]
+     ]
+    }
+   ]
+  },
+  "hud_kerzen": {
+   "bg": "pink",
+   "cast": [
+    "mila"
+   ],
+   "enter": false,
+   "pos": {
+    "mila": [
+     -60,
+     560,
+     700
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 3/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 39,
+     "style": "background:rgba(10,40,34,.28)"
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 40,
+     "style": "background:repeating-linear-gradient(transparent 0 6px,rgba(127,214,181,.10) 6px 8px)"
+    },
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 270,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:10px 0 0 10px;"
+    },
+    {
+     "k": "rect",
+     "x": 930,
+     "y": 270,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:10px 10px 0 0;"
+    },
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 1500,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:0 0 10px 10px;"
+    },
+    {
+     "k": "rect",
+     "x": 930,
+     "y": 1500,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:0 10px 10px 0;"
+    },
+    {
+     "k": "rect",
+     "x": 70,
+     "y": 280,
+     "w": 560,
+     "h": 60,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre;font-size:34px\">● AYSHA-VISION™ v3.30</span>",
+     "style": "display:flex;align-items:center"
+    },
+    {
+     "k": "rect",
+     "x": 290,
+     "y": 900,
+     "w": 520,
+     "h": 380,
+     "z": 13,
+     "inner": "<svg viewBox=\"0 0 300 220\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><g stroke=\"#1d1d1b\" stroke-width=\"7\" stroke-linejoin=\"round\"><ellipse cx=\"150\" cy=\"196\" rx=\"146\" ry=\"22\" fill=\"#fff6e6\"/><rect x=\"30\" y=\"96\" width=\"240\" height=\"96\" rx=\"18\" fill=\"#f4a6c0\"/><path d=\"M30 120 Q60 140 90 120 Q120 140 150 120 Q180 140 210 120 Q240 140 270 120\" fill=\"none\" stroke=\"#fff6e6\" stroke-width=\"12\"/><rect x=\"30\" y=\"96\" width=\"240\" height=\"96\" rx=\"18\" fill=\"none\"/></g></svg>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 340,
+     "y": 750,
+     "w": 46,
+     "h": 180,
+     "z": 14,
+     "inner": "<svg viewBox=\"0 0 30 120\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><rect x=\"6\" y=\"40\" width=\"18\" height=\"80\" rx=\"5\" fill=\"#7fd6b5\" stroke=\"#1d1d1b\" stroke-width=\"5\"/><path d=\"M15 4 C24 18 24 30 15 36 C6 30 6 18 15 4 Z\" fill=\"#ffd23f\" stroke=\"#e07a1c\" stroke-width=\"3\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)"
+        },
+        {
+         "transform": "translate(0,-160px) rotate(20deg)",
+         "offset": 0.4
+        },
+        {
+         "transform": "translate(490px,260px) rotate(160deg) scale(.6)",
+         "opacity": 1,
+         "offset": 0.95
+        },
+        {
+         "transform": "translate(490px,260px) rotate(160deg) scale(.6)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e5+200",
+       650,
+       "ease-in-out"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 425,
+     "y": 750,
+     "w": 46,
+     "h": 180,
+     "z": 14,
+     "inner": "<svg viewBox=\"0 0 30 120\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><rect x=\"6\" y=\"40\" width=\"18\" height=\"80\" rx=\"5\" fill=\"#e8b22c\" stroke=\"#1d1d1b\" stroke-width=\"5\"/><path d=\"M15 4 C24 18 24 30 15 36 C6 30 6 18 15 4 Z\" fill=\"#ffd23f\" stroke=\"#e07a1c\" stroke-width=\"3\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)"
+        },
+        {
+         "transform": "translate(0,-160px) rotate(20deg)",
+         "offset": 0.4
+        },
+        {
+         "transform": "translate(405px,260px) rotate(160deg) scale(.6)",
+         "opacity": 1,
+         "offset": 0.95
+        },
+        {
+         "transform": "translate(405px,260px) rotate(160deg) scale(.6)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e5+430",
+       650,
+       "ease-in-out"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 510,
+     "y": 750,
+     "w": 46,
+     "h": 180,
+     "z": 14,
+     "inner": "<svg viewBox=\"0 0 30 120\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><rect x=\"6\" y=\"40\" width=\"18\" height=\"80\" rx=\"5\" fill=\"#ff7a5c\" stroke=\"#1d1d1b\" stroke-width=\"5\"/><path d=\"M15 4 C24 18 24 30 15 36 C6 30 6 18 15 4 Z\" fill=\"#ffd23f\" stroke=\"#e07a1c\" stroke-width=\"3\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)"
+        },
+        {
+         "transform": "translate(0,-160px) rotate(20deg)",
+         "offset": 0.4
+        },
+        {
+         "transform": "translate(320px,260px) rotate(160deg) scale(.6)",
+         "opacity": 1,
+         "offset": 0.95
+        },
+        {
+         "transform": "translate(320px,260px) rotate(160deg) scale(.6)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e5+660",
+       650,
+       "ease-in-out"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 595,
+     "y": 750,
+     "w": 46,
+     "h": 180,
+     "z": 14,
+     "inner": "<svg viewBox=\"0 0 30 120\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><rect x=\"6\" y=\"40\" width=\"18\" height=\"80\" rx=\"5\" fill=\"#1f6f78\" stroke=\"#1d1d1b\" stroke-width=\"5\"/><path d=\"M15 4 C24 18 24 30 15 36 C6 30 6 18 15 4 Z\" fill=\"#ffd23f\" stroke=\"#e07a1c\" stroke-width=\"3\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)"
+        },
+        {
+         "transform": "translate(0,-160px) rotate(20deg)",
+         "offset": 0.4
+        },
+        {
+         "transform": "translate(235px,260px) rotate(160deg) scale(.6)",
+         "opacity": 1,
+         "offset": 0.95
+        },
+        {
+         "transform": "translate(235px,260px) rotate(160deg) scale(.6)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e5+890",
+       650,
+       "ease-in-out"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 680,
+     "y": 750,
+     "w": 46,
+     "h": 180,
+     "z": 14,
+     "inner": "<svg viewBox=\"0 0 30 120\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><rect x=\"6\" y=\"40\" width=\"18\" height=\"80\" rx=\"5\" fill=\"#7fd6b5\" stroke=\"#1d1d1b\" stroke-width=\"5\"/><path d=\"M15 4 C24 18 24 30 15 36 C6 30 6 18 15 4 Z\" fill=\"#ffd23f\" stroke=\"#e07a1c\" stroke-width=\"3\"/></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       [
+        {
+         "transform": "translate(0,0) rotate(0deg)"
+        },
+        {
+         "transform": "translate(0,-160px) rotate(20deg)",
+         "offset": 0.4
+        },
+        {
+         "transform": "translate(150px,260px) rotate(160deg) scale(.6)",
+         "opacity": 1,
+         "offset": 0.95
+        },
+        {
+         "transform": "translate(150px,260px) rotate(160deg) scale(.6)",
+         "opacity": 0,
+         "offset": 1
+        }
+       ],
+       "e5+1120",
+       650,
+       "ease-in-out"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 280,
+     "y": 720,
+     "w": 540,
+     "h": 560,
+     "z": 41,
+     "style": "border:6px dashed #ffd23f;border-radius:12px",
+     "a": [
+      [
+       [
+        {
+         "transform": "scale(1.6)",
+         "opacity": 0
+        },
+        {
+         "transform": "scale(1)",
+         "opacity": 1
+        }
+       ],
+       "c5-3000+250",
+       280,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 280,
+     "y": 656,
+     "w": 540,
+     "h": 56,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre;font-size:36px;color:#ffd23f\">KERZEN ERKANNT: 5</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "type",
+       "c5-3000+250",
+       400
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 60,
+     "y": 380,
+     "w": 960,
+     "h": 172,
+     "z": 41,
+     "style": "background:rgba(8,30,26,.78);border:4px solid #7fd6b5;border-radius:14px",
+     "a": [
+      [
+       [
+        {
+         "transform": "scaleY(0)"
+        },
+        {
+         "transform": "scaleY(1)"
+        }
+       ],
+       "c5-3000+650",
+       220,
+       "ease-out"
+      ]
+     ],
+     "o": "50% 0%"
+    },
+    {
+     "k": "rect",
+     "x": 80,
+     "y": 400,
+     "w": 900,
+     "h": 60,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre\">Kerzen ......... 1.80</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "type",
+       "c5-3000+650+250",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 80,
+     "y": 466,
+     "w": 900,
+     "h": 60,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre\">Ausblasen ..... −1.80</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "type",
+       "c5-3000+650+670",
+       260
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 60,
+     "y": 650,
+     "w": 960,
+     "h": 150,
+     "z": 43,
+     "inner": "<div style=\"border:10px solid #1d1d1b;background:#e8b22c;color:#1d1d1b;padding:16px 30px 8px;border-radius:16px;font:400 64px/1 var(--display);transform:rotate(-4deg);box-shadow:12px 12px 0 #1d1d1b;white-space:nowrap\">AUSBLASEN = VERSCHWENDUNG</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       "slam",
+       "c5-3000+1900",
+       300
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 760,
+     "y": 960,
+     "w": 260,
+     "h": 200,
+     "z": 15,
+     "inner": "<svg viewBox=\"0 0 260 200\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" overflow=\"visible\"><g stroke=\"#1d1d1b\" stroke-width=\"8\" stroke-linejoin=\"round\"><path d=\"M20 60 L240 60 L226 190 L34 190 Z\" fill=\"#c99a63\"/><path d=\"M20 60 L60 20 L200 20 L240 60 Z\" fill=\"#e0b47c\"/></g><text x=\"130\" y=\"140\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"30\" fill=\"#1d1d1b\">NÄCHSTES</text><text x=\"130\" y=\"172\" text-anchor=\"middle\" font-family=\"Luckiest Guy\" font-size=\"30\" fill=\"#1d1d1b\">JAHR</text></svg>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       "pop",
+       "e5+0",
+       300
+      ]
+     ]
+    }
+   ]
+  },
+  "hud_beste": {
+   "bg": "mint",
+   "cast": [
+    "leo"
+   ],
+   "enter": false,
+   "pos": {
+    "leo": [
+     140,
+     700,
+     760
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 3/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 39,
+     "style": "background:rgba(10,40,34,.28)"
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 40,
+     "style": "background:repeating-linear-gradient(transparent 0 6px,rgba(127,214,181,.10) 6px 8px)"
+    },
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 270,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:10px 0 0 10px;"
+    },
+    {
+     "k": "rect",
+     "x": 930,
+     "y": 270,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:10px 10px 0 0;"
+    },
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 1500,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:0 0 10px 10px;"
+    },
+    {
+     "k": "rect",
+     "x": 930,
+     "y": 1500,
+     "w": 110,
+     "h": 110,
+     "z": 41,
+     "style": "border:0 solid #7fd6b5;border-width:0 10px 10px 0;"
+    },
+    {
+     "k": "rect",
+     "x": 70,
+     "y": 280,
+     "w": 560,
+     "h": 60,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre;font-size:34px\">● AYSHA-VISION™ v3.30</span>",
+     "style": "display:flex;align-items:center"
+    },
+    {
+     "k": "rect",
+     "x": 330,
+     "y": 690,
+     "w": 420,
+     "h": 380,
+     "z": 41,
+     "style": "border:6px dashed #7fd6b5;border-radius:12px",
+     "a": [
+      [
+       [
+        {
+         "transform": "scale(1.6)",
+         "opacity": 0
+        },
+        {
+         "transform": "scale(1)",
+         "opacity": 1
+        }
+       ],
+       "e6+300+0",
+       280,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 330,
+     "y": 626,
+     "w": 520,
+     "h": 56,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre;font-size:36px;color:#7fd6b5\">LEO · BEWERTUNG LÄUFT …</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "type",
+       "e6+300+0",
+       400
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 60,
+     "y": 380,
+     "w": 960,
+     "h": 230,
+     "z": 41,
+     "style": "background:rgba(8,30,26,.78);border:4px solid #7fd6b5;border-radius:14px",
+     "a": [
+      [
+       "pop",
+       "e6+300+200",
+       250
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 80,
+     "y": 400,
+     "w": 900,
+     "h": 70,
+     "z": 42,
+     "inner": "<span style=\"font:900 46px/1.1 Nunito,Arial,sans-serif;color:#b9f5dd;letter-spacing:.02em;white-space:pre\">WERT VON LEO:</span>",
+     "style": "display:flex;align-items:center",
+     "a": [
+      [
+       "type",
+       "e6+300+300",
+       250
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 80,
+     "y": 480,
+     "w": 900,
+     "h": 110,
+     "z": 42,
+     "inner": "<span style=\"font:400 100px var(--display);color:#b9f5dd\">0</span>",
+     "style": "display:flex;align-items:center",
+     "show": [
+      "e6+300+500",
+      "e6+300+1800"
+     ],
+     "a": [
+      [
+       "count",
+       0,
+       9999999,
+       "e6+300+500",
+       1300
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 80,
+     "y": 480,
+     "w": 900,
+     "h": 110,
+     "z": 42,
+     "inner": "<span style=\"font:400 92px var(--display);color:#ffd23f\">UNBEZAHLBAR</span>",
+     "style": "display:flex;align-items:center",
+     "show": [
+      "e6+300+1800",
+      "e6+300+2600"
+     ],
+     "a": [
+      [
+       "pop",
+       "e6+300+1800",
+       250
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 80,
+     "y": 480,
+     "w": 900,
+     "h": 110,
+     "z": 42,
+     "inner": "<span style=\"font:400 92px var(--display);color:#ff4a3a\">FEHLER ⚠ FEHLER</span>",
+     "style": "display:flex;align-items:center",
+     "show": [
+      "e6+300+2600",
+      "s+60000"
+     ],
+     "a": [
+      [
+       "shake",
+       "e6+300+2600",
+       500,
+       "linear",
+       3
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 44,
+     "style": "background:repeating-linear-gradient(0deg,rgba(255,40,40,.35) 0 22px,rgba(40,80,255,.35) 22px 40px,transparent 40px 90px)",
+     "a": [
+      [
+       [
+        {
+         "opacity": 0,
+         "offset": 0
+        },
+        {
+         "opacity": 0.9,
+         "offset": 0.1
+        },
+        {
+         "opacity": 0,
+         "offset": 0.2
+        },
+        {
+         "opacity": 0.7,
+         "offset": 0.35
+        },
+        {
+         "opacity": 0,
+         "offset": 0.5
+        },
+        {
+         "opacity": 1,
+         "offset": 0.7
+        },
+        {
+         "opacity": 0.2,
+         "offset": 0.8
+        },
+        {
+         "opacity": 1,
+         "offset": 1
+        }
+       ],
+       "e6+300+2700",
+       700,
+       "linear"
+      ]
+     ],
+     "show": [
+      "e6+300+2700",
+      "e6+300+3400"
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 46,
+     "inner": "<div style=\"width:100%;height:100%;background:#1f4fd8;color:#fff;padding:340px 90px 0;box-sizing:border-box;font:900 52px/1.3 Nunito,Arial,sans-serif\"><div style=\"font:400 220px/1 Nunito,Arial,sans-serif;margin-bottom:60px\">:(</div><div style=\"font-size:66px;margin-bottom:40px\">Aysha.exe reagiert nicht.</div><div style=\"opacity:.9\">Ein Gefühl konnte nicht berechnet werden.</div><div style=\"opacity:.9;margin-top:30px\">Gefühle werden verarbeitet …</div></div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       "fade",
+       "e6+300+3400",
+       40
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 90,
+     "y": 1370,
+     "w": 900,
+     "h": 30,
+     "z": 47,
+     "style": "background:rgba(255,255,255,.25);border-radius:15px",
+     "a": [
+      [
+       "fade",
+       "e6+300+3400",
+       40
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 90,
+     "y": 1370,
+     "w": 900,
+     "h": 30,
+     "z": 48,
+     "style": "background:#fff;border-radius:15px",
+     "o": "0% 50%",
+     "a": [
+      [
+       "fade",
+       "e6+300+3400",
+       40
+      ],
+      [
+       [
+        {
+         "transform": "scaleX(0)"
+        },
+        {
+         "transform": "scaleX(.02)"
+        }
+       ],
+       "e6+300+3600",
+       1200,
+       "linear"
+      ]
+     ]
+    }
+   ]
+  },
+  "danke": {
+   "bg": "pink",
+   "cast": [
+    "leo",
+    "aysha"
+   ],
+   "enter": false,
+   "pos": {
+    "leo": [
+     -40,
+     560,
+     560
+    ],
+    "aysha": [
+     520,
+     560,
+     560
+    ]
+   },
+   "els": [
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 150,
+     "w": 1000,
+     "h": 90,
+     "z": 45,
+     "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 3/5</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
+    },
+    {
+     "k": "rect",
+     "x": 695,
+     "y": 800,
+     "w": 90,
+     "h": 50,
+     "z": 12,
+     "style": "border-radius:50%;background:rgba(255,90,120,.6);filter:blur(6px)",
+     "a": [
+      [
+       "fade",
+       "s+200",
+       500
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 820,
+     "y": 800,
+     "w": 90,
+     "h": 50,
+     "z": 12,
+     "style": "border-radius:50%;background:rgba(255,90,120,.6);filter:blur(6px)",
+     "a": [
+      [
+       "fade",
+       "s+200",
+       500
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "💗",
+     "x": 701,
+     "y": 760,
+     "w": 120,
+     "fs": 90,
+     "z": 30,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) scale(.3)",
+         "opacity": 0
+        },
+        {
+         "transform": "translateY(-60px) scale(1)",
+         "opacity": 1,
+         "offset": 0.2
+        },
+        {
+         "transform": "translate(71px,-460px) scale(1.1)",
+         "opacity": 0
+        }
+       ],
+       "s+300",
+       1500,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "💗",
+     "x": 858,
+     "y": 760,
+     "w": 120,
+     "fs": 90,
+     "z": 30,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) scale(.3)",
+         "opacity": 0
+        },
+        {
+         "transform": "translateY(-60px) scale(1)",
+         "opacity": 1,
+         "offset": 0.2
+        },
+        {
+         "transform": "translate(-47px,-460px) scale(1.1)",
+         "opacity": 0
+        }
+       ],
+       "s+560",
+       1500,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "💗",
+     "x": 769,
+     "y": 760,
+     "w": 120,
+     "fs": 90,
+     "z": 30,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) scale(.3)",
+         "opacity": 0
+        },
+        {
+         "transform": "translateY(-60px) scale(1)",
+         "opacity": 1,
+         "offset": 0.2
+        },
+        {
+         "transform": "translate(74px,-460px) scale(1.1)",
+         "opacity": 0
+        }
+       ],
+       "s+820",
+       1500,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "💗",
+     "x": 822,
+     "y": 760,
+     "w": 120,
+     "fs": 90,
+     "z": 30,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) scale(.3)",
+         "opacity": 0
+        },
+        {
+         "transform": "translateY(-60px) scale(1)",
+         "opacity": 1,
+         "offset": 0.2
+        },
+        {
+         "transform": "translate(80px,-460px) scale(1.1)",
+         "opacity": 0
+        }
+       ],
+       "s+1080",
+       1500,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "💗",
+     "x": 613,
+     "y": 760,
+     "w": 120,
+     "fs": 90,
+     "z": 30,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) scale(.3)",
+         "opacity": 0
+        },
+        {
+         "transform": "translateY(-60px) scale(1)",
+         "opacity": 1,
+         "offset": 0.2
+        },
+        {
+         "transform": "translate(75px,-460px) scale(1.1)",
+         "opacity": 0
+        }
+       ],
+       "s+1340",
+       1500,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "💗",
+     "x": 586,
+     "y": 760,
+     "w": 120,
+     "fs": 90,
+     "z": 30,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) scale(.3)",
+         "opacity": 0
+        },
+        {
+         "transform": "translateY(-60px) scale(1)",
+         "opacity": 1,
+         "offset": 0.2
+        },
+        {
+         "transform": "translate(40px,-460px) scale(1.1)",
+         "opacity": 0
+        }
+       ],
+       "s+1600",
+       1500,
+       "ease-out"
+      ]
+     ]
+    },
+    {
+     "k": "small",
+     "text": "💗",
+     "x": 712,
+     "y": 760,
+     "w": 120,
+     "fs": 90,
+     "z": 30,
+     "a": [
+      [
+       [
+        {
+         "transform": "translateY(0) scale(.3)",
+         "opacity": 0
+        },
+        {
+         "transform": "translateY(-60px) scale(1)",
+         "opacity": 1,
+         "offset": 0.2
+        },
+        {
+         "transform": "translate(61px,-460px) scale(1.1)",
+         "opacity": 0
+        }
+       ],
+       "s+1860",
+       1500,
+       "ease-out"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "outro": {
+  "dur": 2.8,
+  "bg": "mustard",
+  "els": [
+   {
+    "k": "rect",
+    "x": 390,
+    "y": 330,
+    "w": 300,
+    "h": 300,
+    "z": 5,
+    "inner": "<div style=\"width:100%;height:100%;filter:drop-shadow(10px 10px 0 #1d1d1b)\">{DONUT}</div>",
+    "style": "display:flex;align-items:center;justify-content:center",
+    "a": [
+     [
+      "pop",
+      "s+0",
+      400
+     ]
+    ]
+   },
+   {
+    "k": "big",
+    "text": "Morgen:",
+    "x": 60,
+    "y": 720,
+    "w": 960,
+    "fs": 130,
+    "align": "center",
+    "a": [
+     [
+      "slam",
+      "s+250",
+      350
+     ]
+    ]
+   },
+   {
+    "k": "big",
+    "text": "Mila 📋",
+    "x": 60,
+    "y": 880,
+    "w": 960,
+    "fs": 190,
+    "align": "center",
+    "tc": "#ff7a5c",
+    "a": [
+     [
+      "slam",
+      "s+650",
+      380
+     ]
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 40,
+    "y": 1200,
+    "w": 1000,
+    "h": 90,
+    "z": 10,
+    "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:16px;padding:12px 26px 6px;font:400 40px var(--display)\">Die Donut Clique stellt sich vor · Teil 4/5</div>",
+    "style": "display:flex;align-items:center;justify-content:center",
+    "a": [
+     [
+      "up",
+      "s+900",
+      400
+     ]
+    ]
+   }
+  ]
+ },
+ "sfx": [
+  {
+   "at": "c1-3400+150",
+   "fx": "glitch",
+   "gain": 0.25,
+   "dur": 0.2
+  },
+  {
+   "at": "c1-3400+250",
+   "fx": "bloop",
+   "gain": 0.3
+  },
+  {
+   "at": "c1-3400+900",
+   "fx": "scribble",
+   "gain": 0.3,
+   "dur": 0.25
+  },
+  {
+   "at": "c1-3400+1350",
+   "fx": "scribble",
+   "gain": 0.3,
+   "dur": 0.25
+  },
+  {
+   "at": "c1-3400+1800",
+   "fx": "scribble",
+   "gain": 0.3,
+   "dur": 0.25
+  },
+  {
+   "at": "c1-3400+2500",
+   "fx": "impact",
+   "gain": 0.6
+  },
+  {
+   "at": "c1-3400+2500",
+   "fx": "kaching",
+   "gain": 0.5
+  },
+  {
+   "at": "c3-3200+150",
+   "fx": "glitch",
+   "gain": 0.25,
+   "dur": 0.2
+  },
+  {
+   "at": "c3-3200+250",
+   "fx": "bloop",
+   "gain": 0.3
+  },
+  {
+   "at": "c3-3200+900",
+   "fx": "scribble",
+   "gain": 0.3,
+   "dur": 0.25
+  },
+  {
+   "at": "c3-3200+1350",
+   "fx": "scribble",
+   "gain": 0.3,
+   "dur": 0.25
+  },
+  {
+   "at": "c3-3200+1800",
+   "fx": "scribble",
+   "gain": 0.3,
+   "dur": 0.25
+  },
+  {
+   "at": "c3-3200+2400",
+   "fx": "impact",
+   "gain": 0.6
+  },
+  {
+   "at": "e3+250",
+   "fx": "scribble",
+   "gain": 0.5,
+   "dur": 1.3
+  },
+  {
+   "at": "c5-3000+150",
+   "fx": "glitch",
+   "gain": 0.25,
+   "dur": 0.2
+  },
+  {
+   "at": "c5-3000+250",
+   "fx": "bloop",
+   "gain": 0.3
+  },
+  {
+   "at": "c5-3000+900",
+   "fx": "scribble",
+   "gain": 0.3,
+   "dur": 0.25
+  },
+  {
+   "at": "c5-3000+1320",
+   "fx": "scribble",
+   "gain": 0.3,
+   "dur": 0.25
+  },
+  {
+   "at": "c5-3000+1900",
+   "fx": "impact",
+   "gain": 0.6
+  },
+  {
+   "at": "e5+200",
+   "fx": "whoosh",
+   "gain": 0.3,
+   "dur": 0.3
+  },
+  {
+   "at": "e5+430",
+   "fx": "whoosh",
+   "gain": 0.3,
+   "dur": 0.3
+  },
+  {
+   "at": "e5+660",
+   "fx": "whoosh",
+   "gain": 0.3,
+   "dur": 0.3
+  },
+  {
+   "at": "e5+890",
+   "fx": "whoosh",
+   "gain": 0.3,
+   "dur": 0.3
+  },
+  {
+   "at": "e5+1120",
+   "fx": "whoosh",
+   "gain": 0.3,
+   "dur": 0.3
+  },
+  {
+   "at": "e5+1400",
+   "fx": "bloop",
+   "gain": 0.3
+  },
+  {
+   "at": "e6+300+500",
+   "fx": "riser",
+   "gain": 0.5,
+   "dur": 1.3
+  },
+  {
+   "at": "e6+300+1800",
+   "fx": "ding",
+   "gain": 0.45
+  },
+  {
+   "at": "e6+300+2600",
+   "fx": "glitch",
+   "gain": 0.8,
+   "dur": 1.0
+  },
+  {
+   "at": "e6+300+3400",
+   "fx": "impact",
+   "gain": 0.4
+  },
+  {
+   "at": "c7-700",
+   "fx": "ding",
+   "gain": 0.35
+  },
+  {
+   "at": "end-2750",
+   "fx": "whoosh",
+   "gain": 0.4,
+   "dur": 0.3
+  },
+  {
+   "at": "end-2150",
+   "fx": "impact",
+   "gain": 0.5
+  }
+ ],
+ "music_mute": [
+  [
+   "c1-3400+0",
+   "c1+0"
+  ],
+  [
+   "c3-3200+0",
+   "c3+0"
+  ],
+  [
+   "c5-3000+0",
+   "c5+0"
+  ],
+  [
+   "e6+300+2600",
+   "end-2800"
+  ]
+ ],
+ "cover": "e6+300+3700"
+}
