@@ -1,9 +1,9 @@
 {
  "id": "03-fuenf-minuten-allein",
  "title": "5 Minuten allein",
- "approved": "Drehbuch: Steffen, 29 November 2026 («5 Minuten allein», Loop)",
+ "approved": "Drehbuch: Steffen, 29/30 November 2026 (überarbeitet: Einstieg, langsamer, «Du kommst zurück»)",
  "format": "sketch",
- "loop": true,
+ "loop": false,
  "music": {
   "file": "pop/top-flow-upbeat-pop-fun-happy-commercial-music-401980.mp3",
   "title": "Upbeat Pop Fun Happy",
@@ -11,86 +11,103 @@
   "source": "https://pixabay.com/music/",
   "license": "Pixabay Content License"
  },
- "hook": "POV: Du lässt deine Clique 5 Minuten allein mit dem Donut-Truck",
+ "hook": "Was passiert, wenn du dein Team 5 Minuten allein lässt?",
  "cues": [
   {
    "scene": "unschuld",
    "who": "leo",
    "together": 1,
-   "text": "Klar, Chef! Wir machen gar nichts!"
+   "text": "Klar, Chef! Wir machen gar nichts!",
+   "pre": 2.9,
+   "post": 0.16
   },
   {
    "scene": "unschuld",
    "who": "jonas",
    "together": 1,
-   "text": "Klar, Chef! Wir machen gar nichts!"
+   "text": "Klar, Chef! Wir machen gar nichts!",
+   "pre": 0.1,
+   "post": 0.16
   },
   {
    "scene": "unschuld",
    "who": "aysha",
    "together": 1,
-   "text": "Klar, Chef! Wir machen gar nichts!"
+   "text": "Klar, Chef! Wir machen gar nichts!",
+   "pre": 0.1,
+   "post": 0.16
   },
   {
    "scene": "unschuld",
    "who": "mila",
    "together": 1,
-   "text": "Klar, Chef! Wir machen gar nichts!"
+   "text": "Klar, Chef! Wir machen gar nichts!",
+   "pre": 0.1,
+   "post": 0.16
   },
   {
    "scene": "spaeter",
    "who": "erzaehler",
    "text": "Fünf Minuten später.",
    "nosub": true,
-   "post": 0.25
+   "post": 0.25,
+   "pre": 0.1
   },
   {
    "scene": "mila",
    "who": "mila",
    "text": "Ich hab nur kurz Teig bestellt.",
-   "pre": 0.45
+   "pre": 0.45,
+   "post": 0.8
   },
   {
    "scene": "aysha",
    "who": "aysha",
    "text": "Weniger Kunden, weniger Arbeit. Genie.",
    "pre": 0.2,
-   "post": 0.35
+   "post": 1.0
   },
   {
    "scene": "jonas",
    "who": "jonas",
    "text": "Lieferung per Luftpost!",
    "pre": 0.15,
-   "post": 0.9
+   "post": 1.3
   },
   {
    "scene": "leo",
    "who": "leo",
    "text": "Das war geplant. Abonniert!",
    "pre": 0.55,
-   "post": 0.4
+   "post": 1.0
   },
   {
    "scene": "vreni",
    "who": "vreni",
    "text": "Kinder! Ich hab euch ein Kamel gekauft.",
    "pre": 0.1,
-   "post": 0.7
+   "post": 1.2
+  },
+  {
+   "scene": "erklaeren",
+   "who": "leo",
+   "text": "Oh … Chef. Du bist schon zurück.",
+   "pre": 2.6,
+   "post": 0.6
   },
   {
    "scene": "erklaeren",
    "who": "mila",
    "text": "Wir können das erklären.",
-   "pre": 0.2,
-   "post": 1.35
+   "pre": 0.3,
+   "post": 1.6
   },
   {
    "scene": "erklaeren",
    "who": "jonas",
    "text": "Nein.",
    "pre": 0.0,
-   "post": 0.35
+   "post": 1.2
   }
  ],
  "scenes": {
@@ -179,6 +196,27 @@
        "pop",
        "s+450",
        300
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 48,
+     "inner": "<div style=\"width:100%;height:100%;background:#e8b22c;display:flex;align-items:center;justify-content:center;padding:0 70px;box-sizing:border-box;background-image:radial-gradient(rgba(29,29,27,.12) 32%,transparent 34%);background-size:26px 26px\"><div style=\"font:400 110px/1.02 var(--display);color:#fff6e6;-webkit-text-stroke:12px #1d1d1b;paint-order:stroke fill;text-shadow:10px 10px 0 #1d1d1b;text-align:center\">Was passiert, wenn du dein Team 5 Minuten allein lässt?</div></div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "s",
+      "s+2600"
+     ],
+     "a": [
+      [
+       "slam",
+       "s+0",
+       380
       ]
      ]
     }
@@ -944,6 +982,23 @@
        "cubic-bezier(.2,1.3,.5,1)"
       ]
      ]
+    },
+    {
+     "k": "rect",
+     "x": 700,
+     "y": 760,
+     "w": 260,
+     "h": 90,
+     "z": 40,
+     "inner": "<div style=\"background:#fff6e6;border:6px solid #1d1d1b;border-radius:12px;box-shadow:6px 6px 0 #1d1d1b;padding:8px 22px 2px;font:400 54px var(--display);transform:rotate(-6deg)\">KURT</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       "pop",
+       "c9+1200",
+       280
+      ]
+     ]
     }
    ]
   },
@@ -985,9 +1040,57 @@
      "rot": -2,
      "z": 30,
      "show": [
-      "e10+80",
-      "c11-30"
+      "e11+80",
+      "c12-30"
      ]
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1920,
+     "z": 48,
+     "inner": "<div style=\"width:100%;height:100%;background:#1f6f78;display:flex;align-items:center;justify-content:center;padding:0 70px;box-sizing:border-box;background-image:radial-gradient(rgba(29,29,27,.12) 32%,transparent 34%);background-size:26px 26px\"><div style=\"font:400 130px/1.02 var(--display);color:#fff6e6;-webkit-text-stroke:12px #1d1d1b;paint-order:stroke fill;text-shadow:10px 10px 0 #1d1d1b;text-align:center\">Du kommst zurück.</div></div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "show": [
+      "s",
+      "c10-1000"
+     ],
+     "a": [
+      [
+       "slam",
+       "s+0",
+       380
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 830,
+     "y": 520,
+     "w": 260,
+     "h": 90,
+     "z": 40,
+     "inner": "<div style=\"background:#fff6e6;border:6px solid #1d1d1b;border-radius:12px;box-shadow:6px 6px 0 #1d1d1b;padding:8px 22px 2px;font:400 54px var(--display);transform:rotate(-6deg)\">KURT</div>",
+     "style": "display:flex;align-items:center;justify-content:center",
+     "a": [
+      [
+       "pop",
+       "c10-900",
+       280
+      ]
+     ]
+    },
+    {
+     "k": "rect",
+     "x": 40,
+     "y": 260,
+     "w": 420,
+     "h": 100,
+     "z": 40,
+     "inner": "<div style=\"background:#e0322c;color:#fff;border:6px solid #1d1d1b;border-radius:16px;padding:10px 24px 4px;font:400 46px var(--display);box-shadow:6px 6px 0 #1d1d1b\">● LIVE · 👥 1'996</div>",
+     "style": "display:flex;align-items:center;justify-content:center"
     }
    ]
   }
@@ -1093,15 +1196,55 @@
    "gain": 0.3
   },
   {
-   "at": "e10+80",
+   "at": "e11+80",
    "fx": "cricket",
    "gain": 0.9,
    "dur": 1.25
+  },
+  {
+   "at": "c0-2900",
+   "fx": "impact",
+   "gain": 0.6,
+   "_tag": "rework"
+  },
+  {
+   "at": "c9+1200",
+   "fx": "bloop",
+   "gain": 0.35,
+   "_tag": "rework"
+  },
+  {
+   "at": "c10-2600",
+   "fx": "whoosh",
+   "gain": 0.4,
+   "dur": 0.3,
+   "_tag": "rework"
+  },
+  {
+   "at": "c10-2200",
+   "fx": "ding",
+   "gain": 0.55,
+   "_tag": "rework"
+  },
+  {
+   "at": "c10-1850",
+   "fx": "ding",
+   "gain": 0.4,
+   "_tag": "rework"
+  },
+  {
+   "at": "c10-1000",
+   "fx": "scratch",
+   "gain": 0.5,
+   "_tag": "rework"
   }
  ],
  "music_mute": [
-  "e10+40",
-  "end"
+  [
+   "c10-2600",
+   "end-2400"
+  ]
  ],
- "cover": "c7+500"
+ "cover": "c7+500",
+ "_reworked": true
 }
