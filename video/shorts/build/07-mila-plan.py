@@ -178,21 +178,21 @@ DU = ('<div style="background:#fffdf6;border:8px solid #1d1d1b;border-radius:14p
 hearts = [{"k": "small", "text": "💗", "x": 280 + random.randint(-200, 420), "y": 900, "w": 120, "fs": 90, "z": 33,
            "a": [[[{"transform": "translateY(0) scale(.3)", "opacity": 0}, {"transform": "translateY(-60px) scale(1)", "opacity": 1, "offset": .2},
                    {"transform": f"translate({random.randint(-80, 80)}px,-520px) scale(1.1)", "opacity": 0}], f"e7+{1300 + i * 230}", 1700, "ease-out"]]} for i in range(8)]
-sc["lieblingsliste"] = {"bg": "mint", "cast": ["mila"], "enter": False, "pos": {"mila": [-60, 640, 600]}, "els": [SERIES,
+sc["lieblingsliste"] = {"bg": "mint", "cast": ["mila"], "enter": False, "pos": {"mila": [-90, 700, 700]}, "els": [SERIES,
     rect(470, 330, 580, 330, DU, z=30, a=[["pop", "e7+250", 350]]),
     rect(540, 610, 420, 140, '<span style="font:400 120px var(--display);color:#1f3fa8">1. Du.</span>', z=31,
          a=[[[{"clipPath": "inset(0 100% 0 0)"}, {"clipPath": "inset(0 0 0 0)"}], "e7+800", 600, "linear"]]),
     plain(520, 590, 430, 180, "border:9px solid #e0322c;border-radius:50%", z=32,
           a=[[[{"clipPath": "inset(0 100% 0 0)", "transform": "rotate(-6deg)"}, {"clipPath": "inset(0 0 0 0)", "transform": "rotate(-6deg)"}], "e7+1500", 380, "ease-out"]]),
-    {"k": "small", "text": "👇", "x": 700, "y": 790, "w": 220, "fs": 180, "z": 33,
-     "a": [["pop", "e7+1700", 300], [[{"transform": "translateY(0)"}, {"transform": "translateY(40px)"}, {"transform": "translateY(0)"}], "e7+2000", 600, "ease-in-out", 5]]},
+    rect(520, 790, 470, 90, '<span style="font:900 52px Nunito,Arial,sans-serif;color:#1f3fa8;transform:rotate(-4deg);display:inline-block">(ja, genau du!)</span>', z=33,
+         a=[[[{"clipPath": "inset(0 100% 0 0)"}, {"clipPath": "inset(0 0 0 0)"}], "e7+1800", 500, "linear"]]),
 ] + hearts}
 d["sfx"] += [{"at": "s+0", "fx": "whoosh", "gain": 0.6, "dur": 0.65}, {"at": f"{HIT}", "fx": "impact", "gain": 1.0}] if False else []
 d["sfx"] = [s_ for s_ in d["sfx"]] + [
     {"at": "c0-1650", "fx": "whoosh", "gain": 0.65, "dur": 0.6}, {"at": f"c0-{1650 - HIT}", "fx": "impact", "gain": 1.0},
     {"at": f"c0-{1650 - HIT}", "fx": "scratch", "gain": 0.5}, {"at": f"c0-{1650 - HIT - 200}", "fx": "wind", "gain": 0.5, "dur": 1.6},
     {"at": "e7+250", "fx": "bloop", "gain": 0.35}, {"at": "e7+800", "fx": "scribble", "gain": 0.4, "dur": 0.6},
-    {"at": "e7+1500", "fx": "scribble", "gain": 0.3, "dur": 0.38}, {"at": "e7+1700", "fx": "ding", "gain": 0.4}]
+    {"at": "e7+1500", "fx": "scribble", "gain": 0.3, "dur": 0.38}, {"at": "e7+1800", "fx": "scribble", "gain": 0.3, "dur": 0.5}, {"at": "e7+2300", "fx": "ding", "gain": 0.4}]
 d["music_mute"] = [m for m in d["music_mute"] if m[1] != "end-2800"] + [[f"c6-{3900 - ZOOM1}", "e7+1700"], ["c0-1650", "c0+0"]]
 json.dump(d, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print("ok", {k_: len(v["els"]) for k_, v in sc.items()}, "deal_end", deal_end, "rain_end", rain_end)

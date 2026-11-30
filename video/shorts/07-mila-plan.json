@@ -4224,9 +4224,9 @@
    "enter": false,
    "pos": {
     "mila": [
-     -60,
-     640,
-     600
+     -90,
+     700,
+     700
     ]
    },
    "els": [
@@ -4309,35 +4309,27 @@
      ]
     },
     {
-     "k": "small",
-     "text": "👇",
-     "x": 700,
+     "k": "rect",
+     "x": 520,
      "y": 790,
-     "w": 220,
-     "fs": 180,
+     "w": 470,
+     "h": 90,
      "z": 33,
+     "inner": "<span style=\"font:900 52px Nunito,Arial,sans-serif;color:#1f3fa8;transform:rotate(-4deg);display:inline-block\">(ja, genau du!)</span>",
+     "style": "display:flex;align-items:center;justify-content:center",
      "a": [
-      [
-       "pop",
-       "e7+1700",
-       300
-      ],
       [
        [
         {
-         "transform": "translateY(0)"
+         "clipPath": "inset(0 100% 0 0)"
         },
         {
-         "transform": "translateY(40px)"
-        },
-        {
-         "transform": "translateY(0)"
+         "clipPath": "inset(0 0 0 0)"
         }
        ],
-       "e7+2000",
-       600,
-       "ease-in-out",
-       5
+       "e7+1800",
+       500,
+       "linear"
       ]
      ]
     },
@@ -4977,7 +4969,13 @@
    "dur": 0.38
   },
   {
-   "at": "e7+1700",
+   "at": "e7+1800",
+   "fx": "scribble",
+   "gain": 0.3,
+   "dur": 0.5
+  },
+  {
+   "at": "e7+2300",
    "fx": "ding",
    "gain": 0.4
   }
