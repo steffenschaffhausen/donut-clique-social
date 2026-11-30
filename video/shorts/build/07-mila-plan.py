@@ -1,5 +1,6 @@
 """Builds the scenes of video/shorts/07-mila-plan.json (Mila 4/5): lists, plans B to Z, 300 Rüebli, the Saturday scroll."""
 import json
+import math
 import pathlib
 import random
 
@@ -141,5 +142,57 @@ d["sfx"] = ([{"at": "e0+300", "fx": "bloop", "gain": 0.35}, {"at": "e0+1150", "f
              {"at": "end-2750", "fx": "whoosh", "gain": 0.4, "dur": 0.3}, {"at": "end-2150", "fx": "impact", "gain": 0.5}])
 d["music_mute"] = [["e1+0", "e2+900"], ["e3+300", "e4+900"], [f"c6-{3900 - ZOOM1}", "end-2800"]]
 d["cover"] = f"e3+{rain_end}"
+
+# ---------------------------------------------------------------- crash opening: Mila sprints into the camera
+SPRINT, HIT, BACK = 0, 650, 1350          # ms after the shot start
+fx_, fy_ = 540, 860                        # her face
+far = 0.22
+crash_cam = [{"transform": f"translate({540 - far * 540:.0f}px,{900 - far * 900:.0f}px) scale({far})", "offset": 0, "easing": "cubic-bezier(.55,0,1,.45)"},
+             {"transform": f"translate({540 - 3.2 * fx_:.0f}px,{860 - 3.2 * fy_:.0f}px) scale(3.2)", "offset": HIT / BACK},
+             {"transform": f"translate({540 - 3.2 * fx_ - 18:.0f}px,{860 - 3.2 * fy_ + 10:.0f}px) scale(3.2)", "offset": (HIT + 60) / BACK},
+             {"transform": f"translate({540 - 3.2 * fx_ + 14:.0f}px,{860 - 3.2 * fy_ - 8:.0f}px) scale(3.2)", "offset": (HIT + 120) / BACK, "easing": "cubic-bezier(.2,.9,.3,1)"},
+             {"transform": "translate(0px,0px) scale(1)", "offset": 1}]
+sheets = []
+for i in range(18):
+    ang = i / 18 * 6.283 + random.uniform(-.2, .2)
+    dx, dy = math.cos(ang) * random.randint(420, 700), math.sin(ang) * random.randint(380, 650)
+    sway = random.choice([-1, 1]) * random.randint(30, 80)
+    sheets.append(plain(480, 820, 130, 170, f"background:#fffdf6 repeating-linear-gradient(transparent 0 22px,#cfe7e6 22px 25px);border:5px solid {INK};border-radius:6px", z=30,
+                        a=[[[{"transform": "translate(0,0) rotate(0deg) scale(.3)", "opacity": 0, "offset": 0},
+                             {"transform": "translate(0,0) rotate(0deg) scale(.6)", "opacity": 1, "offset": .02},
+                             {"transform": f"translate({dx:.0f}px,{dy:.0f}px) rotate({random.randint(-200, 200)}deg) scale(1)", "opacity": 1, "offset": .25},
+                             {"transform": f"translate({dx + sway:.0f}px,{dy + 420:.0f}px) rotate({random.randint(-60, 60)}deg) scale(1)", "opacity": 1, "offset": .6},
+                             {"transform": f"translate({dx - sway:.0f}px,{dy + 1300:.0f}px) rotate({random.randint(-90, 90)}deg) scale(1)", "opacity": 1, "offset": 1}],
+                            f"s+{HIT}", 3200, "linear"]]))
+sc["listen"]["cam"] = {"kf": crash_cam, "delay": "s+0", "dur": BACK, "easing": "linear"}
+sc["listen"]["els"] += sheets + [
+    plain(0, 0, 1080, 1920, "background:#fff", z=44, a=[[[{"opacity": 0, "offset": 0}, {"opacity": .95, "offset": .05}, {"opacity": 0, "offset": 1}], f"s+{HIT}", 260, "linear"]]),
+    {"k": "burst", "text": "KRACH!", "x": 200, "y": 380, "w": 680, "fs": 150, "fill": "#e8b22c", "z": 46,
+     "show": [f"s+{HIT}", f"s+{HIT + 750}"], "a": [["slam", f"s+{HIT}", 200]]}]
+d["cues"][0]["pre"] = round((BACK + 300) / 1000, 2)
+
+# ---------------------------------------------------------------- heart ending: her favourite list
+DU = ('<div style="background:#fffdf6;border:8px solid #1d1d1b;border-radius:14px;box-shadow:12px 12px 0 #1d1d1b;padding:26px 36px;'
+      'background-image:repeating-linear-gradient(transparent 0 70px,#cfe7e6 70px 74px);background-position:0 96px;transform:rotate(-3deg)">'
+      '<div style="font:400 58px/1.05 var(--display)">Leute, die meine<br>Listen lesen:</div></div>')
+hearts = [{"k": "small", "text": "💗", "x": 280 + random.randint(-200, 420), "y": 900, "w": 120, "fs": 90, "z": 33,
+           "a": [[[{"transform": "translateY(0) scale(.3)", "opacity": 0}, {"transform": "translateY(-60px) scale(1)", "opacity": 1, "offset": .2},
+                   {"transform": f"translate({random.randint(-80, 80)}px,-520px) scale(1.1)", "opacity": 0}], f"e7+{1300 + i * 230}", 1700, "ease-out"]]} for i in range(8)]
+sc["lieblingsliste"] = {"bg": "mint", "cast": ["mila"], "enter": False, "pos": {"mila": [-60, 640, 600]}, "els": [SERIES,
+    rect(470, 330, 580, 330, DU, z=30, a=[["pop", "e7+250", 350]]),
+    rect(540, 610, 420, 140, '<span style="font:400 120px var(--display);color:#1f3fa8">1. Du.</span>', z=31,
+         a=[[[{"clipPath": "inset(0 100% 0 0)"}, {"clipPath": "inset(0 0 0 0)"}], "e7+800", 600, "linear"]]),
+    plain(520, 590, 430, 180, "border:9px solid #e0322c;border-radius:50%", z=32,
+          a=[[[{"clipPath": "inset(0 100% 0 0)", "transform": "rotate(-6deg)"}, {"clipPath": "inset(0 0 0 0)", "transform": "rotate(-6deg)"}], "e7+1500", 380, "ease-out"]]),
+    {"k": "small", "text": "👇", "x": 700, "y": 790, "w": 220, "fs": 180, "z": 33,
+     "a": [["pop", "e7+1700", 300], [[{"transform": "translateY(0)"}, {"transform": "translateY(40px)"}, {"transform": "translateY(0)"}], "e7+2000", 600, "ease-in-out", 5]]},
+] + hearts}
+d["sfx"] += [{"at": "s+0", "fx": "whoosh", "gain": 0.6, "dur": 0.65}, {"at": f"{HIT}", "fx": "impact", "gain": 1.0}] if False else []
+d["sfx"] = [s_ for s_ in d["sfx"]] + [
+    {"at": "c0-1650", "fx": "whoosh", "gain": 0.65, "dur": 0.6}, {"at": f"c0-{1650 - HIT}", "fx": "impact", "gain": 1.0},
+    {"at": f"c0-{1650 - HIT}", "fx": "scratch", "gain": 0.5}, {"at": f"c0-{1650 - HIT - 200}", "fx": "wind", "gain": 0.5, "dur": 1.6},
+    {"at": "e7+250", "fx": "bloop", "gain": 0.35}, {"at": "e7+800", "fx": "scribble", "gain": 0.4, "dur": 0.6},
+    {"at": "e7+1500", "fx": "scribble", "gain": 0.3, "dur": 0.38}, {"at": "e7+1700", "fx": "ding", "gain": 0.4}]
+d["music_mute"] = [m for m in d["music_mute"] if m[1] != "end-2800"] + [[f"c6-{3900 - ZOOM1}", "e7+1700"], ["c0-1650", "c0+0"]]
 json.dump(d, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print("ok", {k_: len(v["els"]) for k_, v in sc.items()}, "deal_end", deal_end, "rain_end", rain_end)
