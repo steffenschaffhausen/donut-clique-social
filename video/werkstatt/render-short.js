@@ -9,6 +9,7 @@ const { execFileSync } = require('child_process');
 const [shotsFile, outFile, coverFile] = process.argv.slice(2);
 const tpl = path.resolve(__dirname, '..', '..', 'templates');
 const game = require(path.join(tpl, 'game.js')); // portraits and fonts come from the game
+const { gameScenes } = require(path.join(tpl, 'game-scenes.js')); // the scene pictures, drawn by the game itself
 const { shots, cover } = JSON.parse(fs.readFileSync(shotsFile, 'utf8'));
 const FPS = 30;
 
@@ -22,7 +23,7 @@ const FPS = 30;
   await page.evaluate(() => Promise.all(['400 40px "Luckiest Guy"', '700 40px Nunito', '800 40px Nunito', '900 40px Nunito'].map((f) => document.fonts.load(f))));
   await page.evaluate(([P, S]) => { window.P = P; window.S = S; }, [
     game.portraits(),
-    JSON.parse(fs.readFileSync(path.join(tpl, 'scenes.json'), 'utf8')),
+    (await gameScenes(browser, null, { figures: false })).scenes, // the post renderer adds the figures
   ]);
   const el = await page.$('#root');
   const frames = fs.mkdtempSync(path.join(path.dirname(outFile), 'frames-'));

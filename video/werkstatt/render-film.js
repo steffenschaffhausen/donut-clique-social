@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { gameScenes } = require('./game-scenes.js');
+const { gameScenes } = require(path.join(__dirname, '..', '..', 'templates', 'game-scenes.js'));
 
 const [tlFile, outFile] = process.argv.slice(2);
 const TL = JSON.parse(fs.readFileSync(tlFile, 'utf8'));

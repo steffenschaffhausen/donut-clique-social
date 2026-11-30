@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const game = require('./game.js'); // portraits and fonts come from the game
+const { gameScenes } = require('./game-scenes.js'); // the scene pictures, drawn by the game itself
 
 const root = path.resolve(__dirname, '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'posts.json'), 'utf8'));
@@ -25,7 +26,7 @@ const FPS = 30;
   await page.evaluate(() => Promise.all(['400 40px "Luckiest Guy"', '700 40px Nunito', '800 40px Nunito', '900 40px Nunito'].map((f) => document.fonts.load(f))));
   await page.evaluate(([P, S]) => { window.P = P; window.S = S; }, [
     game.portraits(),
-    JSON.parse(fs.readFileSync(path.join(__dirname, 'scenes.json'), 'utf8')),
+    (await gameScenes(browser, null, { figures: false })).scenes, // posts add their own figures
   ]);
   const el = await page.$('#root');
   for (const post of data.posts) {
