@@ -1,0 +1,4 @@
+{
+  "about": "Thumbnails and cover pictures, rendered by templates/render-thumb.js. Elements as in posts.json (reels), without animation. Only approved variants; drafts stay outside the public repository (THUMBS=<file>). Rules: video/README.md, section «Thumbnails».",
+  "thumbnails": []
+}

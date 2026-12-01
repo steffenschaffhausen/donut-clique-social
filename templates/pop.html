@@ -103,7 +103,7 @@ function balloon(text, o) { // o = {x, y, w, tail:'bl'|'br'|'b', fs}
 }
 function bg(color, o) { o = o || {}; const c = C[color]; return (o.rays === false ? '' : '<div class="rays" style="' + st({ '--rx': o.rx || '62%', '--ry': o.ry || '58%' }) + '"></div>') + (o.speed ? '<div class="speed" style="--sa:' + o.speed + 'deg"></div>' : '') + '<div class="dots" style="--dot:' + c.dot + '"></div><div class="dots b" style="--dot:' + c.dot + '"></div>'; }
 function sceneBand(key, o) { // scene background, sliced into a band
-  return '<div class="abs scene" style="' + st({ left: 0, top: o.top || 0, width: 1080, height: o.h, 'z-index': 1 }) + '">' + window.S[key].replace(/<div class="scene"[^>]*>|<\/div>$/g, '').replace(/preserveAspectRatio="[^"]*"/, 'preserveAspectRatio="xMidY' + (o.align || 'Max') + ' slice"') + '</div>';
+  return '<div class="abs scene" style="' + st({ left: 0, top: o.top || 0, width: o.w || 1080, height: o.h, 'z-index': 1 }) + '">' + window.S[key].replace(/<div class="scene"[^>]*>|<\/div>$/g, '').replace(/preserveAspectRatio="[^"]*"/, 'preserveAspectRatio="xMidY' + (o.align || 'Max') + ' slice"') + '</div>';
 }
 /* The one Donut Clique logo: the game's filled donut (sjs-donut-factory, modules/donut-clique/app.html, donut( size, true )), the same as the app icon and donutclique.ch. Never draw another donut as the logo. */
 const LOGO = '<svg viewBox="0 0 46 46" xmlns="http://www.w3.org/2000/svg"><circle cx="23" cy="23" r="19" fill="#e8a961" stroke="#1d1d1b" stroke-width="4"/><circle cx="23" cy="23" r="13.5" fill="#6b3e26" stroke="#1d1d1b" stroke-width="3.5"/><path d="M13 23 L18 17 L23 27 L28 18 L33 25" fill="none" stroke="#7fd6b5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="23" r="5" fill="#bfe3df" stroke="#1d1d1b" stroke-width="3.5"/></svg>';
@@ -222,7 +222,8 @@ function elInner(e) {
     case 'fig': return fig(e.who, { x: 0, y: 0, w: e.w, rot: e.rot || 0 });
     case 'head': return head(e.who, e.w, { style: 'transform:rotate(' + (e.rot || 0) + 'deg)' });
     case 'balloon': return balloon(e.text, { x: 0, y: 0, w: e.w, tail: e.tail, fs: e.fs });
-    case 'scene': return sceneBand(e.key, { top: 0, h: e.h, align: e.align || 'Max' });
+    case 'scene': return sceneBand(e.key, { top: 0, h: e.h, w: e.w, align: e.align || 'Max' });
+    case 'logo': return '<div class="brand" style="position:static;display:inline-flex">' + LOGO + 'Die Donut Clique</div>';
     case 'msg': return e.who === 'me' ? '<div class="msg me"><div class="say">' + nl(e.text) + '</div></div>' : '<div class="msg" style="--nc:' + FR[e.who].fg + '">' + head(e.who, 96) + '<div class="say"><i>' + esc(NAMES[e.who]) + '</i>' + nl(e.text) + '</div></div>';
     case 'rect': return '<div style="position:absolute;inset:0;' + (e.style || '') + '">' + (e.inner || '') + '</div>';
     case 'note': return '<div style="transform:rotate(' + (e.rot || -2) + 'deg)"><div class="paper" style="position:relative;padding:44px 44px 36px"><div class="tape"></div><h3 style="font-size:' + (e.tfs || 64) + 'px">' + nl(e.title) + '</h3>' + e.lines.map(l => '<p style="font-size:' + (e.fs || 40) + 'px" data-l>' + esc(l) + '</p>').join('') + '</div></div>';

@@ -87,6 +87,35 @@ files, no licence), lowers the music under the voices, brings the sound to -14 L
 To check pictures without a whole render: `STILLS=1200,5000 node werkstatt/render-film.js out/<id>/timeline.json
 out/<id>/picture.mp4` writes `still-<ms>.png`. Like a Short, `out/<id>/film.mp4` stays out of git.
 
+## Thumbnails
+
+A video is found by its thumbnail and its title before anyone hears a voice. Every film gets its own thumbnail;
+Shorts, reels and TikToks get a frame that works as one.
+
+```
+THUMBS=drafts.json node templates/render-thumb.js mach-was-draus --sheet   # video/out/thumbs/<id>/<variant>.png, sheet.png
+```
+
+`video/thumbnails.json` describes the variants with the elements of the reels (`templates/pop.html`), without animation:
+1280 x 720 for YouTube (under 2 MB; the renderer falls back to JPEG), or 1080 x 1920 for a cover. `sheet.png` shows
+all variants small and side by side, as in a feed: choose there, not at full size. Only the approved variant goes into
+`thumbnails.json` in git; drafts stay outside the public repository.
+
+What makes a thumbnail work:
+- **One idea, at most five words**, readable on a phone; not the same words as the title (title and thumbnail
+  complete each other).
+- **A big face** of the clique, cut off by the edge rather than small and whole.
+- **Strong contrast** with the series' colours (coral, mustard, petrol, cream), thick ink outlines.
+- **Nothing in the bottom right corner**: YouTube puts the duration there. The logo goes elsewhere.
+- **A promise the video keeps.** No clickbait: no fake reactions, no things that do not happen in the video.
+
+**Buffer cannot upload a custom thumbnail** (checked 1 December 2026: for YouTube it only takes `thumbnailOffset`, a
+frame of the video, and YouTube may ignore even that). So:
+- **Films:** Buffer publishes the video; Steffen then sets the approved thumbnail in the YouTube Studio app
+  (video → edit → thumbnail → custom). Needs a verified channel.
+- **Shorts, reels, TikToks:** the script names a cover moment, a still frame with the punchline and a big face;
+  Buffer gets its time as `thumbnailOffset` (Instagram and TikTok use it as the cover).
+
 ## Lessons learned (29 Nov 2026)
 
 - **Design once, then clone.** VoiceDesign invents a new voice on every call.
@@ -109,5 +138,6 @@ out/<id>/picture.mp4` writes `still-<ms>.png`. Like a Short, `out/<id>/film.mp4`
 | `werkstatt/` | `common.py` (paths, reads `world/`), `design.py`, `clone.py`, `check.py`; for Shorts `speak.py`, `short.py`, `render-short.js`; for films `film.py`, `render-film.js` (the scene pictures come from `templates/game-scenes.js`) |
 | `shorts/` | approved scripts of the Shorts |
 | `films/` | approved scripts of the landscape films |
+| `thumbnails.json` | thumbnails and covers of the videos (approved variants), rendered by `templates/render-thumb.js` |
 | `requirements/` | the two environments: `qwen.txt`, `check.txt` |
 | `out/` | takes and renders, not in git |
