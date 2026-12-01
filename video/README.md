@@ -99,7 +99,7 @@ THUMBS=drafts.json node templates/render-thumb.js mach-was-draus --sheet   # vid
 `video/thumbnails.json` describes the variants with the elements of the reels (`templates/pop.html`), without animation:
 1280 x 720 for YouTube (under 2 MB; the renderer falls back to JPEG), or 1080 x 1920 for a cover. `sheet.png` shows
 all variants small and side by side, as in a feed: choose there, not at full size. Only the approved variant goes into
-`thumbnails.json` in git; drafts stay outside the public repository.
+`thumbnails.json` in git, and its picture in `video/thumbnails/<id>.png`; drafts stay outside the public repository.
 
 What makes a thumbnail work:
 - **One idea, at most five words**, readable on a phone; not the same words as the title (title and thumbnail
@@ -138,6 +138,7 @@ frame of the video, and YouTube may ignore even that). So:
 | `werkstatt/` | `common.py` (paths, reads `world/`), `design.py`, `clone.py`, `check.py`; for Shorts `speak.py`, `short.py`, `render-short.js`; for films `film.py`, `render-film.js` (the scene pictures come from `templates/game-scenes.js`) |
 | `shorts/` | approved scripts of the Shorts |
 | `films/` | approved scripts of the landscape films |
+| `thumbnails/` | approved thumbnails, ready for YouTube Studio |
 | `thumbnails.json` | thumbnails and covers of the videos (approved variants), rendered by `templates/render-thumb.js` |
 | `requirements/` | the two environments: `qwen.txt`, `check.txt` |
 | `out/` | takes and renders, not in git |

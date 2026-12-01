@@ -1,4 +1,105 @@
 {
   "about": "Thumbnails and cover pictures, rendered by templates/render-thumb.js. Elements as in posts.json (reels), without animation. Only approved variants; drafts stay outside the public repository (THUMBS=<file>). Rules: video/README.md, section «Thumbnails».",
-  "thumbnails": []
+  "thumbnails": [
+    {
+      "id": "mach-was-draus",
+      "video": "video/films/mach-was-draus.json",
+      "size": [
+        1280,
+        720
+      ],
+      "variants": [
+        {
+          "id": "b-stadtfest",
+          "bg": "night",
+          "rays": false,
+          "els": [
+            {
+              "k": "scene",
+              "key": "k7",
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720,
+              "align": "Mid"
+            },
+            {
+              "k": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 1280,
+              "h": 720,
+              "style": "background:linear-gradient(90deg,rgba(22,50,74,.9) 0%,rgba(22,50,74,.55) 50%,rgba(22,50,74,0) 75%)"
+            },
+            {
+              "k": "big",
+              "text": "Mach was\ndraus!",
+              "x": 54,
+              "y": 70,
+              "w": 760,
+              "fs": 156,
+              "tc": "#e8b22c"
+            },
+            {
+              "k": "box",
+              "text": "4 Freunde · 1 Truck · 1 Sommer",
+              "x": 58,
+              "y": 418,
+              "fs": 34,
+              "rot": -2
+            },
+            {
+              "k": "head",
+              "who": "leo",
+              "x": 60,
+              "y": 520,
+              "w": 150,
+              "rot": -8
+            },
+            {
+              "k": "head",
+              "who": "jonas",
+              "x": 210,
+              "y": 540,
+              "w": 150,
+              "rot": 5
+            },
+            {
+              "k": "head",
+              "who": "aysha",
+              "x": 360,
+              "y": 520,
+              "w": 150,
+              "rot": -4
+            },
+            {
+              "k": "head",
+              "who": "mila",
+              "x": 510,
+              "y": 540,
+              "w": 150,
+              "rot": 8
+            },
+            {
+              "k": "burst",
+              "text": "BÄM!",
+              "x": 930,
+              "y": 40,
+              "w": 300,
+              "fs": 76,
+              "fill": "#e8b22c",
+              "tc": "#1d1d1b",
+              "rot": 8
+            },
+            {
+              "k": "logo",
+              "x": 690,
+              "y": 645
+            }
+          ]
+        }
+      ],
+      "approved": "Variant B «Stadtfest»: Steffen, 1 December 2026"
+    }
+  ]
 }
