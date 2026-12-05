@@ -1,7 +1,7 @@
 {
-  "id": "02-erster-tag-als-chef",
-  "title": "Dein erster Tag als Chef",
-  "approved": "Drehbuch: Steffen, 29 November 2026 (v2 mit Tante Vreni, alle sprechen dich an)",
+  "id": "02-erster-tag-als-boss",
+  "title": "Dein erster Tag als Boss",
+  "approved": "Drehbuch: Steffen, 29 November 2026 (v2 mit Tante Vreni, alle sprechen dich an); «Boss» statt «Chef» nach Story Log Q4 (Steffen, 30 November 2026)",
   "format": "sketch",
   "music": { "file": "pop/top-flow-upbeat-pop-fun-happy-commercial-music-401980.mp3",
              "title": "Upbeat Pop Fun Happy", "artist": "Top-Flow",
@@ -21,7 +21,7 @@
   },
   "cues": [
     { "scene": "call",  "who": "vreni", "text": "Hallo du! Ich bin auf Weltreise. Der Truck gehört diesen Sommer dir!" },
-    { "scene": "leo",   "who": "leo",   "text": "Yo! Ich film das. Dein erster Tag als Chef!" },
+    { "scene": "leo",   "who": "leo",   "text": "Yo! Ich film das. Dein erster Tag als Boss!" },
     { "scene": "teig",  "who": "mila",  "text": "Ich hab für dich acht Packs Teig bestellt. Sicher ist sicher.",
       "sub": "Ich hab für dich 8 Packs Teig bestellt. Sicher ist sicher." },
     { "scene": "teig",  "who": "aysha", "text": "Das sind hundertsechzig Donuts. Und fast dein ganzes Geld.",
@@ -30,7 +30,7 @@
     { "scene": "preis", "who": "leo",   "text": "Niemand zahlt drei fünfzig!", "sub": "Niemand zahlt 3.50!" },
     { "scene": "preis", "who": "aysha", "text": "Du zahlst vier fünfzig für ein Glace.", "sub": "Du zahlst 4.50 für ein Glace." },
     { "scene": "preis", "who": "leo",   "text": "Touché." },
-    { "scene": "rush",  "who": "jonas", "text": "Chef, die Fritteuse kommt nicht nach!" },
+    { "scene": "rush",  "who": "jonas", "text": "Boss, die Fritteuse kommt nicht nach!" },
     { "scene": "rush",  "who": "mila",  "text": "Und der Teig?" },
     { "scene": "rush",  "who": "jonas", "text": "Liegt rum. Wie deine dreihundert Rüebli, Mila.",
       "sub": "Liegt rum. Wie deine 300 Rüebli, Mila." },
@@ -42,9 +42,9 @@
     { "scene": "abend", "who": "mila",  "text": "Hmpf." },
     { "scene": "abend", "who": "leo",   "text": "Sag du was. Auf mich hört sie nicht." },
     { "scene": "kajak", "who": "vreni", "text": "Wenn ihr pleite seid, helf ich euch einmal. Einmal! Und Mila: Listen sind super." },
-    { "scene": "alle",  "who": "leo",   "together": 1, "text": "Also, Chef: Wie viel Teig bestellst du morgen?" },
-    { "scene": "alle",  "who": "jonas", "together": 1, "text": "Also, Chef: Wie viel Teig bestellst du morgen?" },
-    { "scene": "alle",  "who": "aysha", "together": 1, "text": "Also, Chef: Wie viel Teig bestellst du morgen?" },
-    { "scene": "alle",  "who": "mila",  "together": 1, "text": "Also, Chef: Wie viel Teig bestellst du morgen?" }
+    { "scene": "alle",  "who": "leo",   "together": 1, "text": "Also, Boss: Wie viel Teig bestellst du morgen?" },
+    { "scene": "alle",  "who": "jonas", "together": 1, "text": "Also, Boss: Wie viel Teig bestellst du morgen?" },
+    { "scene": "alle",  "who": "aysha", "together": 1, "text": "Also, Boss: Wie viel Teig bestellst du morgen?" },
+    { "scene": "alle",  "who": "mila",  "together": 1, "text": "Also, Boss: Wie viel Teig bestellst du morgen?" }
   ]
 }
