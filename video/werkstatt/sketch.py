@@ -8,7 +8,7 @@ Script
   cues    scene, who, text (spoken), optional: sub (subtitle), nosub, together (same number = spoken at the same time),
           pre / post (seconds before / after the line, default LEAD / TAIL)
   scenes  bg, cast, optional: pos {who: [x, y, w]}, enter (figures slide in, default true), halo, scene (a background
-          band from templates/scenes.json), frame "phone", prop, tags, burst/burstAt/tag, cloud, top, els (renderer
+          band from templates/scenes.json), frame "phone", prop, tags, burst/burstAt/burstBox [x, y, w]/tag, cloud, top, els (renderer
           elements, see below)
   cam     {kf, delay, dur}: a free move of the camera layer (e.g. a shake), or {focus: who, like: [x, y, w], delay, dur}: elements with "cam" (and the scene's figures) start zoomed in on
           one figure, framed as it was in the shot before, then the camera pulls back to the full view
@@ -285,10 +285,11 @@ for k, run in enumerate(runs):
                     "a": [["pop", 200 + i * 150, 350]]})
     if sc.get("burst"):
         hit = next((c for c in run["cues"] if c["cue"] == sc["burstAt"]), run["cues"][0])
-        els.append({"k": "burst", "text": sc["burst"], "x": 560, "y": 230, "w": 480, "fs": 90, "fill": "#ff7a5c", "tc": "#fff6e6",
+        bx, by, bw = sc.get("burstBox", (560, 230, 480))  # x, y, width: higher when the figure on the right has a name tag
+        els.append({"k": "burst", "text": sc["burst"], "x": bx, "y": by, "w": bw, "fs": 90 * bw / 480, "fill": "#ff7a5c", "tc": "#fff6e6",
                     "z": 30, "a": [["pop", rel(hit["start"]) + 200, 380]]})
         if sc.get("tag"):
-            els.append({"k": "box", "text": sc["tag"], "x": 640, "y": 560, "fs": 70, "rot": 4, "z": 31,
+            els.append({"k": "box", "text": sc["tag"], "x": bx + 80, "y": by + 330, "fs": 70, "rot": 4, "z": 31,
                         "a": [["pop", rel(hit["start"]) + 450, 350]]})
     wins = {who: [(rel(c["start"]), rel(c["end"])) for c in run["cues"] if c["who"] == who] for who in sc["cast"]}
     els += [resolve(e, t0, dur, wins) for e in sc.get("els", [])]

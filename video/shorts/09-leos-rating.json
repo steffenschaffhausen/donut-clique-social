@@ -10,9 +10,9 @@
   "hook": "Leo bewertet seine Clique.",
   "scenes": {
     "intro":  { "bg": "mint",    "cast": ["leo"], "prop": "📱" },
-    "jonas":  { "bg": "coral",   "cast": ["leo", "jonas"], "burst": "9/10", "burstAt": 2 },
-    "aysha":  { "bg": "mustard", "cast": ["leo", "aysha"], "burst": "10/10", "burstAt": 4 },
-    "mila":   { "bg": "sky",     "cast": ["leo", "mila"], "burst": "10/10", "burstAt": 6 },
+    "jonas":  { "bg": "coral",   "cast": ["leo", "jonas"], "burst": "9/10", "burstAt": 2, "burstBox": [520, 110, 440] },
+    "aysha":  { "bg": "mustard", "cast": ["leo", "aysha"], "burst": "10/10", "burstAt": 4, "burstBox": [520, 110, 440] },
+    "mila":   { "bg": "sky",     "cast": ["leo", "mila"], "burst": "10/10", "burstAt": 6, "burstBox": [520, 110, 440] },
     "urteil": { "bg": "pink",    "cast": ["mila", "leo"], "burst": "11/10", "burstAt": 8 },
     "leo":    { "bg": "coral",   "cast": ["leo"], "top": "Wie viel gibst du Leo? 👇" }
   },
