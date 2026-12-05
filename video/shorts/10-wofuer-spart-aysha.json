@@ -13,7 +13,7 @@
     "tipps":  { "bg": "coral",   "cast": ["jonas", "mila", "leo"] },
     "nice":   { "bg": "mustard", "cast": ["aysha", "leo"], "burst": "NICE TRY.", "burstAt": 5, "burstBox": [520, 110, 440] },
     "nichts": { "bg": "sky",     "cast": ["leo", "aysha"], "burst": "NICHTS?!", "burstAt": 8, "burstBox": [520, 110, 440] },
-    "schlau": { "bg": "mustard", "cast": ["leo", "aysha"], "burst": "KA-CHING!", "burstAt": 11, "top": "Wofür würdest du sparen? 👇" }
+    "schlau": { "bg": "mustard", "cast": ["leo", "aysha"], "burst": "KA-CHING!", "burstAt": 11, "burstBox": [30, 385, 360], "top": "Wofür würdest du sparen? 👇" }
   },
   "cues": [
     { "scene": "frage",  "who": "leo",   "text": "Aysha, wofür sparst du eigentlich?" },
