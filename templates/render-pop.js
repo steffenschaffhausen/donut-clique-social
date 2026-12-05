@@ -9,6 +9,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const game = require('./game.js'); // portraits and fonts come from the game
 const { gameScenes } = require('./game-scenes.js'); // the scene pictures, drawn by the game itself
+const world = require('./world.js'); // the map of Brückwil, from sjs-donut-factory/world/
 
 const root = path.resolve(__dirname, '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'posts.json'), 'utf8'));
@@ -24,9 +25,10 @@ const FPS = 30;
   await page.goto('file://' + path.join(__dirname, 'pop.html'));
   await page.addStyleTag({ content: game.fontsCss() });
   await page.evaluate(() => Promise.all(['400 40px "Luckiest Guy"', '700 40px Nunito', '800 40px Nunito', '900 40px Nunito'].map((f) => document.fonts.load(f))));
-  await page.evaluate(([P, S]) => { window.P = P; window.S = S; }, [
+  await page.evaluate(([P, S, M]) => { window.P = P; window.S = S; window.MAP = M; }, [
     game.portraits(),
     (await gameScenes(browser, null, { figures: false })).scenes, // posts add their own figures
+    world.map(), // the official map of Brückwil, for slides of type "place"
   ]);
   const el = await page.$('#root');
   for (const post of data.posts) {
@@ -61,7 +63,7 @@ const FPS = 30;
       await page.setViewportSize({ width: 1080, height: 1920 });
       console.log('slides', post.id, post.slides.length);
     }
-    fs.writeFileSync(path.join(dir, 'caption.md'), post.caption + '\n\n' + (post.tags ? post.tags + ' ' : '') + data.hashtags + '\n');
+    fs.writeFileSync(path.join(dir, 'caption.md'), post.caption + '\n\n' + (post.tags ? post.tags + ' ' : '') + (post.hashtags || data.hashtags) + '\n');
   }
   if (errors.length) console.error('page errors:', errors);
   await browser.close();

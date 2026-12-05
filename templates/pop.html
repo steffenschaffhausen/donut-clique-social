@@ -138,7 +138,8 @@ const L = {
 
   caption: s => wrap(s.bg, (s.scene ? sceneBand(s.scene, { top: 0, h: 1350, align: s.align || 'Max' }) + '<div class="abs" style="inset:0;background:' + (s.veil || 'rgba(29,29,27,.35)') + ';z-index:2"></div>' : '') +
     '<div class="abs" style="left:60px;right:60px;top:' + (s.top || 300) + 'px;z-index:10">' + (s.box ? '<div class="box" style="transform:rotate(-2deg);margin-bottom:40px">' + nl(s.box) + '</div>' : '') +
-    '<h2 class="big" style="--fs:' + (s.fs || 118) + 'px">' + nl(s.big) + '</h2>' + (s.small ? '<div class="small" style="margin-top:44px">' + nl(s.small) + '</div>' : '') + '</div>' +
+    '<h2 class="big" style="--fs:' + (s.fs || 118) + 'px">' + nl(s.big) + '</h2>' +
+    (s.big2 ? '<h2 class="big" style="' + st({ '--fs': (s.fs2 || s.fs || 118) + 'px', '--tc': s.tc2 || '#e8b22c', 'margin-top': s.gap2 || 40, transform: 'rotate(' + (s.rot2 || -3) + 'deg)', 'transform-origin': '0 50%' }) + '">' + nl(s.big2) + '</h2>' : '') + (s.small ?'<div class="small" style="margin-top:44px">' + nl(s.small) + '</div>' : '') + '</div>' +
     (s.who ? fig(s.who, { x: s.fx !== undefined ? s.fx : 600, w: s.fw || 520, rot: 6, z: 6 }) : '') +
     (s.burst ? burst(s.burst, { x: s.bx || 560, y: s.by || 100, w: s.bw || 440, fs: s.bfs || 80, fill: s.bfill, rot: 8 }) : ''), { rx: '50%', ry: '100%', rays: s.rays }),
 
@@ -158,6 +159,19 @@ const L = {
     '<svg class="abs" style="left:0;top:0;z-index:9" width="1080" height="1350"><g stroke="#b8432a" stroke-width="7" stroke-linecap="round">' + s.items.map(it => '<line x1="540" y1="770" x2="' + (it[1] + 170) + '" y2="' + (it[2] + 20) + '"/>').join('') + '</g></svg>' +
     s.items.map((it, i) => '<div class="abs poly" style="' + st({ left: it[1], top: it[2], width: 340, transform: 'rotate(' + it[3] + 'deg)', 'z-index': 10 }) + '"><div class="pin"></div>' + nl(it[0]) + '</div>').join('') +
     burst(s.center, { x: 390, y: 660, w: 300, fs: 110, fill: '#ff7a5c', tc: '#fff6e6', rot: -6, n: 12, z: 11 }), { rays: false }),
+
+  /* a place on the official map of Brückwil (window.MAP from templates/world.js): s.place = a camera shot, zoom, dx/dy
+     (shift in shot widths/heights), warm (evening light); on top an optional box, a big title and one line of a friend */
+  place: s => { const v = window.MAP.shots[s.place], z = s.zoom || 1, hv = v[3] / z, wv = hv * 1080 / 1350;
+    const cx = v[0] + v[2] / 2 + (s.dx || 0) * v[2], cy = v[1] + v[3] / 2 + (s.dy || 0) * v[3];
+    const map = window.MAP.svg.replace(/viewBox="[^"]*" width="\d+" height="\d+"/, 'viewBox="' + [cx - wv / 2, cy - hv / 2, wv, hv].map(n => n.toFixed(1)).join(' ') + '" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"');
+    return '<div class="slide" style="--bg:#bfe3df;--bg2:#bfe3df"><div class="abs scene" style="inset:0;z-index:1">' + map + '</div>' +
+      (s.warm ? '<div class="abs" style="inset:0;z-index:2;background:rgba(255,190,120,.16);mix-blend-mode:multiply"></div><div class="abs" style="inset:0;z-index:2;background:radial-gradient(circle at 85% 6%,rgba(255,226,160,.85),rgba(255,196,120,.30) 38%,transparent 70%);mix-blend-mode:screen"></div>' : '') +
+      (s.shade ? '<div class="abs" style="left:0;right:0;top:0;height:' + s.shade + 'px;z-index:3;background:linear-gradient(180deg,rgba(29,29,27,.22),transparent)"></div>' : '') +
+      '<div class="abs" style="left:56px;right:56px;top:' + (s.top || 190) + 'px;z-index:10">' + (s.box ? '<div class="box" style="transform:rotate(-2deg);margin-bottom:34px">' + nl(s.box) + '</div>' : '') +
+      (s.big ? '<h2 class="big" style="--fs:' + (s.fs || 124) + 'px">' + nl(s.big) + '</h2>' : '') + '</div>' +
+      (s.who ? '<div class="abs" style="' + st({ right: s.hx || 56, bottom: s.hy || 170, transform: 'rotate(' + (s.hrot || 6) + 'deg)', 'z-index': 12 }) + '">' + head(s.who, s.hs || 200) + '</div>' : '') +
+      (s.say ? balloon(s.say, { x: s.sx || 56, y: s.sy || 860, w: s.sw || 700, tail: s.tail || 'br', fs: s.sfs || 46 }) : '') + '</div>'; },
 
   group: s => wrap(s.bg, '<div class="abs" style="left:56px;right:56px;top:330px;text-align:center;z-index:10"><h1 class="big" style="--fs:' + (s.fs || 140) + 'px">' + nl(s.title) + '</h1>' + (s.sub ? '<div class="box" style="margin-top:40px;transform:rotate(-1.5deg)">' + nl(s.sub) + '</div>' : '') + '</div>' +
     confetti(40) + s.heads.map((w, i) => '<div class="abs" style="' + st({ left: 40 + i * 255, top: 860 + [0, 50, 10, 60][i], transform: 'rotate(' + [-8, 5, -4, 9][i] + 'deg)', 'z-index': 11 }) + '">' + head(w, 230) + '</div>').join('') +
