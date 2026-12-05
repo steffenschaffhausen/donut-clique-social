@@ -11,9 +11,9 @@
   "scenes": {
     "call":   { "bg": "petrol",  "cast": ["vreni"], "prop": "🕰️", "frame": "phone" },
     "leo":    { "bg": "mint",    "cast": ["leo"], "prop": "📱" },
-    "teig":   { "bg": "mustard", "cast": ["mila", "aysha"], "prop": "📦📦📦", "burst": "KA-CHING!", "burstAt": 3, "tag": "−96 Fr." },
+    "teig":   { "bg": "mustard", "cast": ["mila", "aysha"], "prop": "📦📦📦", "burst": "KA-CHING!", "burstAt": 3, "burstBox": [10, 130, 380], "tag": "−96 Fr." },
     "preis":  { "bg": "coral",   "cast": ["aysha", "leo"], "tags": ["2.50", "3.00", "3.50"] },
-    "rush":   { "bg": "petrol",  "cast": ["jonas", "mila"], "scene": "k1", "burst": "BRUTZEL!", "burstAt": 8 },
+    "rush":   { "bg": "petrol",  "cast": ["jonas", "mila"], "scene": "k1", "burst": "BRUTZEL!", "burstAt": 8, "burstBox": [520, 110, 440] },
     "umbau":  { "bg": "coral",   "cast": ["jonas", "leo"], "burst": "KLONK!", "burstAt": 13 },
     "abend":  { "bg": "sky",     "cast": ["aysha", "mila", "leo"], "cloud": "mila" },
     "kajak":  { "bg": "pink",    "cast": ["vreni"], "prop": "🛶", "frame": "phone" },
