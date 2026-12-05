@@ -1,0 +1,35 @@
+{
+  "id": "09-leos-rating",
+  "title": "Leos Rating",
+  "approved": "Drehbuch: Steffen, 5 December 2026",
+  "format": "sketch",
+  "music": { "file": "hiphop/alex-morgan-boom-bap-old-school-groove-573879.mp3",
+             "title": "Boom Bap Old School Groove", "artist": "alex-morgan",
+             "source": "https://pixabay.com/music/",
+             "license": "Pixabay Content License" },
+  "hook": "Leo bewertet seine Clique.",
+  "scenes": {
+    "intro":  { "bg": "mint",    "cast": ["leo"], "prop": "📱" },
+    "jonas":  { "bg": "coral",   "cast": ["leo", "jonas"], "burst": "9/10", "burstAt": 2 },
+    "aysha":  { "bg": "mustard", "cast": ["leo", "aysha"], "burst": "10/10", "burstAt": 4 },
+    "mila":   { "bg": "sky",     "cast": ["leo", "mila"], "burst": "10/10", "burstAt": 6 },
+    "urteil": { "bg": "pink",    "cast": ["mila", "leo"], "burst": "11/10", "burstAt": 8 },
+    "leo":    { "bg": "coral",   "cast": ["leo"], "top": "Wie viel gibst du Leo? 👇" }
+  },
+  "cues": [
+    { "scene": "intro",  "who": "leo",   "text": "Leos Rating. Heute: meine Clique." },
+    { "scene": "jonas",  "who": "leo",   "text": "Jonas. Flickt alles. Ausser Bremsen. Neun von zehn.",
+      "sub": "Jonas. Flickt alles. Ausser Bremsen. 9/10." },
+    { "scene": "jonas",  "who": "jonas", "text": "Bremsen? Später." },
+    { "scene": "aysha",  "who": "leo",   "text": "Aysha. Zählt sogar meine Likes. Zehn von zehn.",
+      "sub": "Aysha. Zählt sogar meine Likes. 10/10." },
+    { "scene": "aysha",  "who": "aysha", "text": "Drei Stück. Eins davon deins." },
+    { "scene": "mila",   "who": "leo",   "text": "Mila. Eine Liste für alles. Zehn von zehn.",
+      "sub": "Mila. Eine Liste für alles. 10/10." },
+    { "scene": "mila",   "who": "mila",  "text": "Sorry, sorry! Ich hab dich auch bewertet." },
+    { "scene": "mila",   "who": "leo",   "text": "Und?" },
+    { "scene": "urteil", "who": "mila",  "text": "Zu laut. Zu viele Ideen. Elf von zehn.",
+      "sub": "Zu laut. Zu viele Ideen. 11/10." },
+    { "scene": "leo",    "who": "leo",   "text": "Elf?! … Das ist Content.", "say": "Elf? ... Das ist Content." }
+  ]
+}
