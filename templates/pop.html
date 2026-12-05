@@ -205,6 +205,8 @@ window.reelFrame = function (t) {
       const an = el.animate(PRESET[a[1]] || a[1], { delay: a[2] || 0, duration: a[3] || 400, fill: 'both', easing: a[4] || 'cubic-bezier(.2,.8,.3,1)', iterations: a[5] || 1 });
       an.pause(); anims.push(an);
     }));
+    const camEl = sh.cam && root.querySelector('#cam');
+    if (camEl) { const an = camEl.animate(sh.cam.kf, { delay: sh.cam.delay || 0, duration: sh.cam.dur || 900, fill: 'both', easing: sh.cam.easing || 'cubic-bezier(.65,0,.35,1)' }); an.pause(); anims.push(an); }
   }
   anims.forEach(a => {
     if (a.count) { const p = Math.max(0, Math.min(1, (local - a.delay) / a.dur)); a.el.textContent = Math.round(a.from + (a.to - a.from) * (1 - Math.pow(1 - p, 3))).toLocaleString('de-CH').replace(/[’,]/g, "'"); }
@@ -232,12 +234,14 @@ function elInner(e) {
   }
 }
 window.buildEls = function (els) {
-  const anims = [];
-  const html = els.map((e, i) => {
+  const anims = [], cam = [], rest = [];
+  els.forEach((e, i) => {
     (e.a || []).forEach(a => anims.push(['#e' + i].concat(a)));
     const h = e.h !== undefined ? e.h : (e.k === 'fig' ? e.w * 1.2 : e.k === 'burst' ? (e.w || 420) * 0.8 : undefined);
-    return '<div id="e' + i + '" class="abs" style="' + st({ left: e.x || 0, top: e.y || 0, width: e.w, height: h, 'z-index': e.z || (i + 2), 'transform-origin': e.o || '50% 50%' }) + '">' + elInner(e) + '</div>';
-  }).join('');
+    (e.cam ? cam : rest).push('<div id="e' + i + '" class="abs" style="' + st({ left: e.x || 0, top: e.y || 0, width: e.w, height: h, 'z-index': e.z || (i + 2), 'transform-origin': e.o || '50% 50%' }) + '">' + elInner(e) + '</div>');
+  });
+  /* elements with "cam" sit in one layer that a shot's "cam" animation can zoom and pan (a camera move) */
+  const html = (cam.length ? '<div id="cam" style="position:absolute;inset:0;transform-origin:0 0;z-index:1">' + cam.join('') + '</div>' : '') + rest.join('');
   return { html, anims };
 };
 window.H = { fig, head, burst, balloon, sceneBand, confetti, LOGO, portrait, esc, nl };
