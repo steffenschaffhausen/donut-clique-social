@@ -19,7 +19,7 @@ import librosa
 import numpy as np
 import soundfile as sf
 
-from common import CAST, OUT, ROOT
+from common import CAST, OUT, ROOT, tidy
 
 SR = 48000
 LEAD, TAIL, END = 0.30, 0.45, 1.6       # seconds: before a line, after a line, after the last line
@@ -102,12 +102,12 @@ def shots_outro(cue, dur, split):
     return [a, b]
 
 
-# 1. voices: trim, place on the timeline
+# 1. voices: trim (soft ends, common.tidy), place on the timeline
 pieces, timeline, t = [], [], 0.0
 cues = script["cues"]
 for n, cue in enumerate(cues):
     y, _ = librosa.load(work / "best" / f"{n:02d}-{cue['who']}.wav", sr=SR, mono=True)
-    y, _ = librosa.effects.trim(y, top_db=40)
+    y = tidy(y, SR)  # trimmed, with a soft end
     tail = END if n == len(cues) - 1 else TAIL
     start = t + LEAD
     dur = LEAD + len(y) / SR + tail

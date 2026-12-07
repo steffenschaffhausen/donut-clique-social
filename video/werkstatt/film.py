@@ -18,7 +18,7 @@ import librosa
 import numpy as np
 import soundfile as sf
 
-from common import OUT, ROOT
+from common import OUT, ROOT, tidy
 
 SR = 48000
 LEAD, PAD = 300, 450
@@ -47,7 +47,7 @@ for b in film["beats"]:
     if "cue" in b:
         c = cues[b["cue"]]
         y, _ = librosa.load(work / "best" / f"{b['cue']:02d}-{c['who']}.wav", sr=SR, mono=True)
-        y, _ = librosa.effects.trim(y, top_db=40)
+        y = tidy(y, SR)  # trimmed, with a soft end
         if c.get("stretch"):  # drawn out, the pitch stays (e.g. a call with long vowels)
             y = librosa.effects.time_stretch(y, rate=1 / c["stretch"])
         loud = y[np.abs(y) > 0.02]  # the spoken part, without the quiet edges

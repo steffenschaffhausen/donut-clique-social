@@ -101,6 +101,10 @@ out/<id>/picture.mp4` writes `still-<ms>.png`. Like a Short, `out/<id>/film.mp4`
 - **Pitch is only a hint.** Jonas at 91 Hz sounded «creepy and too old», at 220 Hz «super»; Vreni at 189 Hz not female
   enough. The `f0` range in `cast.json` keeps takes near the approved voice.
 - **Something in front can hide the thing a camera looks at**: check every camera shot as an image.
+- **Soft ends (7 Dec 2026).** Qwen3-TTS often stops right after the last sound, sometimes inside it, so a line ends
+  abruptly. `short.py` and `film.py` trim a take with `common.tidy`: a short margin around the line and a 120 ms fade at
+  its end, so the last word dies away instead of stopping. Other tools (e.g. the prototype in `sjs-donut-factory`) fade
+  the end and add a quarter second of silence.
 
 ## Files
 

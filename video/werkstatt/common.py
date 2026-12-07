@@ -42,3 +42,20 @@ def line(key: str, which: str) -> str:
 def take_key(path: Path) -> str:
     """mila_2.wav -> mila"""
     return path.stem.rsplit("_", 1)[0]
+
+
+def tidy(y, sr, top_db=40):
+    """Trim the quiet edges of a take without clipping the line.
+
+    Qwen3-TTS often stops right after the last sound or even inside it, so lines end abruptly (Steffen, 7 Dec 2026),
+    and a hard trim at -40 dB also cut the soft end of the last word. So keep 30 ms before and up to 150 ms after the
+    spoken part, fade in over 10 ms and out over the last 120 ms (a quarter cosine, no click). Where the take has
+    quiet room after the line, the fade falls into it; where the model cut the last sound, it lets it die away."""
+    import librosa
+    import numpy as np
+    _, (a, b) = librosa.effects.trim(y, top_db=top_db)
+    y = y[max(0, a - int(0.03 * sr)):min(len(y), b + int(0.15 * sr))].copy()
+    n, m = min(len(y), int(0.12 * sr)), min(len(y), int(0.01 * sr))
+    y[len(y) - n:] *= np.cos(np.linspace(0, np.pi / 2, n))
+    y[:m] *= np.linspace(0, 1, m)
+    return y
