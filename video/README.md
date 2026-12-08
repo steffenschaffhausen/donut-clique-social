@@ -77,7 +77,8 @@ More kinds of beats: `game` (a scene picture of the game with the clique, drawn 
 `templates/game-scenes.js`, with its own animations; `freeze` and `card` stop it and slam in a name), `studio`, `rays`,
 `end` and `credits`; and on top `presenter` (Leo big as the game draws him, blinking and talking; `tie`, `tieFly`),
 `stamp` (a chapter, as in the game), `big`, `note`, `phone` (a message on the lock screen), `chat` and `pick` (the group
-chat), `terms`, `check`, `rain`, `donut`, `slowmo`. The map moves with `Brueckwil.animate` (fireworks, water, smoke …).
+chat), `terms` (with `termsBg`, e.g. a rival's colour for price tags), `check`, `rain`, `donut`, `slowmo`. With
+`"subtitles": true` in the script every line also appears in the picture (for watching without sound, e.g. in the game). The map moves with `Brueckwil.animate` (fireworks, water, smoke …).
 Music settings live in the script: `from` (seconds into the track), `level` (dB), or `hit` (a second of the track that
 lands on the beat marked `"hit"`). Sound effects can be timed: `"hit@end"`, `"buzz@500"`.
 

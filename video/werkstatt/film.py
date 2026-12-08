@@ -61,7 +61,8 @@ for b in film["beats"]:
     t += b["dur"]
     beats.append(b)
 total = t
-(work / "timeline.json").write_text(json.dumps({"total": total, "beats": beats}, ensure_ascii=False, indent=1))
+(work / "timeline.json").write_text(json.dumps({"total": total, "beats": beats, "subtitles": film.get("subtitles", False)},
+                                              ensure_ascii=False, indent=1))
 
 # ---------- pictures ----------
 if not (args.reuse_picture and (work / "picture.mp4").exists()):
