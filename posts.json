@@ -2067,6 +2067,190 @@
         "drop": 6.6,
         "mood": "dark"
       }
+    },
+    {
+      "id": "19-tester-gesucht",
+      "date": null,
+      "format": "stills",
+      "alt": "Plakat im Pop-Art-Comicstil auf gelbem Grund: «Tester gesucht! Hilf der Clique in den Play Store!» Darunter die Köpfe von Leo, Jonas, Aysha und Mila, ein Zettel «So geht's: Android-Handy reicht, 14 Tage mitspielen, gratis, ohne Werbung», ein Stern «12 Leute!» und der Link donutclique.ch/testen.",
+      "caption": "Wir suchen 12 Leute mit Android-Handy. 📋🍩\n\nDie Donut Clique kommt in den Play Store. Vorher testen wir 14 Tage lang, mit euch.\n\nGratis, keine Werbung, und die App sendet nichts. Ab 13 Jahren.\n\nWer testet mit? 👇\nAlles Weitere: donutclique.ch/testen · Link im Profil 👆\n\nBild mit KI erstellt. Schriften: Luckiest Guy (Apache 2.0), Nunito (SIL OFL 1.1).",
+      "hashtags": "#DieDonutClique #Brückwil #IndieGame #Betatest #Android",
+      "stills": [
+        {
+          "name": "instagram",
+          "h": 1350,
+          "shot": {
+            "dur": 3000,
+            "bg": "mustard",
+            "rays": true,
+            "els": [
+              {
+                "k": "box",
+                "text": "Tester gesucht!",
+                "x": 70,
+                "y": 110,
+                "fs": 46,
+                "rot": -3,
+                "bg": "#ff7a5c",
+                "c": "#fff6e6"
+              },
+              {
+                "k": "big",
+                "text": "Hilf der Clique\nin den Play Store!",
+                "x": 70,
+                "y": 225,
+                "w": 940,
+                "fs": 92
+              },
+              {
+                "k": "head",
+                "who": "leo",
+                "x": 60,
+                "y": 490,
+                "w": 220,
+                "rot": -8
+              },
+              {
+                "k": "head",
+                "who": "jonas",
+                "x": 300,
+                "y": 520,
+                "w": 220,
+                "rot": 5
+              },
+              {
+                "k": "head",
+                "who": "aysha",
+                "x": 540,
+                "y": 490,
+                "w": 220,
+                "rot": -4
+              },
+              {
+                "k": "head",
+                "who": "mila",
+                "x": 780,
+                "y": 520,
+                "w": 220,
+                "rot": 8
+              },
+              {
+                "k": "note",
+                "title": "So geht's:",
+                "lines": [
+                  "Android-Handy reicht",
+                  "14 Tage mitspielen",
+                  "Gratis, ohne Werbung"
+                ],
+                "x": 80,
+                "y": 790,
+                "w": 620,
+                "tfs": 56,
+                "fs": 38,
+                "rot": -2
+              },
+              {
+                "k": "burst",
+                "text": "12 Leute!",
+                "x": 690,
+                "y": 800,
+                "w": 360,
+                "fs": 70,
+                "fill": "#ff7a5c",
+                "tc": "#fff6e6"
+              },
+              {
+                "k": "rect",
+                "x": 90,
+                "y": 1170,
+                "w": 900,
+                "h": 140,
+                "style": "display:flex;align-items:center;justify-content:center",
+                "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:999px;padding:22px 44px 14px;font:400 72px var(--display);box-shadow:8px 8px 0 #fff6e6\">donutclique.ch/testen</div>"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tiktok",
+          "h": 1920,
+          "shot": {
+            "dur": 3000,
+            "bg": "coral",
+            "rays": true,
+            "els": [
+              {
+                "k": "box",
+                "text": "Tester gesucht!",
+                "x": 70,
+                "y": 180,
+                "fs": 52,
+                "rot": -3,
+                "bg": "#e8b22c"
+              },
+              {
+                "k": "big",
+                "text": "Die Donut Clique\nkommt in den\nPlay Store!",
+                "x": 70,
+                "y": 290,
+                "w": 940,
+                "fs": 100
+              },
+              {
+                "k": "note",
+                "title": "Milas Liste",
+                "lines": [
+                  "1.",
+                  "2.",
+                  "3.",
+                  "(noch leer)"
+                ],
+                "x": 60,
+                "y": 650,
+                "w": 520,
+                "tfs": 60,
+                "fs": 40,
+                "rot": -3
+              },
+              {
+                "k": "fig",
+                "who": "mila",
+                "x": 560,
+                "y": 630,
+                "w": 480,
+                "rot": 5
+              },
+              {
+                "k": "burst",
+                "text": "12 Leute\n14 Tage",
+                "x": 40,
+                "y": 1070,
+                "w": 400,
+                "fs": 56,
+                "fill": "#e8b22c"
+              },
+              {
+                "k": "rect",
+                "x": 90,
+                "y": 1390,
+                "w": 900,
+                "h": 150,
+                "style": "display:flex;align-items:center;justify-content:center",
+                "inner": "<div style=\"background:#1d1d1b;color:#fff6e6;border-radius:999px;padding:22px 44px 14px;font:400 76px var(--display);box-shadow:8px 8px 0 #fff6e6\">donutclique.ch/testen</div>"
+              },
+              {
+                "k": "small",
+                "text": "Gratis · ohne Werbung · nur Android",
+                "x": 70,
+                "y": 1570,
+                "w": 940,
+                "fs": 44,
+                "align": "center"
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

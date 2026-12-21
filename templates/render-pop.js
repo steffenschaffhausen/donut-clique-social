@@ -1,6 +1,8 @@
 // Renders the posts in posts.json with templates/pop.html.
 //   carousel/single -> posts/<id>/slide-N.png (1080x1350)
 //   reel            -> posts/<id>/reel.mp4 (1080x1920, 30 fps, silent audio track) and posts/<id>/cover.png
+//   stills          -> posts/<id>/<name>.png, one still per entry: a one-shot reel frame after its animations, 1080 x h
+//                      (h 1350 for Instagram, 1920 for TikTok photos)
 // Usage: node templates/render-pop.js [id ...] [--sheet]   (no id: all posts). Needs Playwright (Chromium) and ffmpeg.
 // Browser screenshots carry no EXIF data.
 const { chromium } = require('playwright');
@@ -52,6 +54,16 @@ const FPS = 30;
         '-movflags', '+faststart', path.join(dir, 'reel.mp4')]);
       fs.rmSync(frames, { recursive: true, force: true });
       console.log('reel', post.id, (ms / 1000).toFixed(1) + ' s');
+    } else if (post.format === 'stills') {
+      for (const s of post.stills) {
+        await page.setViewportSize({ width: 1080, height: s.h });
+        await page.evaluate(([shot, h]) => { window.loadReel([shot]); document.getElementById('root').style.setProperty('--H', h + 'px'); }, [s.shot, s.h]);
+        await page.evaluate((t) => window.reelFrame(t), s.shot.dur - 1);
+        await page.evaluate(() => document.fonts.ready);
+        await el.screenshot({ path: path.join(dir, s.name + '.png') });
+      }
+      await page.setViewportSize({ width: 1080, height: 1920 });
+      console.log('stills', post.id, post.stills.length);
     } else {
       await page.setViewportSize({ width: 1080, height: 1350 });
       for (const [i, s] of post.slides.entries()) {
@@ -61,7 +73,7 @@ const FPS = 30;
       await page.setViewportSize({ width: 1080, height: 1920 });
       console.log('slides', post.id, post.slides.length);
     }
-    fs.writeFileSync(path.join(dir, 'caption.md'), post.caption + '\n\n' + (post.tags ? post.tags + ' ' : '') + data.hashtags + '\n');
+    fs.writeFileSync(path.join(dir, 'caption.md'), post.caption + '\n\n' + (post.tags ? post.tags + ' ' : '') + (post.hashtags !== undefined ? post.hashtags : data.hashtags) + '\n');
   }
   if (errors.length) console.error('page errors:', errors);
   await browser.close();

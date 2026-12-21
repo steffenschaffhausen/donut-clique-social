@@ -58,7 +58,8 @@ second subtitle.
 
 `short.py` cuts each picture to the length of its line, draws it with the series' renderer (`templates/pop.html`),
 subtitles every line, lowers the music under the voices and brings the sound to -14 LUFS (Shorts, TikTok and Reels).
-`out/<id>/short.mp4` stays out of git until Steffen approves it. A music file is never committed here: the Pixabay licence
+`out/<id>/short.mp4` stays out of git until Steffen approves it; then it is copied to `video/published/<id>.mp4`, the address
+Buffer fetches. A music file is never committed here: the Pixabay licence
 forbids passing on a track as a file of its own.
 
 ## Films (16:9)
