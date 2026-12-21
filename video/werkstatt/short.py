@@ -91,15 +91,25 @@ def shots_outro(cue, dur, split):
         {"k": "head", "who": "jonas", "x": 290, "y": 130, "w": 250, "rot": 5, "a": [["pop", 150, 350]]},
         {"k": "head", "who": "aysha", "x": 540, "y": 150, "w": 250, "rot": -4, "a": [["pop", 300, 350]]},
         {"k": "head", "who": "mila", "x": 790, "y": 130, "w": 250, "rot": 6, "a": [["pop", 450, 350]]},
-        subtitle(cue["text"].split(". Die Donut Clique")[0] + ".")]}
+        subtitle(outro_parts(cue)[0])]}
     b = {"dur": dur - split, "bg": cue["look"]["bg"], "rays": True, "els": [
         {"k": "brand", "x": 90, "y": 330, "w": 900, "fs": 170, "a": [["slam", 0, 500]]},
         {"k": "rect", "x": 90, "y": 1080, "w": 900, "h": 150, "z": 30, "style": "display:flex;align-items:center;justify-content:center",
          "inner": '<div style="background:#1d1d1b;color:#fff6e6;border-radius:999px;padding:22px 44px 14px;'
                   'font:400 76px var(--display);box-shadow:8px 8px 0 #fff6e6">' + html.escape(cue["look"]["link"]) + '</div>',
          "a": [["pop", 600, 450]]},
-        subtitle("Die Donut Clique. Gratis spielen auf donutclique.ch.")]}
+        subtitle(outro_parts(cue)[1])]}
     return [a, b]
+
+
+def outro_parts(cue):
+    """The last line in two parts: under the clique, and under the logo. look.split names where the second begins
+    (default: «Die Donut Clique»), look.end overrides the second subtitle."""
+    look = cue["look"]
+    if look.get("split"):
+        i = cue["text"].index(look["split"])
+        return cue["text"][:i].strip(), look.get("end", cue["text"][i:].strip())
+    return cue["text"].split(". Die Donut Clique")[0] + ".", look.get("end", "Die Donut Clique. Gratis spielen auf donutclique.ch.")
 
 
 # 1. voices: trim, place on the timeline
@@ -129,7 +139,7 @@ for n, (cue, c) in enumerate(zip(cues, timeline)):
         y = c["y"]
         gaps = librosa.effects.split(y, top_db=35)
         ends = [e / SR for _, e in gaps[:-1]]
-        guess = len(cue["text"].split(". Die Donut Clique")[0]) / len(cue["text"]) * len(y) / SR
+        guess = len(outro_parts(cue)[0]) / len(cue["text"]) * len(y) / SR
         cut = min(ends, key=lambda e: abs(e - guess)) if ends else guess
         shots += shots_outro(cue, ms, int(round((LEAD + cut + 0.15) * 1000)))
     elif cue["who"] in FIG:

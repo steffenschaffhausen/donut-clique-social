@@ -46,7 +46,9 @@ On a CPU a take takes 20–40 seconds. Chatterbox Multilingual (MIT) was tested 
 ## Shorts
 
 A Short (9:16) is a script in `shorts/<id>.json`: one cue per line with the speaker, the text and the look of its picture,
-plus the music. Only scripts Steffen has approved go in here.
+plus the music. Only scripts Steffen has approved go in here. The last cue is the outro (clique, then logo and `link`);
+its line is split before «Die Donut Clique» unless `look.split` names another place, and `look.end` replaces the
+second subtitle.
 
 ```
 .venv-qwen/bin/python werkstatt/speak.py shorts/01-wer-ist-die-clique.json -n 3
