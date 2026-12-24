@@ -2067,6 +2067,125 @@
         "drop": 6.6,
         "mood": "dark"
       }
+    },
+    {
+      "id": "19-sommer-badi",
+      "series": "Sommer im Kopf",
+      "date": "2026-12-09T17:30:00+01:00",
+      "format": "single",
+      "alt": "Bild im Comicstil: die Badi von Brückwil am See, mit Sprungturm, im warmen Abendlicht, aus der offiziellen Karte. Oben steht: Draussen: Dezember. Im Kopf: Badi. Leo sagt in einer Sprechblase: Der Sommer fing mit deinem Sprung an.",
+      "caption": "Draussen: Dezember. Im Kopf: Badi. ☀️\n\nDer Sprungturm. Das PLATSCH. Und ich am Rand, Handy in der Hand.\nDamals dachte ich: In Brückwil passiert nie was.\nDann bist du gesprungen. Und der Sommer ging los.\n\nWelchen Sommertag hättest du gern zurück?\nMehr im Profil 👆\n\nBild mit KI erstellt.",
+      "hashtags": "#DieDonutClique #Brückwil #IndieGame #SommerImKopf #Badi #Comic",
+      "slides": [
+        {
+          "t": "place",
+          "place": "badi",
+          "zoom": 1.1,
+          "warm": true,
+          "box": "Draussen: Dezember.",
+          "big": "Im Kopf:\nBadi.",
+          "fs": 150,
+          "who": "leo",
+          "say": "Der Sommer fing mit\ndeinem Sprung an.",
+          "sy": 860,
+          "sw": 700,
+          "dx": -0.1,
+          "dy": -0.01,
+          "hx": 34,
+          "hy": 70,
+          "hs": 240
+        }
+      ]
+    },
+    {
+      "id": "20-satz-leo",
+      "series": "Sommer im Kopf",
+      "date": "2026-12-11T17:30:00+01:00",
+      "format": "single",
+      "alt": "Pop-Art-Bild in Petrol mit grosser Schrift: «In Brückwil passiert nie was.» Darunter in Gelb: «Dann kamst du.» Oben links Leo, der Erzähler der Donut Clique.",
+      "caption": "Den Satz würd ich mir hinter die Kamera kleben. 📱\n\nIch hab alles gefilmt. Aber das Beste sieht man auf keinem Video: vier Fremde, ein Gruppenchat, und plötzlich eine Clique.\n\nSchick ihn der Person, die bei dir «Dann kamst du» ist. 💛\nMehr im Profil 👆\n\nBild mit KI erstellt.",
+      "hashtags": "#DieDonutClique #Brückwil #IndieGame #Freundschaft #Clique #Comic",
+      "slides": [
+        {
+          "t": "caption",
+          "bg": "petrol",
+          "box": "Leos Satz des Sommers:",
+          "big": "In Brückwil\npassiert\nnie was.",
+          "fs": 132,
+          "big2": "Dann\nkamst du.",
+          "fs2": 172,
+          "gap2": 56,
+          "top": 270,
+          "rays": true
+        }
+      ]
+    },
+    {
+      "id": "21-fuenf-orte",
+      "series": "Sommer im Kopf",
+      "date": "2026-12-13T11:00:00+01:00",
+      "format": "carousel",
+      "alt": "Fünf Bilder von der Karte von Brückwil im Sommerlicht: die gedeckte Holzbrücke, der Kiosk am See, die Werkstatt, der Markt und der Platz am See. Auf jedem Bild sagt eine Figur der Donut Clique einen Satz in einer Sprechblase.",
+      "caption": "Brückwil im Dezember? Keine Ahnung. Mein Kopf ist noch im Sommer. 🌊\n\nFünf Orte, fünf Sätze von der Clique.\nDie Brücke, die dem Städtchen den Namen gibt. Der Kiosk mit dem teuersten Glace. Die Werkstatt, wo's nach Öl riecht. Der Markt am Samstag. Und der Platz am See, wo unser Truck stand.\n\nWisch dich durch. 👉\nWelchen Ort würdest du zuerst besuchen?\nMehr im Profil 👆\n\nBilder mit KI erstellt.",
+      "hashtags": "#DieDonutClique #Brückwil #IndieGame #SommerImKopf #Schweiz #Comic",
+      "slides": [
+        {
+          "t": "place",
+          "place": "holzbruecke",
+          "warm": true,
+          "box": "Fünf Orte im Kopf:",
+          "big": "Die\nHolzbrücke",
+          "fs": 124,
+          "who": "leo",
+          "say": "Darum heisst es Brückwil.\nSpannender wird's nicht.\nDachte ich.",
+          "sy": 820,
+          "sw": 720
+        },
+        {
+          "t": "place",
+          "place": "kiosk",
+          "warm": true,
+          "big": "Der Kiosk",
+          "fs": 124,
+          "who": "aysha",
+          "say": "Glace: 4.50.\nAussicht auf den See:\nkostet nix.\nIch nehm die Aussicht.",
+          "sy": 760,
+          "sw": 640
+        },
+        {
+          "t": "place",
+          "place": "werkstatt",
+          "warm": true,
+          "big": "Die\nWerkstatt",
+          "fs": 124,
+          "who": "jonas",
+          "say": "Hier riecht's nach Öl\nund Sommer.\nBremsen? Später.",
+          "sy": 820,
+          "sw": 640
+        },
+        {
+          "t": "place",
+          "place": "markt",
+          "warm": true,
+          "big": "Der Markt",
+          "fs": 124,
+          "who": "mila",
+          "say": "Liste 5: Wer meine\nListen liest.\nSeit dem Markt\nsteht da: du.",
+          "sy": 760,
+          "sw": 640
+        },
+        {
+          "t": "place",
+          "place": "platzamsee",
+          "warm": true,
+          "big": "Der Platz\nam See",
+          "fs": 124,
+          "who": "leo",
+          "say": "Hier stand unser Truck.\nIch vermiss sogar\ndie Schlange.",
+          "sy": 820,
+          "sw": 680
+        }
+      ]
     }
   ]
 }
