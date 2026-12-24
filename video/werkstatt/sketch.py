@@ -35,6 +35,7 @@ import numpy as np
 import soundfile as sf
 
 from common import OUT, ROOT
+from stretch import stretch
 
 SR = 48000
 LEAD, TAIL = 0.10, 0.16        # seconds before and after a line (TikTok pace)
@@ -94,7 +95,7 @@ def voice_of(n):
             keep.append(y[a:b])
         y = np.concatenate(keep)
     if args.tempo != 1:
-        y = librosa.effects.time_stretch(y, rate=args.tempo)
+        y = stretch(y, args.tempo, SR)
     return y
 
 

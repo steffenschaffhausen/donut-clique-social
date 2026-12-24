@@ -111,7 +111,7 @@ out/<id>/picture.mp4` writes `still-<ms>.png`. Like a Short, `out/<id>/film.mp4`
 
 | Path | What |
 |---|---|
-| `werkstatt/` | `common.py` (paths, reads `world/`), `design.py`, `clone.py`, `check.py`; for Shorts `speak.py`, `short.py`, `render-short.js`; for films `film.py`, `render-film.js` (the scene pictures come from `templates/game-scenes.js`) |
+| `werkstatt/` | `common.py` (paths, reads `world/`), `stretch.py` (faster or slower voices without a hall: ffmpeg `atempo`, not the phase vocoder of `librosa`), `design.py`, `clone.py`, `check.py`; for Shorts `speak.py`, `short.py`, `render-short.js`; for films `film.py`, `render-film.js` (the scene pictures come from `templates/game-scenes.js`) |
 | `shorts/` | approved scripts of the Shorts |
 | `films/` | approved scripts of the landscape films |
 | `requirements/` | the two environments: `qwen.txt`, `check.txt` |
