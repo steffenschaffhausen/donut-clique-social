@@ -30,6 +30,9 @@ Render (needs `sjs-donut-factory` next to this repository): `node templates/rend
 The series of 30 November comes from the tools here; the Christmas greetings and `sommer-2-7-0/` are drawn and scored with the film
 tools of the game (private repository).
 
+On 25 December 2026 the folder `video/published/`, `video/werkstatt/stretch.py` and `sketch.py` lie on the branch `claude/donut-clique-gameplay-redesign-td4982`,
+not on `main`.
+
 ## From an idea to a post
 
 1. Idea and script in the editorial plan (Redaktionsplan, Notion); every story is checked against the story log of the game first.
