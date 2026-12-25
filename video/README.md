@@ -107,6 +107,18 @@ out/<id>/picture.mp4` writes `still-<ms>.png`. Like a Short, `out/<id>/film.mp4`
   its end, so the last word dies away instead of stopping. Other tools (e.g. the prototype in `sjs-donut-factory`) fade
   the end and add a quarter second of silence.
 
+## Lessons learned (December 2026)
+
+- **No hall.** `librosa.effects.time_stretch` smears every pulse of a voice when it makes it faster; it sounds like a room. `stretch.py` uses
+  ffmpeg `atempo` instead. The measurement is repeatable (see the comment at the top of the file).
+- **Record without asking the server.** Many runs in a row end in «429 Too Many Requests» at Hugging Face; load the model from its folder.
+- **Whisper is an ear for words, not a judge.** It writes digits for numbers and «Seid» for «Seit». A low score is a reason to listen.
+- **New Swiss words need several spellings** side by side; the one Steffen chooses goes into the dictionary.
+- **The lower fifth of a vertical video is covered** by the apps (name, text, buttons): subtitles and jokes go to the top.
+- **Check the file, not the parts.** Listen for every voice and every sound in the finished video, and look at a contact sheet of all of it:
+  a mix once never reached the file, subtitles once lay over a face.
+- **Loudness:** −14 LUFS for social media, peaks at most −1 dBFS.
+
 ## Files
 
 | Path | What |
