@@ -26,8 +26,9 @@ Render (needs `sjs-donut-factory` next to this repository): `node templates/rend
 | `06-fuenf-minuten-allein.mp4` | the sketch «5 Minuten allein» | 30 November 2026 |
 | `weihnachten/` | seven Christmas greetings, `w1` to `w7` | 23 December 2026 |
 | `sommer-2-7-0/` | for version 2.7.0 of the game: the trailer «Boss?» (`t-boss.mp4`) and five clips, 9:16, −14 LUFS, subtitles at the top | 25 December 2026 |
+| `kino/` | the cinema trailers for 1 February 2027, in full size: `kino-<n>-hoch.mp4` (9:16, subtitles at the top) for TikTok and Instagram, `kino-<n>-quer.mp4` (16:9) for YouTube; −14 LUFS, voices without reverb. Trailer 1 «Der Truck», 67 s, music: «The Glories of Bucephalus» by TokyoRifft (Pixabay Content License) | 28 December 2026 |
 
-The series of 30 November comes from the tools here; the Christmas greetings and `sommer-2-7-0/` are drawn and scored with the film
+The series of 30 November comes from the tools here; the Christmas greetings, `sommer-2-7-0/` and `kino/` are drawn and scored with the film
 tools of the game (private repository).
 
 On 25 December 2026 the folder `video/published/`, `video/werkstatt/stretch.py` and `sketch.py` lie on the branch `claude/donut-clique-gameplay-redesign-td4982`,
