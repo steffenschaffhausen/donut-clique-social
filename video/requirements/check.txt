@@ -1,0 +1,3 @@
+# Whisper (MIT) to check every take word for word, librosa for the pitch
+faster-whisper==1.2.1
+librosa==0.11.0

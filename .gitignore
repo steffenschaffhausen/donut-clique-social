@@ -2,3 +2,7 @@
 *.tmp
 node_modules/
 
+# Erzähl-Werkstatt
+video/out/
+video/.venv-*/
+__pycache__/

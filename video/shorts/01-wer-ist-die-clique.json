@@ -1,0 +1,26 @@
+{
+  "id": "01-wer-ist-die-clique",
+  "title": "Wer ist die Donut Clique?",
+  "approved": "Drehbuch: Steffen, 29 November 2026",
+  "format": "short",
+  "music": { "file": "jazzhop/topsecretmusicnetwork-jazz-hop-2-early-day-vibe-beat-135488.mp3",
+             "title": "Jazz Hop 2 – Early Day Vibe Beat", "artist": "TopSecretMusicNetwork",
+             "source": "https://pixabay.com/music/beats-jazz-hop-2-early-day-vibe-beat-135488/",
+             "license": "Pixabay Content License" },
+  "cues": [
+    { "who": "erzaehler", "text": "Brückwil. Ein Sommer. Und eine Clique, die es noch gar nicht gibt.",
+      "look": { "bg": "petrol", "scene": "arrive", "title": "Brückwil." } },
+    { "who": "leo", "text": "Ich bin Leo. Ja, ich filme das hier gerade.",
+      "look": { "bg": "mint", "burst": "POW!", "fill": "#ff7a5c", "tc": "#fff6e6" } },
+    { "who": "jonas", "text": "Ich bin Jonas. Die Fritteuse krieg ich hin.",
+      "look": { "bg": "coral", "burst": "KLONK!", "fill": "#e8b22c" } },
+    { "who": "aysha", "text": "Ein Glace kostet hier vier fünfzig. Im Laden eins zwanzig. Ich bin Aysha.",
+      "look": { "bg": "mustard", "burst": "KA-CHING!", "fill": "#7fd6b5" } },
+    { "who": "mila", "text": "Sorry, sorry! Ich bin Mila. Ich hab für alles eine Liste.",
+      "look": { "bg": "sky", "burst": "ZACK!", "fill": "#ff7a5c", "tc": "#fff6e6" } },
+    { "who": "vreni", "text": "Da bist du ja! Willkommen in Brückwil.",
+      "look": { "bg": "pink", "scene": "arrive", "burst": "HALLO!", "fill": "#e8b22c" } },
+    { "who": "erzaehler", "text": "Vier Freunde, ein alter Food-Truck, und du bist der Boss. Die Donut Clique. Gratis spielen auf donutclique.ch.",
+      "look": { "bg": "coral", "brand": true, "link": "donutclique.ch" } }
+  ]
+}

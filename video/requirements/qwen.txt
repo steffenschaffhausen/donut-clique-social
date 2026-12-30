@@ -1,0 +1,6 @@
+# Qwen3-TTS (Apache 2.0): voice design from a description, and voice clone
+qwen-tts==0.1.1
+transformers==4.57.3
+torch==2.15.0
+torchaudio==2.11.1
+soundfile==0.14.0
