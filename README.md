@@ -27,6 +27,7 @@ Render (needs `sjs-donut-factory` next to this repository): `node templates/rend
 | `weihnachten/` | seven Christmas greetings, `w1` to `w7` | 23 December 2026 |
 | `sommer-2-7-0/` | for version 2.7.0 of the game: the trailer «Boss?» (`t-boss.mp4`) and five clips, 9:16, −14 LUFS, subtitles at the top | 25 December 2026 |
 | `grosse-pause/` | «Grosse Pause», the school sketches for YouTube Shorts: `kurz-weg`, `der-vortrag`, `23-58-uhr`, `der-bildschirm`; on the branch `claude/exciting-pasteur-n320xs` | 30 December 2026 |
+| `festtage/` | three Shorts for 1, 2 and 3 January 2027: `das-ganze-jahr`, `nie-wieder`, `morgen-ist-schule`; on the branch `claude/exciting-pasteur-n320xs` | 31 December 2026 |
 
 The series of 30 November comes from the tools here; the Christmas greetings and `sommer-2-7-0/` are drawn and scored with the film
 tools of the game (private repository).
