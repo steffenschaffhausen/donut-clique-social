@@ -27,6 +27,7 @@ Render (needs `sjs-donut-factory` next to this repository): `node templates/rend
 | `weihnachten/` | seven Christmas greetings, `w1` to `w7` | 23 December 2026 |
 | `sommer-2-7-0/` | for version 2.7.0 of the game: the trailer «Boss?» (`t-boss.mp4`) and five clips, 9:16, −14 LUFS, subtitles at the top | 25 December 2026 |
 | `silvester/` | «Elf Sekunden», the sketch for New Year's Eve: four resolutions and a clock that really runs, 9:16, −15 LUFS; on the branch `claude/modest-newton-us7lzp` | 30 December 2026 |
+| `festtage/` | three sketches for the first days of the year: «Das ganze Jahr», «Nie wieder», «Morgen ist Schule», 9:16, −15 LUFS; on the branch `claude/modest-newton-us7lzp` | 31 December 2026 |
 
 The series of 30 November comes from the tools here; the Christmas greetings and `sommer-2-7-0/` are drawn and scored with the film
 tools of the game (private repository).
